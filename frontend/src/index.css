@@ -1,0 +1,455 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   HSMLE India Corporation — Premium Industrial Editorial Design System
+   Brand Palette:
+     - Industrial Black:   #171717
+     - Pure White:         #FFFFFF
+     - HSMLE Signature Gold: #E1C755
+     - Warm Off-White:     #F5F4F0
+     - Technical Grey:     #777777
+     - Line / Border:      #E5E5E5
+   ========================================================================== */
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand-black: #171717;
+  --color-brand-dark: #262626;
+  --color-brand-gold: #E1C755;
+  --color-brand-gold-hover: #D4B944;
+  --color-brand-gold-subtle: #FAF8EE;
+  --color-brand-gold-border: #E8D98C;
+  --color-brand-warm: #F5F4F0;
+  --color-brand-grey: #777777;
+  --color-ink: #171717;
+  --color-ink-soft: #525252;
+  --color-line: #E5E5E5;
+  --color-surface: #F5F4F0;
+}
+
+@layer base {
+  :root {
+    --color-bg-main: #FFFFFF;
+    --color-bg-alt: #F5F4F0;
+    --color-gold: #E1C755;
+    --color-gold-hover: #D4B944;
+    --color-gold-subtle: #FAF8EE;
+    --color-gold-border: #E8D98C;
+    --color-text-main: #171717;
+    --color-text-secondary: #525252;
+    --color-text-muted: #777777;
+    --color-border-subtle: #E5E5E5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #171717;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E1C755;
+    outline-offset: 2px;
+  }
+
+  /* Editorial custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5F4F0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4D4D4;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A3A3A3;
+  }
+}
+
+@layer components {
+  /* ---------- Layout Containers ---------- */
+  .container-site {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-site { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container-site { padding-inline: 2rem; }
+  }
+
+  /* ---------- Editorial Headings ---------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #171717;
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 2px;
+    background-color: #E1C755;
+  }
+
+  .eyebrow-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8A7216;
+    background-color: #FAF8EE;
+    border: 1px solid #E8D98C;
+    padding: 0.2rem 0.625rem;
+    border-radius: 9999px;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #171717;
+  }
+  @media (min-width: 640px) {
+    .section-title { font-size: 2.125rem; }
+  }
+  @media (min-width: 1024px) {
+    .section-title { font-size: 2.375rem; }
+  }
+
+  .section-lead {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #525252;
+  }
+  @media (min-width: 640px) {
+    .section-lead { font-size: 1rem; }
+  }
+
+  /* ---------- Action Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid transparent;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-sm { padding: 0.4375rem 0.8125rem; font-size: 0.75rem; }
+  .btn-md { padding: 0.625rem 1.125rem; font-size: 0.8125rem; }
+  .btn-lg { padding: 0.75rem 1.5rem; font-size: 0.875rem; }
+
+  /* HSMLE Signature Gold Button */
+  .btn-gold {
+    background-color: #E1C755;
+    color: #171717;
+    border-color: #E1C755;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(225, 199, 85, 0.25);
+  }
+  .btn-gold:hover {
+    background-color: #D4B944;
+    border-color: #D4B944;
+    box-shadow: 0 4px 12px rgba(225, 199, 85, 0.35);
+  }
+  .btn-gold:disabled { opacity: 0.5; }
+
+  /* Industrial Black Primary */
+  .btn-primary {
+    background-color: #171717;
+    color: #FFFFFF;
+    border-color: #171717;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+  .btn-primary:hover {
+    background-color: #262626;
+    border-color: #262626;
+  }
+  .btn-primary:disabled { opacity: 0.45; }
+
+  .btn-outline {
+    background-color: #FFFFFF;
+    color: #171717;
+    border-color: #E5E5E5;
+  }
+  .btn-outline:hover {
+    border-color: #171717;
+    background-color: #F5F4F0;
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: #171717;
+  }
+  .btn-ghost:hover {
+    background-color: #F5F4F0;
+  }
+
+  /* ---------- Form Elements ---------- */
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #171717;
+    margin-bottom: 0.375rem;
+  }
+  .form-input {
+    width: 100%;
+    font-size: 0.8125rem;
+    color: #171717;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 0.375rem;
+    padding: 0.625rem 0.8125rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .form-input::placeholder { color: #8C8C8C; }
+  .form-input:hover { border-color: #A3A3A3; }
+  .form-input:focus {
+    outline: none;
+    border-color: #E1C755;
+    box-shadow: 0 0 0 3px rgba(225, 199, 85, 0.2);
+  }
+
+  /* ---------- Editorial Cards ---------- */
+  .card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 0.5rem;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-hover:hover {
+    border-color: #171717;
+    box-shadow: 0 8px 24px -4px rgba(23, 23, 23, 0.08);
+  }
+
+  .card-gold-hover:hover {
+    border-color: #E1C755;
+    box-shadow: 0 8px 24px -4px rgba(225, 199, 85, 0.18);
+  }
+
+  /* Warm Off-white Surface */
+  .surface-warm {
+    background-color: #F5F4F0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #171717;
+    background-color: #F5F4F0;
+    border: 1px solid #E5E5E5;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+  }
+
+  .chip-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #171717;
+    background-color: #E1C755;
+    border: 1px solid #D4B944;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+  }
+}
+
+/* Subtle Technical Dot Grid */
+.dot-pattern {
+  background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Subtle Industrial Grid Line */
+.industrial-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(229, 229, 229, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 229, 229, 0.6) 1px, transparent 1px);
+}
+
+/* Entrance animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.18s ease-out;
+}
+
+/* ==========================================================================
+   Formexa Industrial Hazard Stripes & MachinPro Asymmetric Clips
+   ========================================================================== */
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #E1C755,
+    #E1C755 10px,
+    #171717 10px,
+    #171717 20px
+  );
+}
+
+.hazard-stripes-sm {
+  background: repeating-linear-gradient(
+    -45deg,
+    #E1C755,
+    #E1C755 6px,
+    #171717 6px,
+    #171717 12px
+  );
+}
+
+.hazard-stripes-subtle {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(225, 199, 85, 0.4),
+    rgba(225, 199, 85, 0.4) 6px,
+    rgba(23, 23, 23, 0.8) 6px,
+    rgba(23, 23, 23, 0.8) 12px
+  );
+}
+
+/* MachinPro-style Asymmetric Cutout */
+@media (min-width: 1024px) {
+  .machinpro-curve-right {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .machinpro-curve-left {
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ==========================================================================
+   Interactive Cursor & Refined Hover Animations
+   ========================================================================== */
+
+/* Refined Typography Hover Scaling & Gold Shift */
+.hover-gold-text {
+  transition: color 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+  transform-origin: left center;
+}
+.hover-gold-text:hover {
+  color: #E1C755;
+  transform: scale(1.03);
+}
+
+/* Heading hover with subtle tracking and gold glow */
+.hover-title-glow {
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-title-glow:hover {
+  color: #E1C755;
+  text-shadow: 0 0 16px rgba(225, 199, 85, 0.28);
+}
+
+/* Interactive Card Elevation & Border Accent */
+.card-interactive-elevate {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+.card-interactive-elevate:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.16), 0 4px 14px -2px rgba(225, 199, 85, 0.14);
+  border-color: rgba(225, 199, 85, 0.6);
+}
+
+/* Dark Card Interactive Elevation */
+.card-dark-elevate {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+.card-dark-elevate:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 24px rgba(225, 199, 85, 0.2);
+  border-color: rgba(225, 199, 85, 0.65);
+}
+
+/* Image Gentle Zoom Inside Overflow-Hidden Container */
+.image-zoom-stage {
+  overflow: hidden;
+}
+.image-zoom-stage img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  will-change: transform;
+}
+.image-zoom-stage:hover img {
+  transform: scale(1.05);
+}
+
+/* Hazard Line Indicator Expand on Hover */
+.indicator-expand {
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+.group:hover .indicator-expand {
+  width: 2.5rem;
+  background-color: #E1C755;
+}
+
+/* Hide scrollbar for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

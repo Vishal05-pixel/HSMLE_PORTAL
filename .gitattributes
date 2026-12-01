@@ -1,0 +1,17 @@
+# Preserve binary assets bit-for-bit across Windows & Linux (Render Docker builds)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+
+# Keep shell scripts and Dockerfiles with LF line endings
+*.sh text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+render.yaml text eol=lf

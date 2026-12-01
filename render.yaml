@@ -1,0 +1,92 @@
+# HSMLE India Corporation — Render Blueprint (Docker Web Service + Persistent SQLite Disk)
+# NOTE: Persistent Disks on Render require a paid Web Service plan (Starter or higher)
+# plus per-GB Persistent Disk billing. Review RENDER_DEPLOYMENT_GUIDE.md before deploying.
+
+services:
+  - type: web
+    name: hsmle-portal-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore
+    # Paid plan required for Render Persistent Disks (Free tier does NOT support disks)
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: hsmle-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        value: sqlite:////var/data/backend_portal.db
+      - key: BACKUP_DIR
+        value: /var/data/backups
+      - key: REQUIRE_EXISTING_DB
+        value: "true"
+      - key: SQLITE_JOURNAL_MODE
+        value: WAL
+      - key: SQLITE_BUSY_TIMEOUT_MS
+        value: "30000"
+      - key: CORS_ORIGINS
+        value: https://hsmle--india-website.web.app,https://hsmle--india-website.firebaseapp.com,http://localhost:5173,http://127.0.0.1:5173
+      # Secrets — configure in Render Dashboard (NEVER commit real values to Git)
+      - key: SECRET_KEY
+        sync: false
+      - key: ADMIN_DEFAULT_USER
+        sync: false
+      - key: ADMIN_DEFAULT_PASS
+        sync: false
+      # Email notifications
+      - key: EMAIL_PROVIDER
+        value: google_apps_script
+      - key: GOOGLE_APPS_SCRIPT_URL
+        sync: false
+      - key: GOOGLE_APPS_SCRIPT_SECRET
+        sync: false
+      - key: EMAIL_FROM
+        value: info@hsmleindia.com
+      - key: EMAIL_FROM_NAME
+        value: HSMLE INDIA
+      - key: RFQ_NOTIFICATION_EMAIL
+        value: sales@hsmleindia.com
+      # Optional SMTP / Brevo / SendGrid fallbacks
+      - key: SMTP_ENABLED
+        value: "false"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      # WhatsApp Business (Meta Cloud API) & Click-to-Chat
+      - key: WHATSAPP_NUMBER
+        value: "917065367774"
+      - key: WHATSAPP_ENABLED
+        value: "false"
+      - key: WHATSAPP_PROVIDER
+        value: meta
+      - key: META_WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: META_WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: META_WHATSAPP_BUSINESS_ACCOUNT_ID
+        sync: false
+      - key: META_WHATSAPP_WEBHOOK_VERIFY_TOKEN
+        sync: false
+      - key: META_WHATSAPP_APP_SECRET
+        sync: false
+      # SMS Gateway (MSG91)
+      - key: SMS_ENABLED
+        value: "false"
+      - key: SMS_PROVIDER
+        value: msg91
+      - key: SMS_MOCK_MODE
+        value: "true"
+      - key: MSG91_AUTH_KEY
+        sync: false
+      - key: MSG91_FLOW_TEMPLATE_ID
+        sync: false
+      - key: SMS_SENDER_ID
+        value: HSMLEI

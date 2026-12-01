@@ -1,0 +1,28 @@
+# Ignore everything by default, then explicitly allow only backend runtime assets.
+# Guarantees secrets (.env), live SQLite databases, backups, node_modules, and archives
+# are NEVER baked into the Docker image.
+*
+
+# Required runtime files & folders
+!requirements.txt
+!backend/
+!backend/**
+!scripts/
+!scripts/backup_db.py
+!scripts/init_render_db.py
+!reports/
+!reports/brochure_matching_audit_v2.json
+!frontend/
+!frontend/public/
+!frontend/public/brochures/
+!frontend/public/brochures/**
+
+# Exclude caches, tests, and any accidental secrets/DBs inside allowed directories
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite3
+backend/test_*.py

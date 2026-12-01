@@ -1,0 +1,357 @@
+{
+  "duplicates_merged": [],
+  "category_conflicts": [
+    {
+      "name": "Grinder Machine Single Side Belt",
+      "assigned": null,
+      "source_categories": [
+        "belt-grinders"
+      ],
+      "source_pages": [
+        "belt-grinder-machine.html"
+      ]
+    },
+    {
+      "name": "metallographics spectro polishing machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "belt-grinders"
+      ],
+      "source_pages": [
+        "belt-grinder.html"
+      ]
+    },
+    {
+      "name": "Spectro polishing machine with suction",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "belt-grinders"
+      ],
+      "source_pages": [
+        "belt-grinder.html"
+      ]
+    },
+    {
+      "name": "Rockwell Cum Brinell Hardness Tester",
+      "assigned": "rockwell-hardness-testers",
+      "source_categories": [
+        "brinell-hardness-testers"
+      ],
+      "source_pages": [
+        "brinell-hardness-testers.html"
+      ]
+    },
+    {
+      "name": "Salt spray Chamber 108 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Salt spray Chamber 270 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Salt spray Chamber 480 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Salt spray Chamber 800 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Salt Spray Test Machine 270 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Salt Spray Test Machine 800 liter",
+      "assigned": "salt-spray-chambers",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Portable Digital Surface Finish Tester",
+      "assigned": null,
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Manual Vision Measurment Machine",
+      "assigned": "vision-measuring-machines",
+      "source_categories": [
+        "hardness-testing-equipment"
+      ],
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Three disc polishing machine",
+      "assigned": "polishing-machines",
+      "source_categories": [
+        "metallurgical-microscopes"
+      ],
+      "source_pages": [
+        "metallurgical-microscope.html"
+      ]
+    },
+    {
+      "name": "Triple disc polishing machine",
+      "assigned": "polishing-machines",
+      "source_categories": [
+        "metallurgical-microscopes"
+      ],
+      "source_pages": [
+        "metallurgical-microscope.html"
+      ]
+    },
+    {
+      "name": "Vickers Hardness Testers",
+      "assigned": "vickers-hardness-testers",
+      "source_categories": [
+        "micro-vickers-hardness-testers"
+      ],
+      "source_pages": [
+        "micro-vicker-hardness-testers.html"
+      ]
+    },
+    {
+      "name": "Semi-Automatic Digital Micro Hardness Tester",
+      "assigned": "hardness-tester-accessories",
+      "source_categories": [
+        "micro-vickers-hardness-testers"
+      ],
+      "source_pages": [
+        "micro-vicker-hardness-testers.html"
+      ]
+    },
+    {
+      "name": "Spectro Polisher Machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    },
+    {
+      "name": "HSP 6 Spectro Polishing Machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    },
+    {
+      "name": "HSP 6DC Spectro Polishing Machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    },
+    {
+      "name": "Spectro Polishing Machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    },
+    {
+      "name": "Disc Buffing Machine",
+      "assigned": null,
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    },
+    {
+      "name": "Abrasive Cutting Machine HCM-150",
+      "assigned": "abrasive-cutting-machines",
+      "source_categories": [
+        "polishing-machines"
+      ],
+      "source_pages": [
+        "polishing-machines.html"
+      ]
+    },
+    {
+      "name": "Video Measuring Machine",
+      "assigned": "vision-measuring-machines",
+      "source_categories": [
+        "profile-projectors"
+      ],
+      "source_pages": [
+        "profile-projector.html"
+      ]
+    },
+    {
+      "name": "Dolphin Nose Indenter",
+      "assigned": "hardness-tester-accessories",
+      "source_categories": [
+        "rockwell-hardness-testers"
+      ],
+      "source_pages": [
+        "rockwell-hardness-testers.html"
+      ]
+    },
+    {
+      "name": "Specimen Cutting Machine HCM-50",
+      "assigned": "abrasive-cutting-machines",
+      "source_categories": [
+        "universal-testing-machines"
+      ],
+      "source_pages": [
+        "universal-testing-machine.html"
+      ]
+    },
+    {
+      "name": "Spectro aluminium disc polishing machine",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "universal-testing-machines"
+      ],
+      "source_pages": [
+        "universal-testing-machine.html"
+      ]
+    },
+    {
+      "name": "Spectro polishing machine with dust collector",
+      "assigned": "spectro-polishing-machines",
+      "source_categories": [
+        "universal-testing-machines"
+      ],
+      "source_pages": [
+        "universal-testing-machine.html"
+      ]
+    },
+    {
+      "name": "Vertical Profile Projector Digital Data Processor",
+      "assigned": "profile-projectors",
+      "source_categories": [
+        "vision-measuring-machines"
+      ],
+      "source_pages": [
+        "vision-measuring-machine.html"
+      ]
+    },
+    {
+      "name": "Belt Grinder Table Top Modal",
+      "assigned": "belt-grinders",
+      "source_categories": [
+        "weighing-scales"
+      ],
+      "source_pages": [
+        "weighing-scale.html"
+      ]
+    }
+  ],
+  "model_mismatches": [
+    {
+      "name": "HCM 150 Abrasive Cutting Machine",
+      "name_model": "HCM 150",
+      "spec_model": "HCM 15"
+    }
+  ],
+  "uncategorised": [
+    {
+      "name": "Grinder Machine Single Side Belt",
+      "fallback": "belt-grinders",
+      "source_pages": [
+        "belt-grinder-machine.html"
+      ]
+    },
+    {
+      "name": "Portable Digital Surface Finish Tester",
+      "fallback": null,
+      "source_pages": [
+        "hardness-tester.html"
+      ]
+    },
+    {
+      "name": "Disc Buffing Machine",
+      "fallback": "polishing-machines",
+      "source_pages": [
+        "polishing-machine.html"
+      ]
+    }
+  ],
+  "missing_images": [],
+  "missing_specs": [],
+  "name_collisions": [
+    "Abrasive Cutting Machine",
+    "Abrasive Belt Grinder",
+    "Salt Spray Chambers",
+    "Advanced Touch Screen Digital Vickers Hardness Tester",
+    "Vickers Hardness Tester With Touch Screen Control"
+  ],
+  "pages_without_product_cards": [],
+  "raw_record_count": 125,
+  "product_count": 125,
+  "per_category": {
+    "null": 1,
+    "abrasive-cutting-machines": 15,
+    "belt-grinders": 8,
+    "brinell-hardness-testers": 8,
+    "hardness-tester-accessories": 3,
+    "hot-mounting-press-machines": 1,
+    "metallurgical-microscopes": 1,
+    "micro-vickers-hardness-testers": 13,
+    "notch-cutting-machines": 1,
+    "polishing-machines": 9,
+    "profile-projectors": 7,
+    "rockwell-hardness-testers": 7,
+    "salt-spray-chambers": 21,
+    "spectro-polishing-machines": 11,
+    "stereo-microscopes": 1,
+    "universal-testing-machines": 1,
+    "vickers-hardness-testers": 9,
+    "vision-measuring-machines": 8
+  }
+}

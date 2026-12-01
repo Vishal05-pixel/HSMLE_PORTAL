@@ -1,0 +1,113 @@
+# ==============================================================================
+# Environment Variables & Secrets (NEVER commit real credentials)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# ==============================================================================
+# Live Databases, Backups & Customer Data Exports (PROTECTED)
+# ==============================================================================
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backups/
+backup_*/
+frontend/backups/
+*.xlsx
+*.xls
+
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+env/
+venv/
+ENV/
+
+# ==============================================================================
+# Node, Frontend Builds & Firebase Cache
+# ==============================================================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.firebase/
+
+# ==============================================================================
+# Logs & Temporary Media / Archives
+# ==============================================================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.zip
+frontend/screenshots/
+projects_section_view.png
+test_corner.png
+
+# ==============================================================================
+# Local Research, Staging, Asset Archive & One-Off Working Folders
+# ==============================================================================
+product-research/
+PORTAL/
+BROCHURE_INFO_2/
+FINAL_BROCHURES_00012/
+FINAL_CATALOGUE_IMAGES/
+FINAL_CATALOGUE_IMAGE_REPORT/
+FINAL_IMAGE/
+FINAL_IMAGES/
+FINAL_IMAGES_00012/
+FINAL_IMAGES_11/
+FINAL_IMAGE_ENHANCEMENT_PILOT/
+HSMLE_BROCHURE_QA_DELIVERY/
+HSMLE_CLEAN_IMAGES/
+HSMLE_FINAL_APPROVED_BROCHURE_DELIVERY/
+HSMLE_FINAL_IMAGE_DELIVERY/
+HSMLE_IMAGE_FINAL/
+HSMLE_IMAGE_PHASE10/
+HSMLE_IMAGE_PHASE11/
+HSMLE_IMAGE_PHASE16/
+HSMLE_IMAGE_PHASE16_CORRECTIONS/
+HSMLE_IMAGE_PROCESSING/
+HSMLE_INDIA_COMPLETE_FINAL_IMAGE_PACKAGE (1)/
+HSMLE_PHASE17_IMAGE_COLLECTION/
+HSMLE_PHASE_G_REMAINING_9_BROCHURES/
+HSMLE_PHASE_J_QA_REPORT/
+IMAGES_IMAGES_1221/
+IMAGE_COLLECTION_MIGRATION_AUDIT/
+IMAGE_REPLACEMENT_AUDIT/
+image_audit/
+pdf_info/
+scratch/
+staging/
+
+# Keep only the verified runtime audit file in reports/
+reports/*
+!reports/brochure_matching_audit_v2.json
+
+# Keep only operational production scripts in scripts/
+scripts/*
+!scripts/backup_db.py
+!scripts/init_render_db.py
+
+# Exclude local phase audit reports & contact sheets at repo root
+phase*.md
+phase*.csv
+phase*.jpg
+*_REPORT.md
+*_MANIFEST.csv
+synchronization_manifest.csv
+ATTACHED_*
+EMAIL_BRANDING_*
+EXISTING_NOTIFICATION_*
+LINK_BASED_*
+STAGE_2*
+WHATSAPP_*
