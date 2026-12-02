@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
       stage: "STAGE 1",
       year: "2019",
       title: "Formation of Engineering Foundation",
-      desc: "HSMLE India Corporation established in Ghaziabad, UP. Developed core precision lines for metallographic specimen preparation and Rockwell/Vickers hardness testers.",
+      desc: "HSMLE INDIA Corporation established in Ghaziabad, UP. Developed core precision lines for metallographic specimen preparation and Rockwell/Vickers hardness testers.",
       image: "/images/facility/machine-shop.jpg",
       points: ["Foundry & metallurgy testing setups", "Manual & digital specimen cutting lines", "In-house machining of spindle assemblies"]
     },
@@ -115,10 +115,10 @@ export const HomePage: React.FC = () => {
     {
       stage: "STAGE 3",
       year: "2023",
-      title: "ISO 9001 & Bayana Works Infrastructure",
-      desc: "Attained ISO 9001:2015 Quality Management certification. Operationalized heavy fabrication and CNC turning facilities at Plot-63 Bayana, Ghaziabad.",
+      title: "ISO 9001 & Ghaziabad Works Infrastructure",
+      desc: "Attained ISO 9001:2015 Quality Management certification. Operationalized heavy fabrication and CNC turning facilities at Meerut Road, Ghaziabad.",
       image: "/images/facility/factory-exterior.jpg",
-      points: ["ISO 9001:2015 certified processes", "Plot-63 Bayana demonstration & QA lab", "NABL traceable calibration readiness"]
+      points: ["ISO 9001:2015 certified processes", "Meerut Road Works demonstration & QA lab", "NABL traceable calibration readiness"]
     },
     {
       stage: "STAGE 4",
@@ -191,7 +191,7 @@ export const HomePage: React.FC = () => {
           </span>
           <span className="hidden sm:flex items-center gap-2">
             <span className="h-2 w-6 hazard-stripes inline-block rounded-xs"></span>
-            PLOT-63 BAYANA WORKS · GHAZIABAD
+            MEERUT ROAD WORKS · GHAZIABAD
           </span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-6 hazard-stripes inline-block rounded-xs"></span>
@@ -222,7 +222,7 @@ export const HomePage: React.FC = () => {
               <div className="w-24 h-1.5 bg-[#E1C755] rounded-full"></div>
 
               <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
-                Established in <strong className="text-[#171717]">2019</strong>, <strong className="text-[#171717]">HSMLE India Corporation</strong> is a recognized manufacturer and supplier of precision testing instruments. Headquartered in <strong className="text-[#171717]">Ghaziabad, Uttar Pradesh</strong>, we engineer and supply comprehensive testing solutions for automotive tier-1 suppliers, foundries, defense research laboratories, and engineering colleges across India.
+                Established in <strong className="text-[#171717]">2019</strong>, <strong className="text-[#171717]">HSMLE INDIA Corporation</strong> is a recognized manufacturer and supplier of precision testing instruments. Headquartered in <strong className="text-[#171717]">Ghaziabad, Uttar Pradesh</strong>, we engineer and supply comprehensive testing solutions for automotive tier-1 suppliers, foundries, defense research laboratories, and engineering colleges across India.
               </p>
 
               {/* Formexa-inspired 3 Value Pill Mini-cards */}
@@ -273,7 +273,7 @@ export const HomePage: React.FC = () => {
                 <div className="relative overflow-hidden rounded-xl h-64 sm:h-72 w-full image-zoom-stage">
                   <img
                     src="/images/facility/factory-exterior.jpg"
-                    alt="HSMLE Manufacturing Works Facility at Plot-63 Bayana, Ghaziabad"
+                    alt="HSMLE Manufacturing Works Facility at Meerut Road, Ghaziabad"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                   />
@@ -287,7 +287,7 @@ export const HomePage: React.FC = () => {
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
                     <div>
                       <span className="text-[10px] font-mono text-[#E1C755] uppercase block font-bold">MANUFACTURING WORKS &amp; QA LAB</span>
-                      <span className="font-bold text-sm">Plot-63, Village Bayana, Ghaziabad 201002</span>
+                      <span className="font-bold text-sm">Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003</span>
                     </div>
                     <span className="text-[10px] font-mono bg-black/60 px-2.5 py-1 rounded border border-white/20 text-neutral-300">EST. 2019</span>
                   </div>
@@ -354,7 +354,7 @@ export const HomePage: React.FC = () => {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed">
-              HSMLE India operates under strict metrological standards to deliver equipment with repeatable testing accuracy, verified calibration, and zero-defect structural reliability.
+              HSMLE INDIA operates under strict metrological standards to deliver equipment with repeatable testing accuracy, verified calibration, and zero-defect structural reliability.
             </p>
           </div>
 
@@ -564,7 +564,7 @@ export const HomePage: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 text-xs text-[#525252] shrink-0 font-medium bg-[#F5F4F0] px-3 py-1.5 rounded-full border border-[#E5E5E5]">
             <MapPin className="w-4 h-4 text-[#E1C755]" />
-            <span>Plot-63, Village Bayana, Ghaziabad, UP</span>
+            <span>Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh</span>
           </div>
         </div>
 
@@ -574,7 +574,7 @@ export const HomePage: React.FC = () => {
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
                 src="/images/facility/machine-shop.jpg"
-                alt="CNC Lathe Turning and Spindle Machining Center at HSMLE India"
+                alt="CNC Lathe Turning and Spindle Machining Center at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
               />
@@ -613,7 +613,7 @@ export const HomePage: React.FC = () => {
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
                 src="/images/facility/fabrication-bay.jpg"
-                alt="Heavy Structural Fabrication and MIG Welding Bay at HSMLE India"
+                alt="Heavy Structural Fabrication and MIG Welding Bay at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
               />
@@ -652,7 +652,7 @@ export const HomePage: React.FC = () => {
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
                 src="/images/hero/hero-showroom-dark.jpg?v=3"
-                alt="Quality Assurance Metrology & Calibration Bay at HSMLE India"
+                alt="Quality Assurance Metrology & Calibration Bay at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
               />
@@ -872,7 +872,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="h-64 w-full flex items-center justify-center rounded-xl bg-white p-3 overflow-hidden">
                   <img
-                    src="/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM-150_img.jpg"
+                    src="/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM-150_img.jpg?v=2"
                     alt="HSMLE Abrasive Cutting Machine HCM-150"
                     className="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
@@ -965,7 +965,7 @@ export const HomePage: React.FC = () => {
                 info@hsmleindia.com
               </a>
               <span className="hidden sm:inline text-neutral-600">|</span>
-              <span>Plot-63, Village Bayana, Ghaziabad, UP</span>
+              <span>Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh</span>
             </div>
           </div>
         </div>

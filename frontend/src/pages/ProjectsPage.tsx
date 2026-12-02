@@ -58,7 +58,7 @@ export const ProjectsPage: React.FC = () => {
               </h1>
               <p className="text-sm sm:text-base text-[#525252] leading-relaxed">
                 Explore commissioned engineering, heavy structural fabrication, material handling, and railway siding infrastructure delivered by{' '}
-                <strong className="text-[#171717]">HSMLE India Corporation</strong> from our Ghaziabad works.
+                <strong className="text-[#171717]">HSMLE INDIA Corporation</strong> from our Ghaziabad works.
               </p>
             </div>
 
@@ -88,8 +88,8 @@ export const ProjectsPage: React.FC = () => {
             <span className="text-xs font-semibold text-[#525252]">Certified Quality Management</span>
           </div>
           <div className="p-4 bg-[#F5F4F0] border-l-2 border-[#E1C755] border-y border-r border-[#E5E5E5] rounded-r-lg">
-            <span className="block text-xl font-black text-[#171717]">Bayana Works</span>
-            <span className="text-xs font-semibold text-[#525252]">Plot-63, Ghaziabad, UP 201002</span>
+            <span className="block text-xl font-black text-[#171717]">Meerut Road Works</span>
+            <span className="text-xs font-semibold text-[#525252]">Khasra No. 1250, Ghaziabad-201003</span>
           </div>
           <div className="p-4 bg-[#F5F4F0] border-l-2 border-[#E1C755] border-y border-r border-[#E5E5E5] rounded-r-lg">
             <span className="block text-xl font-black text-[#171717]">Turnkey Support</span>
@@ -134,7 +134,7 @@ export const ProjectsPage: React.FC = () => {
         <div className="bg-[#F5F4F0] border border-[#E5E5E5] border-t-2 border-t-[#E1C755] rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A7216]">
-              HSMLE India Corporation · Engineering Desk
+              HSMLE INDIA Corporation · Engineering Desk
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-[#171717] tracking-tight">
               Planning an Industrial Bay, Testing Facility, or Infrastructure Project?
@@ -145,7 +145,7 @@ export const ProjectsPage: React.FC = () => {
             <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#525252]">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#171717]" />
-                Plot-63, Village Bayana, Near Wave City, Ghaziabad, UP 201002
+                Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh
               </span>
               <a
                 href="tel:+917065367774"

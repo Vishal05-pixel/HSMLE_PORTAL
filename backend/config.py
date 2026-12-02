@@ -52,14 +52,14 @@ _load_env_file(BASE_DIR / ".venv" / ".env", override=True)
 
 
 class CompanyConfig:
-    COMPANY_NAME = "HSMLE India Corporation"
+    COMPANY_NAME = "HSMLE INDIA Corporation"
     LEGAL_STATUS = "ISO 9001:2015 Certified Manufacturer & Supplier"
     FOUNDED_YEAR = 2019
     GSTIN = "09AANFH3126K1Z4"
     
     # Contact addresses
     OFFICE_ADDRESS = "UGF-12 / 12A, Ansal Plaza-1, Chiranjeev Vihar, Ghaziabad, Uttar Pradesh 201002, India"
-    FACTORY_ADDRESS = "Plot-63, Village Bayana, Near Wave City, Ghaziabad, Uttar Pradesh 201002, India"
+    FACTORY_ADDRESS = "Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh"
     
     # Communications
     PRIMARY_PHONE = "+91 7065367774"  # Verified Customer / Direct Helpline
@@ -126,17 +126,45 @@ DEFAULT_CORS_ORIGINS = [
 ]
 
 
+def normalize_database_url(raw_url: str) -> str:
+    """
+    Normalizes PostgreSQL connection strings for SQLAlchemy 2.0 + psycopg v3
+    while preserving SQLite URLs and explicit SQLAlchemy driver prefixes unchanged.
+    Examples:
+      - postgres://user:pass@host/db?sslmode=require -> postgresql+psycopg://user:pass@host/db?sslmode=require
+      - postgresql://user:pass@host/db?sslmode=require -> postgresql+psycopg://user:pass@host/db?sslmode=require
+      - sqlite:///./backend_portal.db -> sqlite:///./backend_portal.db
+    """
+    url = (raw_url or "").strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
+def redact_database_url(raw_url: str) -> str:
+    """Returns a log-safe version of DATABASE_URL with credentials stripped."""
+    url = (raw_url or "").strip()
+    if "://" not in url or "@" not in url:
+        return url
+    scheme, rest = url.split("://", 1)
+    _, host_and_path = rest.rsplit("@", 1)
+    return f"{scheme}://***@{host_and_path}"
+
+
 def _resolve_database_url() -> str:
     """
     Resolves DATABASE_URL with optional DATABASE_PATH convenience variable.
     Examples:
+      - DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require
       - DATABASE_URL=sqlite:////var/data/backend_portal.db
       - DATABASE_PATH=/var/data/backend_portal.db -> sqlite:////var/data/backend_portal.db
       - Local default -> sqlite:///./backend_portal.db
     """
     explicit_url = (os.getenv("DATABASE_URL") or "").strip()
     if explicit_url:
-        return explicit_url
+        return normalize_database_url(explicit_url)
     explicit_path = (os.getenv("DATABASE_PATH") or "").strip()
     if explicit_path:
         posix_path = Path(explicit_path).as_posix()
@@ -163,7 +191,7 @@ def _parse_sqlite_path(database_url: str) -> Path | None:
 
 
 class Settings:
-    PROJECT_NAME: str = "HSMLE India Corporation Portal API"
+    PROJECT_NAME: str = "HSMLE INDIA Corporation Portal API"
     VERSION: str = "2.0.0"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "production" if os.getenv("RENDER") else "development").strip().lower()
     HOST: str = os.getenv("HOST", "0.0.0.0").strip()
@@ -198,6 +226,18 @@ class Settings:
     @property
     def sqlite_db_path(self) -> Path | None:
         return _parse_sqlite_path(self.DATABASE_URL)
+
+    @property
+    def is_sqlite(self) -> bool:
+        return self.DATABASE_URL.startswith("sqlite")
+
+    @property
+    def is_postgresql(self) -> bool:
+        return self.DATABASE_URL.startswith("postgresql")
+
+    @property
+    def redacted_database_url(self) -> str:
+        return redact_database_url(self.DATABASE_URL)
 
     @property
     def backup_dir(self) -> Path:

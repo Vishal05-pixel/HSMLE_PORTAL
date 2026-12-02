@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
             <div className="p-1 rounded bg-white border border-[#E5E5E5] shadow-2xs">
               <img
                 src="/images/brand/hsmle-logo.png"
-                alt="HSMLE India logo"
+                alt="HSMLE INDIA logo"
                 width={40}
                 height={40}
                 className="h-9 w-auto object-contain"
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className="leading-tight">
               <span className="text-base font-extrabold tracking-tight text-[#171717] block">
-                HSMLE India
+                HSMLE INDIA
               </span>
               <span className="text-[10px] font-medium text-[#777777]">
                 Corporation
@@ -181,7 +181,7 @@ export const Footer: React.FC = () => {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E1C755]" />
               <span className="leading-snug">
                 <strong className="block text-[#171717] font-bold">Factory Works</strong>
-                Plot-63, Village Bayana, Near Wave City, Ghaziabad, UP 201002, India
+                Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh
               </span>
             </li>
             <li className="flex items-center gap-2.5 pt-1 border-t border-[#E5E5E5]">
@@ -203,7 +203,7 @@ export const Footer: React.FC = () => {
       {/* 3. Sub-Footer Bottom Bar */}
       <div className="border-t border-[#E5E5E5] bg-white text-[12px] text-[#777777]">
         <div className="container-site flex flex-col md:flex-row items-center justify-between gap-3 py-4">
-          <p>© {new Date().getFullYear()} HSMLE India Corporation. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} HSMLE INDIA Corporation. All Rights Reserved.</p>
           <div className="flex items-center gap-4 text-[11.5px]">
             <Link to="/about-us" className="hover:text-[#171717]">About</Link>
             <span>·</span>

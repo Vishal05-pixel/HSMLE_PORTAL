@@ -39,7 +39,7 @@ export function buildWhatsAppClickToChatUrl(
   const cleanNumber = whatsappNumber.replace(/\D/g, '');
   if (!cleanNumber) return '';
   const cleanProduct = (productName || 'Industrial Testing Equipment').trim();
-  const message = `Hello HSMLE India Corporation, I have submitted an RFQ enquiry (Reference: ${rfqReference}) for ${cleanProduct}. Please confirm my enquiry and share the quotation details.`;
+  const message = `Hello HSMLE INDIA Corporation, I have submitted an RFQ enquiry (Reference: ${rfqReference}) for ${cleanProduct}. Please confirm my enquiry and share the quotation details.`;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 

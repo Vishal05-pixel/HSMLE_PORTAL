@@ -22,7 +22,7 @@ def assistant_chat(payload: AssistantRequest, db: Session = Depends(get_db)):
         products = db.query(Product).filter(Product.category_slug == "salt-spray-chambers").limit(3).all()
         prod_list = "\n".join([f"• **{p.name}** {f'(Model: {p.model_number})' if p.model_number else ''}" for p in products])
         reply = (
-            f"HSMLE India manufactures and supplies specialized **Salt Spray Test Chambers** compliant with ASTM B117, ISO 9227, and JIS Z 2371 corrosion standards.\n\n"
+            f"HSMLE INDIA manufactures and supplies specialized **Salt Spray Test Chambers** compliant with ASTM B117, ISO 9227, and JIS Z 2371 corrosion standards.\n\n"
             f"Available capacities range from **108 Liters, 270 Liters, 480 Liters, to 800 Liters** with digital temperature controllers, saturated air barrels, and corrosion-resistant FRP construction.\n\n"
             f"**Recommended Machines:**\n{prod_list}\n\n"
             f"Would you like to add one of these capacities to your Quotation Basket or review the technical datasheet?"
@@ -51,7 +51,7 @@ def assistant_chat(payload: AssistantRequest, db: Session = Depends(get_db)):
         products = db.query(Product).filter(Product.category_slug == cat_filter).limit(3).all()
         prod_list = "\n".join([f"• **{p.name}** {f'(Model: {p.model_number})' if p.model_number else ''}" for p in products])
         reply = (
-            f"HSMLE India Corporation provides high-precision **Hardness Testers** with ISO 9001:2015 certified calibration.\n\n"
+            f"HSMLE INDIA Corporation provides high-precision **Hardness Testers** with ISO 9001:2015 certified calibration.\n\n"
             f"{standard_info}\n\n"
             f"**Recommended Verified Models:**\n{prod_list}\n\n"
             f"You can explore full test load ranges and motorized turret options on our catalogue, or click 'Request a Quote' for an official commercial proposal."
@@ -123,7 +123,7 @@ def assistant_chat(payload: AssistantRequest, db: Session = Depends(get_db)):
     # Fallback
     return {
         "reply": (
-            "Thank you for contacting HSMLE India Corporation. We are an ISO 9001:2015 certified manufacturer & distributor of testing instruments, hardness testers, metallography systems, and optical metrology.\n\n"
+            "Thank you for contacting HSMLE INDIA Corporation. We are an ISO 9001:2015 certified manufacturer & distributor of testing instruments, hardness testers, metallography systems, and optical metrology.\n\n"
             "You can ask me about:\n"
             "• **Hardness Testing** (Micro Vickers, Rockwell, Brinell)\n"
             "• **Corrosion Chambers** (Salt Spray 108L–800L)\n"

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { 
-  ChevronLeft, ChevronRight, Pause, Play, 
+import {
+  ChevronLeft, ChevronRight, Pause, Play,
   ArrowRight, ShieldCheck, Mail
 } from 'lucide-react';
 import { useRfq } from '../../context/RfqContext';
@@ -113,7 +113,7 @@ export const HeroCarousel: React.FC = () => {
   const [searchParams] = useSearchParams();
   const urlSlide = searchParams.get('slide');
   const initialSlideIndex = urlSlide !== null ? Math.max(0, parseInt(urlSlide, 10) % HERO_SLIDES.length) : 0;
-  
+
   const [currentSlide, setCurrentSlide] = useState(initialSlideIndex);
   const [isPaused, setIsPaused] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
@@ -285,9 +285,8 @@ export const HeroCarousel: React.FC = () => {
           <div
             key={slide.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-              isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
-            }`}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+              }`}
           >
             {/* Background Image Container */}
             <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#121316]">
@@ -298,11 +297,10 @@ export const HeroCarousel: React.FC = () => {
               <img
                 src={slide.image}
                 alt={`${slide.theme} — ${slide.headlineFirst}${slide.headlineGold}`}
-                className={`w-full h-full ${slide.imagePosition} filter contrast-[1.03] ${
-                  !prefersReducedMotion && isActive
+                className={`w-full h-full ${slide.imagePosition} filter contrast-[1.03] ${!prefersReducedMotion && isActive
                     ? 'scale-105 transition-transform duration-[6000ms] ease-out'
                     : 'scale-100 transition-transform duration-700 ease-out'
-                }`}
+                  }`}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
               />
@@ -328,7 +326,7 @@ export const HeroCarousel: React.FC = () => {
                 ========================================================================= */}
             <div className="container-site relative z-10 h-full flex flex-col justify-center pt-24 sm:pt-28 md:pt-32 pb-24 sm:pb-28">
               <div className="max-w-xl lg:max-w-2xl space-y-3.5 sm:space-y-4 text-white">
-                
+
                 {/* Eyebrow & Category Tag */}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717]/90 border border-[#E1C755]/50 shadow-sm text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#E1C755] uppercase">
@@ -395,7 +393,7 @@ export const HeroCarousel: React.FC = () => {
                     <span>ISO 9001:2015</span>
                   </span>
                   <span className="text-zinc-600">·</span>
-                  <span>Plot-63 Bayana Works Est. 2019</span>
+                  <span>Meerut Road Works, Ghaziabad · Est. 2019</span>
                   <span className="text-zinc-600">·</span>
                   <span className="text-zinc-300">ASTM / ISO Standards</span>
                 </div>
@@ -434,13 +432,13 @@ export const HeroCarousel: React.FC = () => {
       {/* =========================================================================
           BOTTOM DOCK: 5 SLIDE INDICATOR DOTS & PLAY/PAUSE CONTROLS
           ========================================================================= */}
-      <div 
+      <div
         className="absolute bottom-5 sm:bottom-8 left-0 right-0 z-20"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
         <div className="container-site flex flex-wrap items-center justify-between gap-4">
-          
+
           {/* Slide Indicator Buttons / Dots */}
           <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
             {HERO_SLIDES.map((slide, idx) => {
@@ -450,11 +448,10 @@ export const HeroCarousel: React.FC = () => {
                   key={slide.id}
                   type="button"
                   onClick={() => handleGoTo(idx)}
-                  className={`relative flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
-                    isActive
+                  className={`relative flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer ${isActive
                       ? 'bg-black/85 text-white border border-[#E1C755] shadow-lg ring-1 ring-[#E1C755]/40'
                       : 'bg-black/55 text-zinc-400 hover:text-white border border-white/10 hover:border-white/30'
-                  }`}
+                    }`}
                   aria-label={`Go to slide ${idx + 1}: ${slide.theme}`}
                   aria-current={isActive ? 'true' : 'false'}
                 >
@@ -481,11 +478,10 @@ export const HeroCarousel: React.FC = () => {
             <button
               type="button"
               onClick={handleTogglePause}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer backdrop-blur-xs ${
-                isPaused
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer backdrop-blur-xs ${isPaused
                   ? 'bg-[#E1C755] text-[#171717] border-[#E1C755]'
                   : 'bg-black/60 text-zinc-200 border-white/20 hover:text-white hover:border-white/40'
-              }`}
+                }`}
               title={isPaused ? 'Resume auto-rotation' : 'Pause auto-rotation'}
               aria-label={isPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
             >

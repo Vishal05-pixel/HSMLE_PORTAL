@@ -431,7 +431,7 @@ View lead in Staff Admin: http://127.0.0.1:5173/admin
 
     else:
         # Customer Thank-You Acknowledgement Email
-        subject = "RFQ Received – HSMLE India Corporation"
+        subject = "RFQ Received – HSMLE INDIA Corporation"
 
         # Dynamic customer or company display name with safe fallback
         if rfq.customer:
@@ -496,14 +496,14 @@ View lead in Staff Admin: http://127.0.0.1:5173/admin
 
         body_text = f"""Hello {customer_or_company_name},
 
-Thank you for contacting HSMLE India Corporation. We have received your quotation request.
+Thank you for contacting HSMLE INDIA Corporation. We have received your quotation request.
 
 Reference: {rfq.enquiry_reference}
 
 Our technical sales team will review your requirements and contact you regarding the quotation.{brochures_text_block}
 
 Regards,
-HSMLE India Corporation""".strip()
+HSMLE INDIA Corporation""".strip()
 
         body_html = f"""
 <!DOCTYPE html>
@@ -511,7 +511,7 @@ HSMLE India Corporation""".strip()
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RFQ Received – HSMLE India Corporation</title>
+  <title>RFQ Received – HSMLE INDIA Corporation</title>
 </head>
 <body style="margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F5F5F5; color: #171717; line-height: 1.5;">
   <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden;">
@@ -540,7 +540,7 @@ HSMLE India Corporation""".strip()
         </p>
 
         <p style="font-size: 13px; color: #525252; margin: 0 0 18px; line-height: 1.6;">
-          Thank you for contacting HSMLE India Corporation. We have received your quotation request.
+          Thank you for contacting HSMLE INDIA Corporation. We have received your quotation request.
         </p>
 
         <!-- Reference Callout -->
@@ -572,7 +572,7 @@ HSMLE India Corporation""".strip()
 
         <!-- Contact & Works Details -->
         <div style="border-top: 1px solid #E5E5E5; padding-top: 18px; font-size: 12px; color: #525252;">
-          <p style="margin: 0; color: #171717;">Regards,<br><strong>HSMLE India Corporation</strong></p>
+          <p style="margin: 0; color: #171717;">Regards,<br><strong>HSMLE INDIA Corporation</strong></p>
           <p style="margin: 4px 0 14px; font-size: 11px; color: #737373;">{company_config.LEGAL_STATUS} &bull; GSTIN: {company_config.GSTIN}</p>
           
           <table width="100%" style="font-size: 12px; color: #525252;" cellpadding="2" cellspacing="0">

@@ -415,7 +415,10 @@ def trigger_database_backup(
         from scripts.backup_db import perform_hot_backup
         db_path = settings.sqlite_db_path
         if db_path is None:
-            raise HTTPException(status_code=400, detail="SQLite hot backup is only supported for file-based SQLite databases")
+            raise HTTPException(
+                status_code=400,
+                detail="Manual SQLite hot backup is only applicable to file-based SQLite databases. Managed PostgreSQL (Neon) backups are handled via Point-in-Time Recovery (PITR)."
+            )
         res = perform_hot_backup(source_db_path=db_path, backup_dir=settings.backup_dir)
         return {
             "success": True,
@@ -442,6 +445,13 @@ def get_backups_list(
         raise HTTPException(status_code=403, detail="Super-admin privilege required to inspect backups")
     
     from backend.config import settings
+    if settings.sqlite_db_path is None:
+        return {
+            "total": 0,
+            "backups": [],
+            "storage_mode": "managed_postgresql",
+            "message": "Backups are managed automatically via Neon PostgreSQL Point-in-Time Recovery (PITR)."
+        }
     from scripts.backup_db import list_backups
     backups = list_backups(backup_dir=settings.backup_dir)
     return {

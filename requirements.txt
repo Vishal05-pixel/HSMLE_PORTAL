@@ -12,6 +12,7 @@ idna==3.20
 opentelemetry-api==1.45.1
 pydantic==2.14.1
 pydantic_core==2.50.1
+psycopg[binary]==3.3.9
 python-multipart==0.0.32
 soupsieve==3.0.4
 SQLAlchemy==2.1.6

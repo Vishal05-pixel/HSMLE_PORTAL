@@ -1,5 +1,5 @@
 """
-HSMLE India Corporation — Phase 2 Notification Test Suite
+HSMLE INDIA Corporation — Phase 2 Notification Test Suite
 Tests for:
 1. Brevo Transactional Email API Dispatch & Response Parsing
 2. Customer Thank-You Acknowledgement & Sales Notification Separation
@@ -269,12 +269,12 @@ class TestNotificationService(unittest.TestCase):
         # 2. Customer Acknowledgement Checks
         customer_to = customer_payload["to"][0]["email"]
         self.assertEqual(customer_to, "rajesh.sharma@example.com")
-        self.assertEqual(customer_payload["subject"], "RFQ Received – HSMLE India Corporation")
-        self.assertIn("Thank you for contacting HSMLE India Corporation. We have received your quotation request.", customer_payload["htmlContent"])
+        self.assertEqual(customer_payload["subject"], "RFQ Received – HSMLE INDIA Corporation")
+        self.assertIn("Thank you for contacting HSMLE INDIA Corporation. We have received your quotation request.", customer_payload["htmlContent"])
         self.assertIn("Reference: HSM-RFQ-2026-TEST", customer_payload["textContent"])
         self.assertIn("Our technical sales team will review your requirements and contact you regarding the quotation.", customer_payload["htmlContent"])
         self.assertIn("Regards,", customer_payload["htmlContent"])
-        self.assertIn("HSMLE India Corporation", customer_payload["htmlContent"])
+        self.assertIn("HSMLE INDIA Corporation", customer_payload["htmlContent"])
         self.assertIn(company_config.PRIMARY_PHONE, customer_payload["htmlContent"])
         self.assertIn(company_config.GSTIN, customer_payload["htmlContent"])
 
@@ -1219,7 +1219,7 @@ class TestNotificationService(unittest.TestCase):
         rfq_ref = "HSM-RFQ-2026-9419"
         prod_name = "Advanced Digital Vickers Hardness Tester"
         msg = (
-            f"Hello HSMLE India Corporation, I have submitted an RFQ enquiry "
+            f"Hello HSMLE INDIA Corporation, I have submitted an RFQ enquiry "
             f"(Reference: {rfq_ref}) for {prod_name}. Please confirm my enquiry and share the quotation details."
         )
         encoded = urllib.parse.quote(msg)

@@ -21,7 +21,8 @@ logger = logging.getLogger("hsmle.main")
 async def lifespan(_app: FastAPI):
     db_status = verify_database_ready()
     logger.info(
-        "Database verified on startup: %s active products across %s categories.",
+        "Database verified on startup (%s): %s active products across %s categories.",
+        db_status["dialect"],
         db_status["products_count"],
         db_status["categories_count"],
     )
@@ -32,7 +33,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Official HSMLE India Corporation Business Portal API",
+    description="Official HSMLE INDIA Corporation Business Portal API",
     lifespan=lifespan,
 )
 
@@ -61,9 +62,10 @@ def health_check():
         db_status = verify_database_ready()
         return {
             "status": "healthy",
-            "company": "HSMLE India Corporation",
+            "company": "HSMLE INDIA Corporation",
             "version": settings.VERSION,
             "database": db_status["database"],
+            "dialect": db_status["dialect"],
             "products_count": db_status["products_count"],
             "categories_count": db_status["categories_count"],
         }
@@ -73,7 +75,7 @@ def health_check():
             status_code=503,
             content={
                 "status": "unhealthy",
-                "company": "HSMLE India Corporation",
+                "company": "HSMLE INDIA Corporation",
                 "version": settings.VERSION,
                 "database": "error",
                 "detail": str(exc),

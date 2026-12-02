@@ -1,6 +1,6 @@
-# HSMLE India Corporation — Render Blueprint (Docker Web Service + Persistent SQLite Disk)
-# NOTE: Persistent Disks on Render require a paid Web Service plan (Starter or higher)
-# plus per-GB Persistent Disk billing. Review RENDER_DEPLOYMENT_GUIDE.md before deploying.
+# HSMLE INDIA Corporation — Render Blueprint (100% Free Docker Web Service + Free Neon PostgreSQL)
+# Persistent data is hosted in Neon PostgreSQL Free Tier via DATABASE_URL (configured in Render Dashboard).
+# NOTE: Render Free Web Services spin down after 15 minutes of inactivity (~30-50s cold start on first wake).
 
 services:
   - type: web
@@ -9,28 +9,18 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     region: singapore
-    # Paid plan required for Render Persistent Disks (Free tier does NOT support disks)
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
-    disk:
-      name: hsmle-sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: HOST
         value: 0.0.0.0
+      # Neon PostgreSQL connection string — configure in Render Dashboard (NEVER commit credentials to Git)
       - key: DATABASE_URL
-        value: sqlite:////var/data/backend_portal.db
-      - key: BACKUP_DIR
-        value: /var/data/backups
+        sync: false
       - key: REQUIRE_EXISTING_DB
         value: "true"
-      - key: SQLITE_JOURNAL_MODE
-        value: WAL
-      - key: SQLITE_BUSY_TIMEOUT_MS
-        value: "30000"
       - key: CORS_ORIGINS
         value: https://hsmle--india-website.web.app,https://hsmle--india-website.firebaseapp.com,http://localhost:5173,http://127.0.0.1:5173
       # Secrets — configure in Render Dashboard (NEVER commit real values to Git)

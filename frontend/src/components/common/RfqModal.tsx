@@ -561,7 +561,7 @@ export const RfqModal: React.FC = () => {
                         className="w-4 h-4 mt-0.5 rounded text-[#171717] focus:ring-[#E1C755] border-[#E5E5E5]"
                       />
                       <label htmlFor="rfq-consent" className="text-[11px] text-[#525252] leading-tight font-medium">
-                        I authorize HSMLE India Corporation to send technical specification proposals, pricing quotations, and NABL calibration details.
+                        I authorize HSMLE INDIA Corporation to send technical specification proposals, pricing quotations, and NABL calibration details.
                       </label>
                     </div>
 

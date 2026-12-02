@@ -97,6 +97,7 @@ reports/*
 scripts/*
 !scripts/backup_db.py
 !scripts/init_render_db.py
+!scripts/migrate_sqlite_to_postgres.py
 
 # Exclude local phase audit reports & contact sheets at repo root
 phase*.md

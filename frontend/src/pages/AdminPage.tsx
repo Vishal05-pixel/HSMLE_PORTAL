@@ -857,7 +857,7 @@ export const AdminPage: React.FC = () => {
 
                   <a
                     href={`https://wa.me/${selectedEnquiry.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                      `Hello ${selectedEnquiry.customer_name}, this is HSMLE India Corporation regarding your Quotation Request Ref: ${selectedEnquiry.rfq_number}.`
+                      `Hello ${selectedEnquiry.customer_name}, this is HSMLE INDIA Corporation regarding your Quotation Request Ref: ${selectedEnquiry.rfq_number}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -869,7 +869,7 @@ export const AdminPage: React.FC = () => {
 
                   <a
                     href={`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(
-                      `HSMLE India Quotation Proposal - Ref: ${selectedEnquiry.rfq_number}`
+                      `HSMLE INDIA Quotation Proposal - Ref: ${selectedEnquiry.rfq_number}`
                     )}`}
                     className="px-3 py-1.5 bg-white hover:bg-[#F5F5F5] text-[#171717] border border-[#E5E5E5] font-bold rounded-md flex items-center space-x-1"
                     title="Open mail client to send a manual formal quotation proposal"

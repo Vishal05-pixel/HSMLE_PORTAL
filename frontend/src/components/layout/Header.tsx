@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   isTransparent ? 'text-[#E1C755]' : 'text-[#777777]'
                 }`}
               />
-              Ghaziabad Works (Plot-63, Bayana) &amp; Registered Office
+              Ghaziabad Works (Meerut Road) &amp; Registered Office
             </span>
             <span
               className={`hidden xl:inline font-medium ${
@@ -198,7 +198,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
       {/* 2. Main Navigation Bar */}
       <div className="container-site flex items-center justify-between gap-4 py-3">
         {/* Brand / Logo */}
-        <Link to="/" className="flex items-center gap-3 shrink-0 group" aria-label="HSMLE India — Home">
+        <Link to="/" className="flex items-center gap-3 shrink-0 group" aria-label="HSMLE INDIA — Home">
           <div
             className={`relative flex items-center justify-center p-1 rounded border transition-colors shadow-2xs ${
               isTransparent
@@ -208,7 +208,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           >
             <img
               src="/images/brand/hsmle-logo.png"
-              alt="HSMLE India logo"
+              alt="HSMLE INDIA logo"
               width={44}
               height={44}
               className="h-9 sm:h-10 w-auto object-contain"
@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   isTransparent ? 'text-white' : 'text-[#171717]'
                 }`}
               >
-                HSMLE India
+                HSMLE INDIA
               </span>
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E1C755]"></span>
             </div>
@@ -510,7 +510,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 }`
               }
             >
-              Contact &amp; Bayana Works
+              Contact &amp; Meerut Road Works
             </NavLink>
             <Link
               to="/admin"

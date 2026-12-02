@@ -82,7 +82,7 @@ export const ContactPage: React.FC = () => {
             <span>Corporate Head Office &amp; Works</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-[#171717] tracking-tight">
-            Contact HSMLE India Corporation
+            Contact HSMLE INDIA Corporation
           </h1>
           <p className="text-sm sm:text-base text-[#525252] max-w-2xl leading-relaxed">
             Direct communication channels for machine quotations, technical demonstrations, custom load setups, calibration support, and factory visits.
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs text-[#525252] leading-relaxed">
-                Plot-63, Village Bayana, Near Wave City, Ghaziabad, Uttar Pradesh 201002, India
+                Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh
               </p>
               <div className="text-xs text-[#525252] flex items-center space-x-2 pt-2 border-t border-[#E5E5E5]">
                 <span className="font-medium text-[#777777]">Direct Helpline:</span>
@@ -190,7 +190,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <h3 className="text-2xl font-black text-[#171717]">Enquiry Registered</h3>
                 <p className="text-xs sm:text-sm text-[#525252] max-w-md mx-auto leading-relaxed">
-                  Thank you for contacting HSMLE India Corporation. Your enquiry has been recorded in the database under Reference ID:
+                  Thank you for contacting HSMLE INDIA Corporation. Your enquiry has been recorded in the database under Reference ID:
                 </p>
                 <div className="font-mono text-base font-bold text-[#171717] bg-[#F5F4F0] border border-[#E5E5E5] py-2 px-4 rounded-md inline-block">
                   {successReference}
@@ -385,7 +385,7 @@ export const ContactPage: React.FC = () => {
           {/* Interactive OpenStreetMap Embed */}
           <div className="h-72 w-full rounded-lg overflow-hidden border border-[#E5E5E5]">
             <iframe
-              title="HSMLE India Corporation Location"
+              title="HSMLE INDIA Corporation Location"
               width="100%"
               height="100%"
               frameBorder="0"

@@ -137,7 +137,7 @@ export const ProductDetailPage: React.FC = () => {
   })();
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        `Hello HSMLE India Corporation, I would like to enquire about: ${product.name} ${product.model_number ? `(Model: ${product.model_number})` : ''}. Please provide technical specifications and commercial quotation.`
+        `Hello HSMLE INDIA Corporation, I would like to enquire about: ${product.name} ${product.model_number ? `(Model: ${product.model_number})` : ''}. Please provide technical specifications and commercial quotation.`
       )}`
     : '';
 
@@ -795,7 +795,7 @@ export const ProductDetailPage: React.FC = () => {
             className="px-4 sm:px-8 py-3 bg-[#171717]/90 border-t border-[#262626] flex items-center justify-between text-xs text-zinc-400 z-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <span>HSMLE India Corporation · Verified Product Photography</span>
+            <span>HSMLE INDIA Corporation · Verified Product Photography</span>
             <span className="hidden sm:inline font-mono text-[11px]">
               Click image to cycle zoom (100% → 150% → 200%) · Press Esc to close
             </span>

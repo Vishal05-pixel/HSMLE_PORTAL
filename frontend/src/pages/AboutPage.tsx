@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
+import {
   ShieldCheck, CheckCircle2, FileCheck, Star
 } from 'lucide-react';
 import { api } from '../services/api';
@@ -26,7 +26,7 @@ export const AboutPage: React.FC = () => {
             <span>ISO 9001:2015 Certified Manufacturing Enterprise</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-[#171717] tracking-tight">
-            About HSMLE India Corporation
+            About HSMLE INDIA Corporation
           </h1>
           <p className="text-sm sm:text-base text-[#525252] max-w-3xl leading-relaxed">
             Pioneering high-precision dimensional metrology, hardness testing systems, and metallographic sample preparation instruments for engineering institutions, automotive tier-1 suppliers, foundries, and defense laboratories across India.
@@ -43,7 +43,7 @@ export const AboutPage: React.FC = () => {
               </h2>
             </div>
             <p>
-              Established in <strong className="text-[#171717]">2019</strong>, <strong className="text-[#171717]">HSMLE India Corporation</strong> is a recognized leader in precision material testing and dimensional metrology across India. Headquartered in <strong className="text-[#171717]">Ghaziabad, Uttar Pradesh</strong>, we engineer, manufacture, and supply comprehensive quality testing instruments.
+              Established in <strong className="text-[#171717]">2019</strong>, <strong className="text-[#171717]">HSMLE INDIA Corporation</strong> is a recognized leader in precision material testing and dimensional metrology across India. Headquartered in <strong className="text-[#171717]">Ghaziabad, Uttar Pradesh</strong>, we engineer, manufacture, and supply comprehensive quality testing instruments.
             </p>
             <p>
               Our core product lines encompass Micro Vickers Hardness Testers, Rockwell and Brinell Hardness Testers, ASTM B117 compliant Salt Spray Chambers, Heavy-Duty Abrasive Cutting Machines, Variable Speed Specimen Polishers, Profile Projectors, and Vision Measuring Machines.
@@ -58,12 +58,12 @@ export const AboutPage: React.FC = () => {
                 <div className="h-44 overflow-hidden">
                   <img
                     src="/images/facility/factory-exterior.jpg"
-                    alt="HSMLE Manufacturing Works — Plot-63 Bayana, Ghaziabad"
+                    alt="HSMLE Manufacturing Works — Meerut Road, Ghaziabad"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-3 text-[11px] font-semibold text-[#171717] bg-white border-t border-[#E5E5E5] flex items-center justify-between">
-                  <span>Bayana Works Facility</span>
+                  <span>Meerut Road Works Facility</span>
                   <span className="text-[#777777] font-mono text-[10px]">Ghaziabad, UP</span>
                 </div>
               </div>
@@ -114,7 +114,7 @@ export const AboutPage: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="flex justify-between py-2 border-b border-[#E5E5E5]">
                 <span className="text-[#525252] font-medium">Legal Corporate Name:</span>
-                <span className="font-bold text-[#171717] text-right">HSMLE India Corporation</span>
+                <span className="font-bold text-[#171717] text-right">HSMLE INDIA Corporation</span>
               </div>
               <div className="flex justify-between py-2 border-b border-[#E5E5E5]">
                 <span className="text-[#525252] font-medium">Quality Management System:</span>
@@ -140,7 +140,7 @@ export const AboutPage: React.FC = () => {
               <div className="flex justify-between py-2">
                 <span className="text-[#525252] font-medium">Manufacturing Works:</span>
                 <span className="font-medium text-[#171717] text-right max-w-[210px] leading-snug">
-                  Plot-63, Village Bayana, Near Wave City, Ghaziabad 201002
+                  Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh
                 </span>
               </div>
             </div>
@@ -196,7 +196,7 @@ export const AboutPage: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-[#525252] leading-relaxed">
-                Published directory rating for HSMLE India Corporation. Review count is unverified on the platform and thus transparently omitted.
+                Published directory rating for HSMLE INDIA Corporation. Review count is unverified on the platform and thus transparently omitted.
               </p>
               <div className="text-[11px] text-[#777777] font-mono">
                 Source: TradeIndia B2B Directory

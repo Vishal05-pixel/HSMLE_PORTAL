@@ -16,7 +16,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     alt: 'HSMLE Precision Tooling, Lathe Machining & Welding Works at Ghaziabad',
     eyebrow: 'PRECISION TOOLING & MACHINING WORKS',
     title: 'In-House Lathe Turning, Grinding & Assembly Floor',
-    subtitle: 'Plot-63, Village Bayana, Near Wave City, Ghaziabad 201002',
+    subtitle: 'Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003, Uttar Pradesh',
     objectPosition: 'object-center',
   },
   {
@@ -108,7 +108,7 @@ export const ValuesFacilityCarousel: React.FC = () => {
           <span className="text-neutral-500">/</span>
           <span className="text-neutral-300">{String(total).padStart(2, '0')}</span>
           <span className="hidden sm:inline text-neutral-400 font-sans font-semibold ml-1">
-            · Bayana Works Live Floor
+            · Meerut Road Works Live Floor
           </span>
         </div>
 

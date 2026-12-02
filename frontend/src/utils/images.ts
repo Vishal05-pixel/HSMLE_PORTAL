@@ -14,16 +14,16 @@ const RENDITION_RE = /-(?:125x125|250x250|500x500|1000x1000)(\.(?:jpe?g|png|webp
  * Preserved strictly for Pilot 01 to 05.
  */
 export const APPROVED_PILOT_ENHANCED_REGISTRY: Record<string, string> = {
-  'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
-  'abrasive_cutting_machine_hcm_150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
+  'abrasive_cutting_machine_hcm_150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'digital-optical-brinell-hardness-tester': '/images/products/enhanced/Digital_Brinell_Hardness_Tester_HBS-3000.jpg',
   'digital_brinell_hardness_tester_hbs-3000': '/images/products/enhanced/Digital_Brinell_Hardness_Tester_HBS-3000.jpg',
   'double-disc-variable-speed-grinding-and-polishing-machine-mp-2b': '/images/products/hsmle-branded/Double_Disc_Variable_Speed_Grinding_MP-2B_img.jpg',
   'double_disc_variable_speed_grinding_mp-2b': '/images/products/enhanced/Double_Disc_Variable_Speed_Grinding_and_Polishing_Machine_MP-2B.jpg',
   'hbs-3000': '/images/products/enhanced/Digital_Brinell_Hardness_Tester_HBS-3000.jpg',
-  'hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
-  'hcm-150-abrasive-cutting-machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
-  'hcm_150_abrasive_cutting_machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
+  'hcm-150-abrasive-cutting-machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
+  'hcm_150_abrasive_cutting_machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'horizontal-profile-projector': '/images/products/hsmle-branded/Horizontal_Profile_Projector_JTDHB12_img.jpg',
   'horizontal_profile_projector_jtdhb12': '/images/products/enhanced/Horizontal_Profile_Projector_JTDHB12.jpg',
   'hsc-270l': '/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.jpg',
@@ -32,8 +32,8 @@ export const APPROVED_PILOT_ENHANCED_REGISTRY: Record<string, string> = {
   'salt-spray-chamber-270-liter': '/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.jpg',
   'salt_spray_chamber_270_litres_hsc-270l': '/images/products/enhanced/Cass_Corrosion_Resistance_Salt_Spray_Chamber_270_Liter.jpg',
   'salt_spray_chamber_hsc-270l': '/images/products/enhanced/Cass_Corrosion_Resistance_Salt_Spray_Chamber_270_Liter.jpg',
-  'specimen-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
-  'specimen_cutting_machine_hcm_150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'specimen-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
+  'specimen_cutting_machine_hcm_150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'variable_speed_grinder_polisher_mp-2b': '/images/products/enhanced/Double_Disc_Variable_Speed_Grinding_and_Polishing_Machine_MP-2B.jpg',
 };
 
@@ -45,9 +45,9 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'abrasive-belt-grinder': '/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_(Belt_Grinder)_img.jpg',
   'abrasive-belt-grinder-2': '/images/products/hsmle-branded/Abrasive_Belt_Grinder_img.jpg',
   'abrasive-cutting-machine': '/images/products/hsmle-branded/Manual_Metallographic_Specimen_Cutting_Machine_Q-2_img.jpg',
-  'abrasive-cutting-machine-2': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg',
+  'abrasive-cutting-machine-2': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg?v=2',
   'abrasive-cutting-machine-hcm-100': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_100_img.jpg',
-  'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'abrasive-cutting-machine-hcm-200': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_200_img.jpg',
   'abrasive-cutting-machine-hcm-50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
   'abrasive-cutting-machine-in-delhi': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_In_Delhi_img.jpg',
@@ -98,7 +98,7 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'fully-automatic-digital-micro-vickers-hardness-tester': '/images/products/hsmle-branded/Fully_Automatic_Digital_Micro_Vickers_Hardness_Tester_img.jpg',
   'grinder-machine-single-side-belt': '/images/products/hsmle-branded/Grinder_Machine_Single_Side_Belt_img.jpg',
   'handheld-portable-metallographic-microscope-ep-x': '/images/products/hsmle-branded/Handheld_Portable_Metallographic_Microscope_100X_–_400X_EP_X_img.jpg',
-  'hcm-150-abrasive-cutting-machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'hcm-150-abrasive-cutting-machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'hcm-200-abrasive-cutting-machine': '/images/products/hsmle-branded/HCM_200_Abrasive_Cutting_Machine_img.jpg',
   'hcm-50-abrasive-cutting-machine': '/images/products/hsmle-branded/Hcm_50_Abrasive_Cutting_Machine_img.jpg?v=2',
   'hcm-50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
@@ -167,7 +167,7 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'single-belt-grinder-with-dust-collector': '/images/products/hsmle-branded/Single_Belt_Grinder_With_Dust_Collector_img.jpg',
   'specimen-cutting-machine': '/images/products/hsmle-branded/Manual_Automatic_Metallographic_Specimen_Cutting_Q-100B_img.jpg',
   'specimen-cutting-machine-hcm-100': '/images/products/hsmle-branded/Specimen_Cutting_Machine_HCM_100_img.jpg',
-  'specimen-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg',
+  'specimen-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'specimen-cutting-machine-hcm-200': '/images/products/hsmle-branded/Specimen_Cutting_Machine_HCM_200_img.jpg',
   'specimen-cutting-machine-hcm-50': '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_50_img.jpg?v=2',
   'spectro-aluminium-disc-polishing-machine': '/images/products/hsmle-branded/Spectro_aluminium_disc_polishing_machine_img.jpg',
@@ -1026,7 +1026,7 @@ export const resolveApprovedEnhancedImage = (
   
   // Product ID 2 must display its own heavy cutter master image
   if (slugOrModel === 'abrasive-cutting-machine-2') {
-    return STANDARDIZED_CATALOGUE_IMAGE_MAP['abrasive-cutting-machine-2'] || '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg';
+    return STANDARDIZED_CATALOGUE_IMAGE_MAP['abrasive-cutting-machine-2'] || '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg?v=2';
   }
 
   // Check exact product slug in standardized catalogue map first

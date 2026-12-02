@@ -54,14 +54,14 @@ const MANUFACTURING_VALUES: ValuePillar[] = [
     title: 'Quality Commitment',
     tagline: 'ISO 9001:2015 Certified Manufacturing & Pre-Dispatch QC',
     image: '/images/facility/machine-shop.jpg',
-    imageAlt: 'HSMLE India Corporation manufacturing works at UPSIDC Ghaziabad',
-    description: 'Operating from Plot-63 Bayana and our registered facilities in Ghaziabad, UP, all machinery is subjected to comprehensive multi-stage electrical testing, mechanical alignment, and documented pre-dispatch inspection.',
+    imageAlt: 'HSMLE INDIA Corporation manufacturing works on Meerut Road, Ghaziabad',
+    description: 'Operating from Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003 and our registered facilities in Ghaziabad, UP, all machinery is subjected to comprehensive multi-stage electrical testing, mechanical alignment, and documented pre-dispatch inspection.',
     keyPoints: [
       'ISO 9001:2015 certified quality management processes',
       'Full factory operational pre-testing prior to customer delivery',
       'Direct manufacturer technical support, installation and spares'
     ],
-    specsTag: 'Ghaziabad Works · Plot-63 Bayana',
+    specsTag: 'Ghaziabad Works · Meerut Road',
     exploreLink: '/about-us'
   },
   {
@@ -201,7 +201,7 @@ export const ManufacturingValues: React.FC = () => {
               Manufactured in Ghaziabad under ISO 9001:2015 Quality Standards
             </h4>
             <p className="text-xs text-neutral-400 max-w-2xl">
-              All machines leave our Plot-63 Bayana works fully assembled, factory-inspected, and calibrated with documentation traceable to national and international metrology standards.
+              All machines leave our Meerut Road, Ghaziabad works fully assembled, factory-inspected, and calibrated with documentation traceable to national and international metrology standards.
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export const ManufacturingValues: React.FC = () => {
               to="/about-us"
               className="btn btn-gold text-xs font-bold px-5 py-2.5 rounded-lg shadow-sm"
             >
-              Tour Bayana Works
+              Tour Manufacturing Works
             </Link>
             <Link
               to="/contact"
