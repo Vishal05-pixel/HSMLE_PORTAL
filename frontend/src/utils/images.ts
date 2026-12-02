@@ -48,7 +48,7 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'abrasive-cutting-machine-2': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg?v=2',
   'abrasive-cutting-machine-hcm-100': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_100_img.jpg',
   'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
-  'abrasive-cutting-machine-hcm-200': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_200_img.jpg',
+  'abrasive-cutting-machine-hcm-200': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_img.jpg?v=2',
   'abrasive-cutting-machine-hcm-50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
   'abrasive-cutting-machine-in-delhi': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_In_Delhi_img.jpg',
   'advanced-digital-vickers-hardness': '/images/products/hsmle-branded/Advanced_Digital_Vickers_Hardness_img.jpg',
@@ -1027,6 +1027,9 @@ export const resolveApprovedEnhancedImage = (
   const rawIdentifier = (identifierOrUrl || '').toLowerCase().trim();
   if (rawIdentifier.includes('498359167') || rawIdentifier.includes('hcm_200_abrasive_cutting_machine_view2_img')) {
     return '/images/products/hsmle-branded/HCM_200_Abrasive_Cutting_Machine_view2_img.jpg?v=2';
+  }
+  if (rawIdentifier.includes('498376482') || rawIdentifier.includes('abrasive_cutting_machine_hcm_200_view2_img')) {
+    return '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_view2_img.jpg?v=2';
   }
   
   // Product ID 2 must display its own heavy cutter master image
