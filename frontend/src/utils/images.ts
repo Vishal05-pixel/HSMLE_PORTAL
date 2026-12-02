@@ -42,11 +42,11 @@ export const APPROVED_PILOT_ENHANCED_REGISTRY: Record<string, string> = {
  */
 export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   '3d-cnc-bridge-coordinate-measuring-machine-jt686': '/images/products/hsmle-branded/3D_CNC_Bridge_Coordinate_Measuring_Machine_img.jpg',
-  'abrasive-belt-grinder': '/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_(Belt_Grinder)_img.jpg',
+  'abrasive-belt-grinder': '/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=2',
   'abrasive-belt-grinder-2': '/images/products/hsmle-branded/Abrasive_Belt_Grinder_img.jpg',
   'abrasive-cutting-machine': '/images/products/hsmle-branded/Manual_Metallographic_Specimen_Cutting_Machine_Q-2_img.jpg',
   'abrasive-cutting-machine-2': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg?v=2',
-  'abrasive-cutting-machine-hcm-100': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_100_img.jpg',
+  'abrasive-cutting-machine-hcm-100': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_100_img.jpg',
   'abrasive-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
   'abrasive-cutting-machine-hcm-200': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_img.jpg?v=2',
   'abrasive-cutting-machine-hcm-50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
@@ -166,9 +166,9 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'single-belt-grinder-table-top-modal': '/images/products/hsmle-branded/Single_Belt_Grinder_Table_Top_Modal_img.jpg',
   'single-belt-grinder-with-dust-collector': '/images/products/hsmle-branded/Single_Belt_Grinder_With_Dust_Collector_img.jpg',
   'specimen-cutting-machine': '/images/products/hsmle-branded/Manual_Automatic_Metallographic_Specimen_Cutting_Q-100B_img.jpg',
-  'specimen-cutting-machine-hcm-100': '/images/products/hsmle-branded/Specimen_Cutting_Machine_HCM_100_img.jpg',
+  'specimen-cutting-machine-hcm-100': '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_100_img.jpg',
   'specimen-cutting-machine-hcm-150': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
-  'specimen-cutting-machine-hcm-200': '/images/products/hsmle-branded/Specimen_Cutting_Machine_HCM_200_img.jpg',
+  'specimen-cutting-machine-hcm-200': '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_200_img.jpg?v=2',
   'specimen-cutting-machine-hcm-50': '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_50_img.jpg?v=2',
   'spectro-aluminium-disc-polishing-machine': '/images/products/hsmle-branded/Spectro_aluminium_disc_polishing_machine_img.jpg',
   'spectro-metal-disc-polishing-machine': '/images/products/hsmle-branded/Spectro_Polishing_Machine_img.jpg',
@@ -418,12 +418,12 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'portable-digital-ultrasonic-flaw-detector-efd-500t': '/images/products/hsmle-branded/Digital_Ultrasonic_Flaw_Detector_EFD-500T_img.jpg',
   'inverted-trinocular-metal-microstructure-microscope-e-500a': '/images/products/hsmle-branded/Inverted_Trinocular_Metal_Microstructure_Microscope_E-500A_img.jpg',
   'trinocular-metallurgical-microscope': '/images/products/hsmle-branded/Trinocular_Metallurgical_Microscope_img.jpg',
-  'precision-low-speed-diamond-saw-dtq-5': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg',
+  'precision-low-speed-diamond-saw-dtq-5': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg?v=2',
   'hcc-a-800l': '/images/products/hsmle-branded/Cass_Corrosion_Resistance_Salt_Spray_800L_HCC-A-SERIES_img.jpg',
   'uci-1': '/images/products/hsmle-branded/Ultrasonic_Contact_Impedance_Hardness_Tester_UCI-1_img.jpg',
   'efd-500t': '/images/products/hsmle-branded/Digital_Ultrasonic_Flaw_Detector_EFD-500T_img.jpg',
   'e-500a': '/images/products/hsmle-branded/Inverted_Trinocular_Metal_Microstructure_Microscope_E-500A_img.jpg',
-  'dtq-5': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg',
+  'dtq-5': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg?v=2',
   'cass_corrosion_resistance_salt_spray_800l_hcc-a-series_img': '/images/products/hsmle-branded/Cass_Corrosion_Resistance_Salt_Spray_800L_HCC-A-SERIES_img.jpg',
   'salt_spray_test_machine_800_liter_img': '/images/products/hsmle-branded/Salt_Spray_Test_Machine_800_Liter_img.jpg',
   'salt_spray_test_chambers_category_touch_img': '/images/products/hsmle-branded/Salt_Spray_Test_Chambers_Category_Touch_img.jpg',
@@ -431,7 +431,7 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'digital_ultrasonic_flaw_detector_efd-500t_img': '/images/products/hsmle-branded/Digital_Ultrasonic_Flaw_Detector_EFD-500T_img.jpg',
   'inverted_trinocular_metal_microstructure_microscope_e-500a_img': '/images/products/hsmle-branded/Inverted_Trinocular_Metal_Microstructure_Microscope_E-500A_img.jpg',
   'trinocular_metallurgical_microscope_img': '/images/products/hsmle-branded/Trinocular_Metallurgical_Microscope_img.jpg',
-  'precision_low_speed_diamond_saw_dtq-5_img': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg',
+  'precision_low_speed_diamond_saw_dtq-5_img': '/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg?v=2',
 };
 
 /**
@@ -1013,6 +1013,27 @@ export const APPROVED_MASTER_REGISTRY: Set<string> = new Set([
 ]);
 
 /**
+ * Explicit approved gallery overrides (ensures both local SQLite and Neon PostgreSQL
+ * display the exact approved photo set without redundant/duplicate gallery entries).
+ */
+export const GALLERY_OVERRIDE_BY_SLUG: Record<string, string[]> = {
+  'abrasive-belt-grinder': ['/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=2'],
+  'abrasive-belt-grinder-2': ['/images/products/hsmle-branded/Abrasive_Belt_Grinder_img.jpg'],
+  'belt-grinder-table-top-modal': ['/images/products/hsmle-branded/Belt_Grinder_Table_Top_Modal_img.jpg'],
+  'grinder-machine-single-side-belt': ['/images/products/hsmle-branded/Grinder_Machine_Single_Side_Belt_img.jpg'],
+  'heavy-duty-abrasive-belt-grinder': ['/images/products/hsmle-branded/Heavy_Duty_Abrasive_Belt_Grinder_img.jpg'],
+  'single-belt-grinder-table-top-modal': ['/images/products/hsmle-branded/Single_Belt_Grinder_Table_Top_Modal_img.jpg'],
+  'single-belt-grinder-with-dust-collector': ['/images/products/hsmle-branded/Single_Belt_Grinder_With_Dust_Collector_img.jpg'],
+  'precision-low-speed-diamond-saw-dtq-5': ['/images/products/hsmle-branded/Precision_Low_Speed_Diamond_Saw_DTQ-5_img.jpg?v=2'],
+  'specimen-cutting-machine-hcm-200': [
+    '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_200_img.jpg?v=2',
+    '/images/products/hsmle-branded/Specimen_Cutting_Machine_Hcm_200_view2_img.jpg?v=2',
+  ],
+  'abrasive-cutting-machine-hcm-50': ['/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2'],
+  'abrasive-cutting-machine-hcm-150': ['/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2'],
+};
+
+/**
  * Resolves standardized master image or pilot enhanced photograph.
  */
 export const resolveApprovedEnhancedImage = (
@@ -1030,6 +1051,9 @@ export const resolveApprovedEnhancedImage = (
   }
   if (rawIdentifier.includes('498376482') || rawIdentifier.includes('abrasive_cutting_machine_hcm_200_view2_img')) {
     return '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_view2_img.jpg?v=2';
+  }
+  if (!slugOrModel && (rawIdentifier.startsWith('http://') || rawIdentifier.startsWith('https://'))) {
+    return null;
   }
   
   // Product ID 2 must display its own heavy cutter master image

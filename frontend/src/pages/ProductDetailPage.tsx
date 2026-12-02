@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
-  ChevronRight, Download, Send, Plus, Check, Layers, 
+  ChevronLeft, ChevronRight, Download, Send, Plus, Check, Layers, 
   ShieldCheck, Share2, MessageCircle, Phone, ArrowLeft, Eye,
   FileText, ExternalLink, Sparkles, ZoomIn, ZoomOut, Maximize2, X, RotateCcw
 } from 'lucide-react';
@@ -9,7 +9,7 @@ import { api, buildApiUrl } from '../services/api';
 import { Product } from '../types';
 import { useRfq } from '../context/RfqContext';
 import { ProductCard } from '../components/common/ProductCard';
-import { hiResImage, stdImage, productSrcSet, fallbackToOriginal, isApprovedEnhancedImage } from '../utils/images';
+import { hiResImage, stdImage, productSrcSet, fallbackToOriginal, isApprovedEnhancedImage, GALLERY_OVERRIDE_BY_SLUG } from '../utils/images';
 import { 
   DemonstrationVideoPlayer, 
   extractYoutubeId, 
@@ -28,7 +28,7 @@ export const ProductDetailPage: React.FC = () => {
   const { addToBasket, openRfqModal, addToCompare, removeFromCompare, isInCompare, basket } = useRfq();
 
   const [product, setProduct] = useState<Product | null>(null);
-  const [selectedImage, setSelectedImage] = useState<string>('');
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'specs' | 'description' | 'applications'>('specs');
@@ -37,11 +37,42 @@ export const ProductDetailPage: React.FC = () => {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxZoom, setLightboxZoom] = useState(1);
 
+  const validModel =
+    product?.model_number &&
+    !['N/A', 'NA', 'NONE', '-', '--'].includes(product.model_number.trim().toUpperCase())
+      ? product.model_number.trim()
+      : null;
+  const productIdentifier = product ? (product.slug || validModel || '') : '';
+
+  const galleryImages = useMemo(() => {
+    const rawList = (product && GALLERY_OVERRIDE_BY_SLUG[product.slug]) || product?.images || [];
+    if (rawList.length === 0) return [];
+    const seen = new Set<string>();
+    const items: Array<{ rawUrl: string; primaryKey: string | undefined; hiRes: string; thumb: string }> = [];
+
+    rawList.forEach((rawUrl, idx) => {
+      if (!rawUrl) return;
+      const primaryKey = idx === 0 && productIdentifier ? productIdentifier : undefined;
+      const hiRes = hiResImage(rawUrl, primaryKey);
+      const thumb = stdImage(rawUrl, primaryKey);
+      const dedupeKey = hiRes.split('?')[0].toLowerCase().trim();
+      if (!dedupeKey || seen.has(dedupeKey)) return;
+      seen.add(dedupeKey);
+      items.push({ rawUrl, primaryKey, hiRes, thumb });
+    });
+
+    return items;
+  }, [product, productIdentifier]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsLightboxOpen(false);
         setLightboxZoom(1);
+      } else if (e.key === 'ArrowLeft' && galleryImages.length > 1) {
+        setSelectedIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+      } else if (e.key === 'ArrowRight' && galleryImages.length > 1) {
+        setSelectedIndex((prev) => (prev + 1) % galleryImages.length);
       }
     };
     if (isLightboxOpen) {
@@ -54,7 +85,7 @@ export const ProductDetailPage: React.FC = () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isLightboxOpen]);
+  }, [isLightboxOpen, galleryImages.length]);
 
   useEffect(() => {
     api.getCompanyInfo()
@@ -70,12 +101,11 @@ export const ProductDetailPage: React.FC = () => {
     if (!slug) return;
     setLoading(true);
     setError(null);
+    setSelectedIndex(0);
     api.getProductDetail(slug)
       .then((data) => {
         setProduct(data);
-        if (data.images && data.images.length > 0) {
-          setSelectedImage(data.images[0]);
-        }
+        setSelectedIndex(0);
       })
       .catch((err) => {
         console.error(err);
@@ -141,10 +171,20 @@ export const ProductDetailPage: React.FC = () => {
       )}`
     : '';
 
-  const validModel = product.model_number && !['N/A', 'NA', 'NONE', '-', '--'].includes(product.model_number.trim().toUpperCase())
-    ? product.model_number.trim()
-    : null;
-  const productIdentifier = validModel || product.slug;
+  const safeIndex = selectedIndex < galleryImages.length ? selectedIndex : 0;
+  const currentGalleryItem = galleryImages[safeIndex] ?? null;
+  const selectedImage = currentGalleryItem?.rawUrl ?? '';
+  const selectedPrimaryKey = currentGalleryItem?.primaryKey;
+
+  const handlePrevImage = () => {
+    if (galleryImages.length <= 1) return;
+    setSelectedIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const handleNextImage = () => {
+    if (galleryImages.length <= 1) return;
+    setSelectedIndex((prev) => (prev + 1) % galleryImages.length);
+  };
 
   return (
     <div className="bg-[#FFFFFF] min-h-screen">
@@ -186,8 +226,8 @@ export const ProductDetailPage: React.FC = () => {
                   aria-label="Click to enlarge high-resolution product photograph"
                 >
                   <img
-                    src={hiResImage(selectedImage, productIdentifier)}
-                    srcSet={productSrcSet(selectedImage, productIdentifier)}
+                    src={hiResImage(selectedImage, selectedPrimaryKey)}
+                    srcSet={productSrcSet(selectedImage, selectedPrimaryKey)}
                     sizes="(min-width: 1024px) 520px, 90vw"
                     alt={product.name}
                     className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
@@ -204,6 +244,29 @@ export const ProductDetailPage: React.FC = () => {
                 </button>
               ) : (
                 <div className="text-[#777777] text-xs">Authentic product photograph pending</div>
+              )}
+
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-[#171717] text-[#171717] hover:text-white border border-[#E5E5E5] shadow-sm transition-colors cursor-pointer z-10"
+                    aria-label="Previous product image"
+                    title="Previous image"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-[#171717] text-[#171717] hover:text-white border border-[#E5E5E5] shadow-sm transition-colors cursor-pointer z-10"
+                    aria-label="Next product image"
+                    title="Next image"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
               )}
 
               {/* Quick Inspect pill button on hover */}
@@ -224,7 +287,7 @@ export const ProductDetailPage: React.FC = () => {
               )}
               
               <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
-                {isApprovedEnhancedImage(selectedImage, productIdentifier) ? (
+                {isApprovedEnhancedImage(selectedImage, selectedPrimaryKey) ? (
                   <span className="text-[10px] font-mono font-bold bg-[#171717] text-[#E1C755] border border-[#333333] px-2.5 py-1 rounded shadow-xs flex items-center gap-1.5">
                     <Sparkles className="w-3 h-3 text-[#E1C755]" />
                     <span>Calibrated Master (1200px)</span>
@@ -241,15 +304,15 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Thumbnail Strip */}
-            {product.images && product.images.length > 1 && (
+            {galleryImages.length > 1 && (
               <div className="flex items-center space-x-2.5 overflow-x-auto pb-1 no-scrollbar">
-                {product.images.map((img, idx) => {
-                  const isActive = selectedImage === img;
+                {galleryImages.map((item, idx) => {
+                  const isActive = safeIndex === idx;
                   return (
                     <button
-                      key={idx}
+                      key={item.hiRes}
                       type="button"
-                      onClick={() => setSelectedImage(img)}
+                      onClick={() => setSelectedIndex(idx)}
                       className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg border p-1 bg-white shrink-0 overflow-hidden transition-all cursor-pointer ${
                         isActive
                           ? 'border-[#E1C755] ring-2 ring-[#E1C755]'
@@ -258,10 +321,18 @@ export const ProductDetailPage: React.FC = () => {
                       aria-label={`Select product image ${idx + 1}`}
                     >
                       <img
-                        src={stdImage(img, productIdentifier)}
+                        src={item.thumb}
                         alt={`${product.name} view ${idx + 1}`}
                         className="w-full h-full object-contain"
                         loading="lazy"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.fallback !== '1') {
+                            fallbackToOriginal(item.rawUrl)(e);
+                            return;
+                          }
+                          img.style.display = 'none';
+                        }}
                       />
                     </button>
                   );
@@ -704,7 +775,7 @@ export const ProductDetailPage: React.FC = () => {
               <h2 className="text-sm sm:text-base font-bold text-white truncate max-w-xs sm:max-w-md">
                 {product.name}
               </h2>
-              {isApprovedEnhancedImage(selectedImage, productIdentifier) && (
+              {isApprovedEnhancedImage(selectedImage, selectedPrimaryKey) && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#E1C755] bg-[#262626] px-2 py-0.5 rounded border border-[#333333]">
                   <Sparkles className="w-3 h-3" /> 1200x1200px Master Asset
                 </span>
@@ -765,7 +836,7 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Central Image Canvas */}
           <div
-            className="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8"
+            className="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8 relative"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 setIsLightboxOpen(false);
@@ -773,6 +844,34 @@ export const ProductDetailPage: React.FC = () => {
               }
             }}
           >
+            {galleryImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrevImage();
+                  }}
+                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-[#171717]/85 hover:bg-[#171717] text-white border border-[#333333] shadow-lg transition-colors cursor-pointer z-20"
+                  aria-label="Previous lightbox image"
+                  title="Previous image (Left Arrow)"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNextImage();
+                  }}
+                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-[#171717]/85 hover:bg-[#171717] text-white border border-[#333333] shadow-lg transition-colors cursor-pointer z-20"
+                  aria-label="Next lightbox image"
+                  title="Next image (Right Arrow)"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </>
+            )}
             <div
               className="relative max-w-full max-h-full flex items-center justify-center transition-transform duration-200"
               style={{ transform: `scale(${lightboxZoom})` }}
@@ -782,10 +881,18 @@ export const ProductDetailPage: React.FC = () => {
               }}
             >
               <img
-                src={hiResImage(selectedImage, productIdentifier)}
+                src={hiResImage(selectedImage, selectedPrimaryKey)}
                 alt={`${product.name} High Resolution View`}
                 className="max-h-[75vh] max-w-[90vw] object-contain rounded-lg shadow-2xl bg-white p-4 cursor-zoom-in"
                 decoding="async"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.dataset.fallback !== '1') {
+                    fallbackToOriginal(selectedImage)(e);
+                    return;
+                  }
+                  img.style.display = 'none';
+                }}
               />
             </div>
           </div>
@@ -795,7 +902,10 @@ export const ProductDetailPage: React.FC = () => {
             className="px-4 sm:px-8 py-3 bg-[#171717]/90 border-t border-[#262626] flex items-center justify-between text-xs text-zinc-400 z-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <span>HSMLE INDIA Corporation · Verified Product Photography</span>
+            <span>
+              HSMLE INDIA Corporation · Verified Product Photography
+              {galleryImages.length > 1 ? ` · Image ${safeIndex + 1} of ${galleryImages.length}` : ''}
+            </span>
             <span className="hidden sm:inline font-mono text-[11px]">
               Click image to cycle zoom (100% → 150% → 200%) · Press Esc to close
             </span>
