@@ -42,6 +42,10 @@ def _load_env_file(filepath: Path, override: bool = False, reject_url_secrets: b
                 if reject_url_secrets and k == "GOOGLE_APPS_SCRIPT_SECRET" and (v.startswith("http://") or v.startswith("https://")):
                     continue
 
+                # Guardrail: Never allow local .env files to override runtime-injected DB/hosting vars
+                if k in ("DATABASE_URL", "PORT", "HOST", "ENVIRONMENT", "RENDER", "CORS_ORIGINS") and os.environ.get(k):
+                    continue
+
                 if k and (override or k not in os.environ or os.environ[k] == ""):
                     os.environ[k] = v
     except Exception:
@@ -128,18 +132,22 @@ DEFAULT_CORS_ORIGINS = [
 
 def normalize_database_url(raw_url: str) -> str:
     """
-    Normalizes PostgreSQL connection strings for SQLAlchemy 2.0 + psycopg v3
-    while preserving SQLite URLs and explicit SQLAlchemy driver prefixes unchanged.
-    Examples:
-      - postgres://user:pass@host/db?sslmode=require -> postgresql+psycopg://user:pass@host/db?sslmode=require
-      - postgresql://user:pass@host/db?sslmode=require -> postgresql+psycopg://user:pass@host/db?sslmode=require
-      - sqlite:///./backend_portal.db -> sqlite:///./backend_portal.db
+    Normalizes PostgreSQL connection strings for SQLAlchemy 2.0 + psycopg v3,
+    ensures SSL (`sslmode=require`) for remote PostgreSQL hosts (such as Neon),
+    and preserves SQLite URLs unchanged.
     """
     url = (raw_url or "").strip()
     if url.startswith("postgres://"):
-        return "postgresql+psycopg://" + url[len("postgres://"):]
-    if url.startswith("postgresql://"):
-        return "postgresql+psycopg://" + url[len("postgresql://"):]
+        url = "postgresql+psycopg://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+
+    if url.startswith("postgresql") and "sslmode=" not in url.lower():
+        # Remote hosted PostgreSQL (e.g., Neon) requires TLS/SSL
+        is_local_pg = any(h in url.lower() for h in ("@localhost", "@127.0.0.1"))
+        if not is_local_pg:
+            sep = "&" if "?" in url else "?"
+            url = f"{url}{sep}sslmode=require"
     return url
 
 
@@ -155,21 +163,26 @@ def redact_database_url(raw_url: str) -> str:
 
 def _resolve_database_url() -> str:
     """
-    Resolves DATABASE_URL with optional DATABASE_PATH convenience variable.
-    Examples:
-      - DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require
-      - DATABASE_URL=sqlite:////var/data/backend_portal.db
-      - DATABASE_PATH=/var/data/backend_portal.db -> sqlite:////var/data/backend_portal.db
-      - Local default -> sqlite:///./backend_portal.db
+    Resolves DATABASE_URL strictly from environment variables.
+    - In production / Render, refuses to fall back silently to local SQLite if DATABASE_URL is missing.
+    - In local development, defaults to sqlite:///./backend_portal.db when DATABASE_URL is unset.
     """
     explicit_url = (os.getenv("DATABASE_URL") or "").strip()
     if explicit_url:
         return normalize_database_url(explicit_url)
+
+    is_production = bool(os.getenv("RENDER")) or (
+        os.getenv("ENVIRONMENT", "").strip().lower() == "production"
+    )
+    if is_production:
+        raise RuntimeError(
+            "FATAL: DATABASE_URL environment variable is required in production (Render). "
+            "Refusing to fall back to local SQLite. Set DATABASE_URL to your Neon PostgreSQL connection string."
+        )
+
     explicit_path = (os.getenv("DATABASE_PATH") or "").strip()
     if explicit_path:
         posix_path = Path(explicit_path).as_posix()
-        if posix_path.startswith("/"):
-            return f"sqlite:///{posix_path}"
         return f"sqlite:///{posix_path}"
     return "sqlite:///./backend_portal.db"
 

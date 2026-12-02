@@ -19,10 +19,19 @@ logger = logging.getLogger("hsmle.main")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    db_status = verify_database_ready()
+    try:
+        db_status = verify_database_ready()
+    except Exception as exc:
+        logger.error(
+            "Startup database verification failed for %s: %s",
+            settings.redacted_database_url,
+            type(exc).__name__,
+        )
+        raise
     logger.info(
-        "Database verified on startup (%s): %s active products across %s categories.",
+        "Database verified on startup (%s @ %s): %s active products across %s categories.",
         db_status["dialect"],
+        settings.redacted_database_url,
         db_status["products_count"],
         db_status["categories_count"],
     )

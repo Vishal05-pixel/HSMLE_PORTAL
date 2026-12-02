@@ -1,6 +1,19 @@
 import { Product, Category, CategoryGroup, CompanyInfo, Enquiry, AdminUser } from '../types';
 
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+/**
+ * Normalizes VITE_API_BASE_URL so BOTH of these production formats work without duplicate or missing '/api':
+ *   - https://your-service.onrender.com      -> https://your-service.onrender.com/api
+ *   - https://your-service.onrender.com/api  -> https://your-service.onrender.com/api
+ *   - (unset in local dev)                   -> /api (uses Vite dev proxy)
+ */
+function resolveApiBase(raw?: string): string {
+  const cleaned = (raw || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return '/api';
+  if (cleaned === '/api' || cleaned.endsWith('/api')) return cleaned;
+  return `${cleaned}/api`;
+}
+
+export const API_BASE = resolveApiBase(import.meta.env.VITE_API_BASE_URL);
 
 /**
  * Builds a backend API URL using the configured API_BASE.

@@ -1,4 +1,4 @@
-# HSMLE India Corporation — FastAPI Production Image for Render Web Service
+# HSMLE INDIA Corporation — FastAPI Production Image for Render Web Service (Neon PostgreSQL)
 # Working directory is /app so `uvicorn backend.main:app` resolves the `backend` package cleanly.
 
 FROM python:3.12-slim
@@ -13,16 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install openssh-client only (provides `scp` binary for Render SSH/SCP file transfers;
-# NEVER install or run sshd inside the container — Render manages SSH tunneling externally)
-# and prepare /root/.ssh with 0700 permissions as required by Render Docker SSH docs.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssh-client \
-    && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /root/.ssh \
-    && chmod 700 /root/.ssh
-
-# Install Python runtime dependencies (all 21 pinned wheels verified for manylinux x86_64 cp312)
+# Install Python runtime dependencies (all 22 pinned wheels incl. psycopg[binary] verified for manylinux x86_64 cp312)
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt
@@ -30,7 +21,7 @@ RUN pip install --no-cache-dir --upgrade pip \
 # Copy FastAPI backend application & brochure registry
 COPY backend /app/backend
 
-# Copy required operational utilities used by admin backup & safe DB init
+# Copy required operational utilities
 COPY scripts/backup_db.py /app/scripts/backup_db.py
 COPY scripts/init_render_db.py /app/scripts/init_render_db.py
 
@@ -40,9 +31,8 @@ COPY reports/brochure_matching_audit_v2.json /app/reports/brochure_matching_audi
 # Copy all 152 approved canonical brochure PDFs (checked by backend/services/document_service.py)
 COPY frontend/public/brochures /app/frontend/public/brochures
 
-# Prepare persistent disk mount point (Render mounts the Persistent Disk at /var/data at runtime)
 # NOTE: backend_portal.db and .env are intentionally NOT baked into this image.
-RUN mkdir -p /var/data/backups
+# Production database is hosted in Neon PostgreSQL via Render's secret DATABASE_URL env var.
 
 EXPOSE 8000
 
