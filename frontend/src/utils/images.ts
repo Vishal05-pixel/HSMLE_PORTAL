@@ -131,8 +131,8 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'low-load-brinell-hardness-tester': '/images/products/hsmle-branded/Low_Load_Brinell_Hardness_Tester_img.jpg',
   'low-temperature-deep-freezer-cold-resistance-test-chamber-yy-th-80': '/images/products/hsmle-branded/Deep_Freezer_Test_Chamber_YY-TH-80_img.jpg',
   'instant-one-key-video-measuring-machine-jtdim': '/images/products/hsmle-branded/Instant_One_Key_Video_Measuring_JTDIM_img.jpg',
-  'manual-automatic-turret-micro-vickers-hardness-tester': '/images/products/hsmle-branded/Manual_Automatic_Turret_Micro_Vickers_MVH-1000DM_DA_img.jpg',
-  'manual_automatic_turret_micro_vickers_mvh-1000dm_da_img': '/images/products/hsmle-branded/Manual_Automatic_Turret_Micro_Vickers_MVH-1000DM_DA_img.jpg',
+  'manual-automatic-turret-micro-vickers-hardness-tester': '/images/products/hsmle-branded/Manual_Automatic_Turret_Micro_Vickers_MVH-1000DM_DA_img.jpg?v=2',
+  'manual_automatic_turret_micro_vickers_mvh-1000dm_da_img': '/images/products/hsmle-branded/Manual_Automatic_Turret_Micro_Vickers_MVH-1000DM_DA_img.jpg?v=2',
   'manual-turret-micro-vickers-hardness-tester': '/images/products/hsmle-branded/Manual_Turret_Micro_Vickers_Hardness_Tester_img.jpg',
   'manual-turret-vickers-micro-hardness-tester-with-digital-eyepiece-evick-1mt': '/images/products/hsmle-branded/Vickers_Hardness_Tester_eVIck-1MT_img.jpg',
   'manual-video-measuring-machine': '/images/products/hsmle-branded/Manual_Video_Measuring_Machine_JTDVMS_img.jpg',
@@ -1031,6 +1031,7 @@ export const GALLERY_OVERRIDE_BY_SLUG: Record<string, string[]> = {
   ],
   'abrasive-cutting-machine-hcm-50': ['/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2'],
   'abrasive-cutting-machine-hcm-150': ['/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2'],
+  'manual-automatic-turret-micro-vickers-hardness-tester': ['/images/products/hsmle-branded/Manual_Automatic_Turret_Micro_Vickers_MVH-1000DM_DA_img.jpg?v=2'],
 };
 
 /**
