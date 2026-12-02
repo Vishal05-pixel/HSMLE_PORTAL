@@ -112,13 +112,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               />
               Ghaziabad Works (Meerut Road) &amp; Registered Office
             </span>
-            <span
-              className={`hidden xl:inline font-medium ${
-                isTransparent ? 'text-zinc-400' : 'text-[#777777]'
-              }`}
-            >
-              Verified: IndiaMART 4.3/5 · TradeIndia 4.0/5
-            </span>
           </div>
 
           <div className="flex items-center gap-4 font-medium">
@@ -415,20 +408,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               {basketCount}
             </span>
           </button>
-
-          {/* Phone Quick Call Pill */}
-          <a
-            href="tel:+917065367774"
-            className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border transition-colors shadow-2xs ${
-              isTransparent
-                ? 'bg-white/10 text-white border-white/20 hover:bg-white/20'
-                : 'bg-[#F5F4F0] text-[#171717] border-[#E5E5E5] hover:bg-white'
-            }`}
-            title="Call HSMLE Sales Desk directly"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#E1C755]" />
-            <span>+91 7065367774</span>
-          </a>
 
           {/* Signature Gold Request Quote CTA */}
           <button
