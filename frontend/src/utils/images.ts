@@ -42,7 +42,7 @@ export const APPROVED_PILOT_ENHANCED_REGISTRY: Record<string, string> = {
  */
 export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   '3d-cnc-bridge-coordinate-measuring-machine-jt686': '/images/products/hsmle-branded/3D_CNC_Bridge_Coordinate_Measuring_Machine_img.jpg',
-  'abrasive-belt-grinder': '/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=2',
+  'abrasive-belt-grinder': '/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=3',
   'abrasive-belt-grinder-2': '/images/products/hsmle-branded/Abrasive_Belt_Grinder_img.jpg',
   'abrasive-cutting-machine': '/images/products/hsmle-branded/Manual_Metallographic_Specimen_Cutting_Machine_Q-2_img.jpg',
   'abrasive-cutting-machine-2': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_img.jpg?v=2',
@@ -1017,7 +1017,7 @@ export const APPROVED_MASTER_REGISTRY: Set<string> = new Set([
  * display the exact approved photo set without redundant/duplicate gallery entries).
  */
 export const GALLERY_OVERRIDE_BY_SLUG: Record<string, string[]> = {
-  'abrasive-belt-grinder': ['/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=2'],
+  'abrasive-belt-grinder': ['/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg?v=3'],
   'abrasive-belt-grinder-2': ['/images/products/hsmle-branded/Abrasive_Belt_Grinder_img.jpg'],
   'belt-grinder-table-top-modal': ['/images/products/hsmle-branded/Belt_Grinder_Table_Top_Modal_img.jpg'],
   'grinder-machine-single-side-belt': ['/images/products/hsmle-branded/Grinder_Machine_Single_Side_Belt_img.jpg'],
