@@ -99,7 +99,7 @@ export const STANDARDIZED_CATALOGUE_IMAGE_MAP: Record<string, string> = {
   'grinder-machine-single-side-belt': '/images/products/hsmle-branded/Grinder_Machine_Single_Side_Belt_img.jpg',
   'handheld-portable-metallographic-microscope-ep-x': '/images/products/hsmle-branded/Handheld_Portable_Metallographic_Microscope_100X_–_400X_EP_X_img.jpg',
   'hcm-150-abrasive-cutting-machine': '/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg?v=2',
-  'hcm-200-abrasive-cutting-machine': '/images/products/hsmle-branded/HCM_200_Abrasive_Cutting_Machine_img.jpg',
+  'hcm-200-abrasive-cutting-machine': '/images/products/hsmle-branded/Hcm_200_Abrasive_Cutting_Machine_img.jpg?v=2',
   'hcm-50-abrasive-cutting-machine': '/images/products/hsmle-branded/Hcm_50_Abrasive_Cutting_Machine_img.jpg?v=2',
   'hcm-50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
   'hcm 50': '/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg?v=2',
@@ -1023,6 +1023,11 @@ export const resolveApprovedEnhancedImage = (
   if (['n/a', 'na', 'none', 'null', '-', '--'].includes(slugOrModel)) {
     slugOrModel = '';
   }
+
+  const rawIdentifier = (identifierOrUrl || '').toLowerCase().trim();
+  if (rawIdentifier.includes('498359167') || rawIdentifier.includes('hcm_200_abrasive_cutting_machine_view2_img')) {
+    return '/images/products/hsmle-branded/HCM_200_Abrasive_Cutting_Machine_view2_img.jpg?v=2';
+  }
   
   // Product ID 2 must display its own heavy cutter master image
   if (slugOrModel === 'abrasive-cutting-machine-2') {
@@ -1034,7 +1039,6 @@ export const resolveApprovedEnhancedImage = (
     return STANDARDIZED_CATALOGUE_IMAGE_MAP[slugOrModel];
   }
 
-  const rawIdentifier = (identifierOrUrl || '').toLowerCase().trim();
   if (rawIdentifier && STANDARDIZED_CATALOGUE_IMAGE_MAP[rawIdentifier]) {
     return STANDARDIZED_CATALOGUE_IMAGE_MAP[rawIdentifier];
   }
