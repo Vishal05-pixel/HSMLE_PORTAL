@@ -609,7 +609,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="space-y-3.5 text-xs sm:text-sm text-[#525252] leading-relaxed max-w-4xl">
                 {product.description_html ? (
                   <div
-                    className="prose prose-sm max-w-none space-y-2.5"
+                    className="max-w-none space-y-2.5 [&_p]:mb-3 [&_h4]:font-bold [&_h4]:text-[#171717] [&_h4]:text-sm [&_h4]:mt-5 [&_h4]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_strong]:text-[#171717]"
                     dangerouslySetInnerHTML={{ __html: product.description_html }}
                   />
                 ) : (
