@@ -27,7 +27,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, actionVariant
   const validModel = product.model_number && !['N/A', 'NA', 'NONE', '-', '--'].includes(product.model_number.trim().toUpperCase())
     ? product.model_number.trim()
     : null;
-  const productIdentifier = validModel || product.slug;
+  const productIdentifier = product.slug || validModel;
   const isEnhanced = isApprovedEnhancedImage(mainImage, productIdentifier);
 
   return (
@@ -156,9 +156,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, actionVariant
               <span className="font-semibold text-[#525252] text-[11.5px]">Price on request</span>
             )}
 
-            {isBrochureApproved(product.id) && (
+            {isBrochureApproved(product.slug || product.id) && (
               <a
-                href={getBrochureDownloadUrl(product.id) || buildApiUrl(`/documents/brochure/${product.id}?download=1`)}
+                href={getBrochureDownloadUrl(product.slug || product.id) || buildApiUrl(`/documents/brochure/${product.slug || product.id}?download=1`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-bold text-[#171717] bg-[#F5F4F0] hover:bg-[#E1C755] transition-colors border border-[#E5E5E5]"

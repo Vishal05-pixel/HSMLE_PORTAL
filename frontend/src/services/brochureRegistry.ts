@@ -31,11 +31,14 @@ Object.values(registryMap).forEach((entry) => {
  * Returns the brochure registry entry for a machine by its numeric ID or slug.
  */
 export function getBrochureInfo(machineIdOrSlug: number | string): BrochureRegistryEntry | null {
-  if (typeof machineIdOrSlug === 'number' || !isNaN(Number(machineIdOrSlug))) {
-    const idKey = String(machineIdOrSlug);
-    return registryMap[idKey] || null;
+  const keyStr = String(machineIdOrSlug);
+  if (slugIndex[keyStr]) {
+    return slugIndex[keyStr];
   }
-  return slugIndex[String(machineIdOrSlug)] || null;
+  if (typeof machineIdOrSlug === 'number' || !isNaN(Number(machineIdOrSlug))) {
+    return registryMap[keyStr] || null;
+  }
+  return null;
 }
 
 /**
@@ -47,15 +50,17 @@ export function isBrochureApproved(machineIdOrSlug: number | string): boolean {
 }
 
 /**
- * Returns the direct download URL for the machine brochure (via backend proxy or static assets).
+ * Returns the direct download URL for the machine brochure (static CDN asset first, backend proxy fallback).
  */
 export function getBrochureDownloadUrl(machineIdOrSlug: number | string): string {
   const entry = getBrochureInfo(machineIdOrSlug);
   if (!entry || !entry.is_approved) {
     return '';
   }
-  // Return canonical download endpoint with force download query via configured API_BASE
-  return buildApiUrl(`/documents/brochure/${entry.machine_id}?download=1`);
+  if (entry.public_url) {
+    return entry.public_url;
+  }
+  return buildApiUrl(`/documents/brochure/${entry.slug || entry.machine_id}?download=1`);
 }
 
 /**
@@ -66,7 +71,10 @@ export function getBrochureViewUrl(machineIdOrSlug: number | string): string {
   if (!entry || !entry.is_approved) {
     return '';
   }
-  return buildApiUrl(`/documents/brochure/${entry.machine_id}`);
+  if (entry.public_url) {
+    return entry.public_url;
+  }
+  return buildApiUrl(`/documents/brochure/${entry.slug || entry.machine_id}`);
 }
 
 /**

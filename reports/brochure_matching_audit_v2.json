@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "total_pdfs": 96,
+    "total_pdfs": 106,
     "unique_filenames": 96,
     "unique_models": 96,
     "unique_matched_ids": 96,
@@ -402,17 +402,17 @@
       "reason": "Exact 1:1 match: PDF Model 'BG-32' matches DB ID 19 (Slug: double-abrasive-belt-grinder) with verified model 'BG-32'."
     },
     {
-      "pdf_filename": "Double Disc Spectro Polisher HSP-2 brochure.pdf",
-      "machine_name": "DOUBLE DISC SPECTRO POLISHER",
-      "pdf_model_full": "HSP-2",
-      "pdf_model_primary": "HSP-2",
+      "pdf_filename": "HSP-6DC.pdf",
+      "machine_name": "METALLURGICAL SPECTRO POLISHER WITH DUST COLLECTOR",
+      "pdf_model_full": "HSP-6DC",
+      "pdf_model_primary": "HSP-6DC",
       "db_id": 168,
-      "db_name": "Double Disc Spectro Polisher",
-      "db_model": "HSP-2",
+      "db_name": "Metallurgical Spectro Polisher with Dust Collector",
+      "db_model": "HSP-6DC",
       "db_slug": "double-disc-spectro-polisher-hsp-2",
       "category_slug": "spectro-polishing-machines",
       "status": "Confirmed unique match",
-      "reason": "Exact 1:1 match: PDF Model 'HSP-2' matches DB ID 168 (Slug: double-disc-spectro-polisher-hsp-2) with verified model 'HSP-2'."
+      "reason": "Client-verified canonical brochure HSP-6DC.pdf mapped to double-disc-spectro-polisher-hsp-2 (ID 168)."
     },
     {
       "pdf_filename": "Double Disc Variable Speed Grinding and Polishing Machine MP-2B brochure.pdf",
@@ -766,17 +766,17 @@
       "reason": "Exact 1:1 match: PDF Model 'P-2' matches DB ID 197 (Slug: metallographic-specimen-polishing-machine-double-disc-floor-type-p-2) with verified model 'P-2'."
     },
     {
-      "pdf_filename": "Metallographic Spectrum Specimen Grinding Machine (Belt Grinder) BG-30 (BG Series) brochure.pdf",
-      "machine_name": "METALLOGRAPHIC SPECTRUM SPECIMEN GRINDING MACHINE (BELT GRINDER)",
-      "pdf_model_full": "BG-30 (BG Series)",
-      "pdf_model_primary": "BG-30",
+      "pdf_filename": "HBG-1B.pdf",
+      "machine_name": "SINGLE BELT GRINDER HBG-1B",
+      "pdf_model_full": "HBG-1B",
+      "pdf_model_primary": "HBG-1B",
       "db_id": 16,
-      "db_name": "Metallographic Spectrum Specimen Grinding Machine (Belt Grinder)",
-      "db_model": "BG-30",
+      "db_name": "Single Belt Grinder HBG-1B",
+      "db_model": "HBG-1B",
       "db_slug": "abrasive-belt-grinder",
       "category_slug": "belt-grinders",
       "status": "Confirmed unique match",
-      "reason": "Exact 1:1 match: PDF Model 'BG-30' matches DB ID 16 (Slug: abrasive-belt-grinder) with verified model 'BG-30'."
+      "reason": "Client-verified canonical brochure HBG-1B.pdf mapped to abrasive-belt-grinder (ID 16)."
     },
     {
       "pdf_filename": "Motorized Charpy Notch Broaching Machine HVN-1 brochure.pdf",
@@ -1091,9 +1091,9 @@
       "reason": "Exact 1:1 match: PDF Model 'P-1' matches DB ID 56 (Slug: single-disc-polishing-machine) with verified model 'P-1'."
     },
     {
-      "pdf_filename": "Spectro Polishing Machine (Disc Type) HSP-6 (HSP Series) brochure.pdf",
+      "pdf_filename": "HSP-6_Final.pdf",
       "machine_name": "SPECTRO POLISHING MACHINE (DISC TYPE)",
-      "pdf_model_full": "HSP-6 (HSP Series)",
+      "pdf_model_full": "HSP-6",
       "pdf_model_primary": "HSP-6",
       "db_id": 95,
       "db_name": "Spectro Polishing Machine (Disc Type)",
@@ -1101,7 +1101,7 @@
       "db_slug": "hsp-6-spectro-polishing-machine",
       "category_slug": "spectro-polishing-machines",
       "status": "Confirmed unique match",
-      "reason": "Exact 1:1 match: PDF Model 'HSP-6' matches DB ID 95 (Slug: hsp-6-spectro-polishing-machine) with verified model 'HSP-6'."
+      "reason": "Client-verified canonical brochure HSP-6_Final.pdf mapped to hsp-6-spectro-polishing-machine (ID 95)."
     },
     {
       "pdf_filename": "Spectro Polishing Machine with Integrated Dust Collector HSP-6DC (HSP Series) brochure.pdf",
@@ -1258,6 +1258,136 @@
       "category_slug": "stereo-microscopes",
       "status": "Confirmed unique match",
       "reason": "Exact 1:1 match: PDF Model 'BS-3040B' matches DB ID 224 (Slug: zoom-stereo-microscope-bs-3040b) with verified model 'BS-3040B'."
+    },
+    {
+      "pdf_filename": "HCM-100.pdf",
+      "machine_name": "ABRASIVE CUTTING MACHINE HCM-100",
+      "pdf_model_full": "HCM-100",
+      "pdf_model_primary": "HCM-100",
+      "db_id": 3,
+      "db_name": "Abrasive Cutting Machine HCM-100",
+      "db_model": "HCM-100",
+      "db_slug": "abrasive-cutting-machine-hcm-100",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-100.pdf mapped to abrasive-cutting-machine-hcm-100 (ID 3)."
+    },
+    {
+      "pdf_filename": "HCM-100A.pdf",
+      "machine_name": "ABRASIVE CUTTING MACHINE HCM-100 AUTOMATIC",
+      "pdf_model_full": "HCM-100(A)",
+      "pdf_model_primary": "HCM-100(A)",
+      "db_id": 225,
+      "db_name": "Abrasive Cutting Machine HCM-100 Automatic",
+      "db_model": "HCM-100(A)",
+      "db_slug": "abrasive-cutting-machine-hcm-100-automatic",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-100A.pdf mapped to abrasive-cutting-machine-hcm-100-automatic (ID 225)."
+    },
+    {
+      "pdf_filename": "HCM-200.pdf",
+      "machine_name": "ABRASIVE CUTTING MACHINE HCM-200",
+      "pdf_model_full": "HCM-200",
+      "pdf_model_primary": "HCM-200",
+      "db_id": 5,
+      "db_name": "Abrasive Cutting Machine HCM-200",
+      "db_model": "HCM-200",
+      "db_slug": "abrasive-cutting-machine-hcm-200",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-200.pdf mapped to abrasive-cutting-machine-hcm-200 (ID 5)."
+    },
+    {
+      "pdf_filename": "HCM-200.pdf",
+      "machine_name": "HCM 200 ABRASIVE CUTTING MACHINE",
+      "pdf_model_full": "HCM-200",
+      "pdf_model_primary": "HCM-200",
+      "db_id": 9,
+      "db_name": "HCM 200 Abrasive Cutting Machine",
+      "db_model": "HCM-200",
+      "db_slug": "hcm-200-abrasive-cutting-machine",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-200.pdf mapped to hcm-200-abrasive-cutting-machine (ID 9)."
+    },
+    {
+      "pdf_filename": "HCM-50.pdf",
+      "machine_name": "ABRASIVE CUTTING MACHINE HCM-50",
+      "pdf_model_full": "HCM-50",
+      "pdf_model_primary": "HCM-50",
+      "db_id": 6,
+      "db_name": "Abrasive Cutting Machine HCM-50",
+      "db_model": "HCM-50",
+      "db_slug": "abrasive-cutting-machine-hcm-50",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-50.pdf mapped to abrasive-cutting-machine-hcm-50 (ID 6)."
+    },
+    {
+      "pdf_filename": "HCM-50.pdf",
+      "machine_name": "HCM 50 ABRASIVE CUTTING MACHINE",
+      "pdf_model_full": "HCM-50",
+      "pdf_model_primary": "HCM-50",
+      "db_id": 10,
+      "db_name": "HCM 50 Abrasive Cutting Machine",
+      "db_model": "HCM-50",
+      "db_slug": "hcm-50-abrasive-cutting-machine",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-50.pdf mapped to hcm-50-abrasive-cutting-machine (ID 10)."
+    },
+    {
+      "pdf_filename": "HCM-150_Final.pdf",
+      "machine_name": "ABRASIVE CUTTING MACHINE HCM-150",
+      "pdf_model_full": "HCM-150",
+      "pdf_model_primary": "HCM-150",
+      "db_id": 4,
+      "db_name": "Abrasive Cutting Machine HCM-150",
+      "db_model": "HCM-150",
+      "db_slug": "abrasive-cutting-machine-hcm-150",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-150_Final.pdf mapped to abrasive-cutting-machine-hcm-150 (ID 4)."
+    },
+    {
+      "pdf_filename": "HCM-150_Final.pdf",
+      "machine_name": "HCM 150 ABRASIVE CUTTING MACHINE",
+      "pdf_model_full": "HCM-150",
+      "pdf_model_primary": "HCM-150",
+      "db_id": 8,
+      "db_name": "HCM 150 Abrasive Cutting Machine",
+      "db_model": "HCM-150",
+      "db_slug": "hcm-150-abrasive-cutting-machine",
+      "category_slug": "abrasive-cutting-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HCM-150_Final.pdf mapped to hcm-150-abrasive-cutting-machine (ID 8)."
+    },
+    {
+      "pdf_filename": "HSP-5T.pdf",
+      "machine_name": "METALLOGRAPHIC SPECTRO POLISHER HSP-5T",
+      "pdf_model_full": "HSP-5T",
+      "pdf_model_primary": "HSP-5T",
+      "db_id": 226,
+      "db_name": "Metallographic Spectro Polisher HSP-5T",
+      "db_model": "HSP-5T",
+      "db_slug": "metallographic-spectro-polisher-hsp-5t",
+      "category_slug": "spectro-polishing-machines",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HSP-5T.pdf mapped to metallographic-spectro-polisher-hsp-5t (ID 226)."
+    },
+    {
+      "pdf_filename": "HBG-220.pdf",
+      "machine_name": "DOUBLE BELT GRINDER HBG-220",
+      "pdf_model_full": "HBG-220",
+      "pdf_model_primary": "HBG-220",
+      "db_id": 20,
+      "db_name": "Double Belt Grinder HBG-220",
+      "db_model": "HBG-220",
+      "db_slug": "grinder-machine-single-side-belt",
+      "category_slug": "belt-grinders",
+      "status": "Confirmed unique match",
+      "reason": "Client-verified canonical brochure HBG-220.pdf mapped to grinder-machine-single-side-belt (ID 20)."
     }
   ]
 }

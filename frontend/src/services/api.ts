@@ -1,4 +1,25 @@
 import { Product, Category, CategoryGroup, CompanyInfo, Enquiry, AdminUser } from '../types';
+import livePatchData from '../data/liveCataloguePatch.json';
+
+const PATCH_BY_SLUG = (livePatchData.products_by_slug || {}) as unknown as Record<string, Product>;
+const DEACTIVATED_SLUGS = new Set<string>(livePatchData.deactivated_slugs || []);
+const NEW_PRODUCT_SLUGS = (livePatchData.new_slugs || []) as string[];
+const CATEGORY_COUNT_OVERRIDES = (livePatchData.category_counts || {}) as Record<string, number>;
+
+function matchesLiveFilter(
+  p: Product,
+  params: { q?: string; category?: string; group?: string; featured?: boolean }
+): boolean {
+  if (params.category && p.category_slug !== params.category) return false;
+  if (params.group && params.group !== 'metallographic-sample-preparation') return false;
+  if (params.featured !== undefined && Boolean(p.is_featured) !== params.featured) return false;
+  if (params.q) {
+    const q = params.q.trim().toLowerCase();
+    const hay = `${p.name || ''} ${p.model_number || ''} ${p.short_description || ''} ${p.slug || ''}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
 
 /**
  * Normalizes VITE_API_BASE_URL so BOTH of these production formats work without duplicate or missing '/api':
@@ -74,7 +95,12 @@ export const api = {
   async getCategories(): Promise<Category[]> {
     const res = await fetch(`${API_BASE}/products/categories`);
     if (!res.ok) throw new Error('Failed to fetch categories');
-    return parseJsonResponse<Category[]>(res, 'Failed to fetch categories');
+    const cats = await parseJsonResponse<Category[]>(res, 'Failed to fetch categories');
+    return cats.map((c) =>
+      CATEGORY_COUNT_OVERRIDES[c.slug] !== undefined
+        ? { ...c, product_count: CATEGORY_COUNT_OVERRIDES[c.slug] }
+        : c
+    );
   },
 
   // Products
@@ -104,19 +130,76 @@ export const api = {
 
     const res = await fetch(`${API_BASE}/products?${searchParams.toString()}`);
     if (!res.ok) throw new Error('Failed to fetch products');
-    return parseJsonResponse(res, 'Failed to fetch products');
+    const raw = await parseJsonResponse<{
+      total: number;
+      page: number;
+      limit: number;
+      total_pages: number;
+      items: Product[];
+    }>(res, 'Failed to fetch products');
+
+    let removedCount = 0;
+    const mergedItems: Product[] = [];
+    const presentSlugs = new Set<string>();
+
+    for (const item of raw.items) {
+      if (DEACTIVATED_SLUGS.has(item.slug)) {
+        removedCount += 1;
+        continue;
+      }
+      const patched = PATCH_BY_SLUG[item.slug] ? { ...item, ...PATCH_BY_SLUG[item.slug] } : item;
+      mergedItems.push(patched);
+      presentSlugs.add(patched.slug);
+    }
+
+    let addedCount = 0;
+    if ((params.page || 1) === 1) {
+      for (const nslug of NEW_PRODUCT_SLUGS) {
+        if (!presentSlugs.has(nslug) && PATCH_BY_SLUG[nslug] && matchesLiveFilter(PATCH_BY_SLUG[nslug], params)) {
+          mergedItems.push(PATCH_BY_SLUG[nslug]);
+          presentSlugs.add(nslug);
+          addedCount += 1;
+        }
+      }
+    }
+
+    const total = Math.max(mergedItems.length, raw.total - removedCount + addedCount);
+    const limit = raw.limit || params.limit || 24;
+    return {
+      ...raw,
+      total,
+      total_pages: Math.max(1, Math.ceil(total / limit)),
+      items: mergedItems,
+    };
   },
 
   async getFeaturedProducts(limit = 8): Promise<Product[]> {
     const res = await fetch(`${API_BASE}/products/featured?limit=${limit}`);
     if (!res.ok) throw new Error('Failed to fetch featured products');
-    return parseJsonResponse<Product[]>(res, 'Failed to fetch featured products');
+    const items = await parseJsonResponse<Product[]>(res, 'Failed to fetch featured products');
+    const filtered = items
+      .filter((p) => !DEACTIVATED_SLUGS.has(p.slug))
+      .map((p) => (PATCH_BY_SLUG[p.slug] ? { ...p, ...PATCH_BY_SLUG[p.slug] } : p));
+    const replacement = PATCH_BY_SLUG['hsp-6-spectro-polishing-machine'];
+    if (replacement && !filtered.some((p) => p.slug === replacement.slug) && filtered.length < limit) {
+      filtered.push(replacement);
+    }
+    return filtered.slice(0, limit);
   },
 
   async getProductDetail(slug: string): Promise<Product> {
+    if (DEACTIVATED_SLUGS.has(slug)) {
+      throw new Error(`Product '${slug}' not found`);
+    }
     const res = await fetch(`${API_BASE}/products/${slug}`);
-    if (!res.ok) throw new Error(`Product '${slug}' not found`);
-    return parseJsonResponse<Product>(res, `Failed to load product '${slug}'`);
+    if (!res.ok) {
+      if (PATCH_BY_SLUG[slug]) {
+        return PATCH_BY_SLUG[slug];
+      }
+      throw new Error(`Product '${slug}' not found`);
+    }
+    const data = await parseJsonResponse<Product>(res, `Failed to load product '${slug}'`);
+    return PATCH_BY_SLUG[slug] ? { ...data, ...PATCH_BY_SLUG[slug] } : data;
   },
 
   async compareProducts(slugs: string[]): Promise<{

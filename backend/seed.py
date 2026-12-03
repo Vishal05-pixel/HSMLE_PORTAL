@@ -94,16 +94,17 @@ def seed_database():
             "rockwell-hardness-tester-2",
             "profile-projector",
             "metallurgical-microscopes",
-            "spectro-polishing-machine"
+            "hsp-6-spectro-polishing-machine"
         ]
 
         count_added = 0
         count_updated = 0
         for p in products_data:
             slug = p["slug"]
-            is_feat = slug in featured_slugs
+            is_active = p.get("is_active", True)
+            is_feat = bool(p.get("is_featured", slug in featured_slugs)) and is_active
             
-            cat_slug = p.get("category")
+            cat_slug = p.get("category") or p.get("category_slug")
             if not cat_slug:
                 p_name_lower = p.get("name", "").lower()
                 if "surface finish" in p_name_lower or "roughness" in p_name_lower:
@@ -131,7 +132,7 @@ def seed_database():
                     source_urls=p.get("source_urls", []),
                     verification_status=p.get("verification_status", "source_verified"),
                     is_featured=is_feat,
-                    is_active=True
+                    is_active=is_active
                 )
                 db.add(prod)
                 count_added += 1
@@ -146,8 +147,8 @@ def seed_database():
                 existing.brochures = p.get("brochures", existing.brochures)
                 existing.videos = p.get("videos", existing.videos)
                 existing.price = p.get("price", existing.price)
-                if is_feat:
-                    existing.is_featured = True
+                existing.is_active = is_active
+                existing.is_featured = is_feat
                 count_updated += 1
 
         db.commit()
@@ -273,6 +274,102 @@ def seed_database():
     except Exception as e:
         db.rollback()
         print(f"Error during seeding: {e}")
+        raise
+    finally:
+        db.close()
+
+
+def sync_catalogue_products() -> dict:
+    """
+    Non-destructive startup catalogue synchronization from data/catalogue.json.
+    Upserts CategoryGroup, Category, and Product records ONLY — never modifies
+    Customer, RFQSubmission, RFQItem, NotificationRecord, or AdminUser tables.
+    """
+    catalogue_path = Path(__file__).resolve().parent.parent / "data" / "catalogue.json"
+    if not catalogue_path.exists():
+        return {"synced": False, "reason": "catalogue.json not found"}
+
+    with open(catalogue_path, "r", encoding="utf-8") as f:
+        cat_data = json.load(f)
+
+    featured_slugs = {
+        "abrasive-cutting-machine",
+        "double-disc-polishing-machine",
+        "manual-automatic-turret-micro-vickers-hardness-tester",
+        "salt-spray-chamber-108-liter",
+        "rockwell-hardness-tester-2",
+        "profile-projector",
+        "metallurgical-microscopes",
+        "hsp-6-spectro-polishing-machine",
+    }
+
+    db = SessionLocal()
+    try:
+        for g in cat_data.get("groups", []):
+            existing_grp = db.query(CategoryGroup).filter(CategoryGroup.slug == g["slug"]).first()
+            if not existing_grp:
+                db.add(CategoryGroup(slug=g["slug"], name=g["name"], description=g.get("description", "")))
+
+        for c in cat_data.get("categories", []):
+            existing_cat = db.query(Category).filter(Category.slug == c["slug"]).first()
+            if not existing_cat:
+                db.add(Category(slug=c["slug"], name=c["name"], parent_group_slug=c.get("parent"), product_count=c.get("product_count", 0)))
+            else:
+                existing_cat.name = c["name"]
+                existing_cat.parent_group_slug = c.get("parent")
+        db.commit()
+
+        added = 0
+        updated = 0
+        for p in cat_data.get("products", []):
+            slug = p["slug"]
+            is_active = p.get("is_active", True)
+            is_feat = bool(p.get("is_featured", slug in featured_slugs)) and is_active
+            cat_slug = p.get("category") or p.get("category_slug") or "hardness-tester-accessories"
+            existing = db.query(Product).filter(Product.slug == slug).first()
+            if not existing:
+                db.add(Product(
+                    slug=slug,
+                    name=p.get("name", "Industrial Machine"),
+                    model_number=p.get("model_number"),
+                    category_slug=cat_slug,
+                    short_description=p.get("short_description"),
+                    description_html=p.get("description_html"),
+                    specs=p.get("specs", []),
+                    images=p.get("images", []),
+                    brochures=p.get("brochures", []),
+                    videos=p.get("videos", []),
+                    price=p.get("price"),
+                    price_unit=p.get("price_unit", "Piece"),
+                    price_approved=p.get("price_approved", False),
+                    moq=p.get("moq"),
+                    source_urls=p.get("source_urls", []),
+                    verification_status=p.get("verification_status", "source_verified"),
+                    is_featured=is_feat,
+                    is_active=is_active,
+                ))
+                added += 1
+            else:
+                existing.name = p.get("name", existing.name)
+                existing.model_number = p.get("model_number", existing.model_number)
+                existing.category_slug = cat_slug
+                existing.short_description = p.get("short_description", existing.short_description)
+                existing.description_html = p.get("description_html", existing.description_html)
+                existing.specs = p.get("specs", existing.specs)
+                existing.images = p.get("images", existing.images)
+                existing.brochures = p.get("brochures", existing.brochures)
+                existing.videos = p.get("videos", existing.videos)
+                existing.is_active = is_active
+                existing.is_featured = is_feat
+                updated += 1
+        db.commit()
+
+        for c in db.query(Category).all():
+            c.product_count = db.query(Product).filter(Product.category_slug == c.slug, Product.is_active == True).count()
+        db.commit()
+        return {"synced": True, "added": added, "updated": updated}
+    except Exception:
+        db.rollback()
         raise
     finally:
         db.close()

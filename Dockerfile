@@ -18,8 +18,9 @@ COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt
 
-# Copy FastAPI backend application & brochure registry
+# Copy FastAPI backend application, catalogue source, & brochure registry
 COPY backend /app/backend
+COPY data/catalogue.json /app/data/catalogue.json
 
 # Copy required operational utilities
 COPY scripts/backup_db.py /app/scripts/backup_db.py

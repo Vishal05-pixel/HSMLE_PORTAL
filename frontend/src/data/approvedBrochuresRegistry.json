@@ -37,12 +37,12 @@
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "abrasive-cutting-machine-hcm-100-brochure.pdf",
-    "public_url": "/brochures/abrasive-cutting-machine-hcm-100-brochure.pdf",
+    "canonical_filename": "HCM-100.pdf",
+    "public_url": "/brochures/HCM-100.pdf?v=2",
     "api_download_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-100?download=1",
     "api_view_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-100",
-    "filesize_bytes": 221272,
-    "pdf_pages": 2
+    "filesize_bytes": 2196957,
+    "pdf_pages": 1
   },
   "4": {
     "machine_id": 4,
@@ -52,12 +52,12 @@
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "abrasive-cutting-machine-hcm-150-brochure.pdf",
-    "public_url": "/brochures/abrasive-cutting-machine-hcm-150-brochure.pdf",
+    "canonical_filename": "HCM-150_Final.pdf",
+    "public_url": "/brochures/HCM-150_Final.pdf?v=2",
     "api_download_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-150?download=1",
     "api_view_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-150",
-    "filesize_bytes": 267262,
-    "pdf_pages": 2
+    "filesize_bytes": 2195119,
+    "pdf_pages": 1
   },
   "5": {
     "machine_id": 5,
@@ -67,12 +67,12 @@
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "abrasive-cutting-machine-hcm-200-brochure.pdf",
-    "public_url": "/brochures/abrasive-cutting-machine-hcm-200-brochure.pdf",
+    "canonical_filename": "HCM-200.pdf",
+    "public_url": "/brochures/HCM-200.pdf?v=2",
     "api_download_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-200?download=1",
     "api_view_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-200",
-    "filesize_bytes": 310550,
-    "pdf_pages": 2
+    "filesize_bytes": 1174187,
+    "pdf_pages": 1
   },
   "6": {
     "machine_id": 6,
@@ -82,12 +82,12 @@
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "abrasive-cutting-machine-hcm-50-brochure.pdf",
-    "public_url": "/brochures/abrasive-cutting-machine-hcm-50-brochure.pdf",
+    "canonical_filename": "HCM-50.pdf",
+    "public_url": "/brochures/HCM-50.pdf?v=2",
     "api_download_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-50?download=1",
     "api_view_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-50",
-    "filesize_bytes": 290368,
-    "pdf_pages": 2
+    "filesize_bytes": 1225857,
+    "pdf_pages": 1
   },
   "7": {
     "machine_id": 7,
@@ -112,42 +112,42 @@
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "hcm-150-abrasive-cutting-machine-brochure.pdf",
-    "public_url": "/brochures/hcm-150-abrasive-cutting-machine-brochure.pdf",
+    "canonical_filename": "HCM-150_Final.pdf",
+    "public_url": "/brochures/HCM-150_Final.pdf?v=2",
     "api_download_url": "/api/documents/brochure/hcm-150-abrasive-cutting-machine?download=1",
     "api_view_url": "/api/documents/brochure/hcm-150-abrasive-cutting-machine",
-    "filesize_bytes": 269088,
-    "pdf_pages": 2
+    "filesize_bytes": 2195119,
+    "pdf_pages": 1
   },
   "9": {
     "machine_id": 9,
     "product_name": "HCM 200 Abrasive Cutting Machine",
     "slug": "hcm-200-abrasive-cutting-machine",
-    "model": "HCM 200",
+    "model": "HCM-200",
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "hcm-200-abrasive-cutting-machine-brochure.pdf",
-    "public_url": "/brochures/hcm-200-abrasive-cutting-machine-brochure.pdf",
+    "canonical_filename": "HCM-200.pdf",
+    "public_url": "/brochures/HCM-200.pdf?v=2",
     "api_download_url": "/api/documents/brochure/hcm-200-abrasive-cutting-machine?download=1",
     "api_view_url": "/api/documents/brochure/hcm-200-abrasive-cutting-machine",
-    "filesize_bytes": 310638,
-    "pdf_pages": 2
+    "filesize_bytes": 1174187,
+    "pdf_pages": 1
   },
   "10": {
     "machine_id": 10,
     "product_name": "HCM 50 Abrasive Cutting Machine",
     "slug": "hcm-50-abrasive-cutting-machine",
-    "model": "HCM 50",
+    "model": "HCM-50",
     "category": "Abrasive Cutting / Cut-Off Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "hcm-50-abrasive-cutting-machine-brochure.pdf",
-    "public_url": "/brochures/hcm-50-abrasive-cutting-machine-brochure.pdf",
-    "api_download_url": "/api/documents/brochure/10?download=1",
-    "api_view_url": "/api/documents/brochure/10",
-    "filesize_bytes": 357772,
-    "pdf_pages": 2
+    "canonical_filename": "HCM-50.pdf",
+    "public_url": "/brochures/HCM-50.pdf?v=2",
+    "api_download_url": "/api/documents/brochure/hcm-50-abrasive-cutting-machine?download=1",
+    "api_view_url": "/api/documents/brochure/hcm-50-abrasive-cutting-machine",
+    "filesize_bytes": 1225857,
+    "pdf_pages": 1
   },
   "11": {
     "machine_id": 11,
@@ -226,18 +226,18 @@
   },
   "16": {
     "machine_id": 16,
-    "product_name": "Metallographic Spectrum Specimen Grinding Machine (Belt Grinder)",
+    "product_name": "Single Belt Grinder HBG-1B",
     "slug": "abrasive-belt-grinder",
-    "model": "BG-30",
-    "category": "Abrasive Belt Grinders",
+    "model": "HBG-1B",
+    "category": "Belt Grinders",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "abrasive-belt-grinder-brochure.pdf",
-    "public_url": "/brochures/abrasive-belt-grinder-brochure.pdf",
+    "canonical_filename": "HBG-1B.pdf",
+    "public_url": "/brochures/HBG-1B.pdf?v=2",
     "api_download_url": "/api/documents/brochure/abrasive-belt-grinder?download=1",
     "api_view_url": "/api/documents/brochure/abrasive-belt-grinder",
-    "filesize_bytes": 98186,
-    "pdf_pages": 2
+    "filesize_bytes": 812938,
+    "pdf_pages": 1
   },
   "17": {
     "machine_id": 17,
@@ -286,18 +286,18 @@
   },
   "20": {
     "machine_id": 20,
-    "product_name": "Grinder Machine Single Side Belt",
+    "product_name": "Double Belt Grinder HBG-220",
     "slug": "grinder-machine-single-side-belt",
-    "model": "N/A",
-    "category": "Abrasive Belt Grinders",
+    "model": "HBG-220",
+    "category": "Belt Grinders",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "grinder-machine-single-side-belt-brochure.pdf",
-    "public_url": "/brochures/grinder-machine-single-side-belt-brochure.pdf",
-    "api_download_url": "/api/documents/brochure/20?download=1",
-    "api_view_url": "/api/documents/brochure/20",
-    "filesize_bytes": 411658,
-    "pdf_pages": 2
+    "canonical_filename": "HBG-220.pdf",
+    "public_url": "/brochures/HBG-220.pdf?v=2",
+    "api_download_url": "/api/documents/brochure/grinder-machine-single-side-belt?download=1",
+    "api_view_url": "/api/documents/brochure/grinder-machine-single-side-belt",
+    "filesize_bytes": 1639201,
+    "pdf_pages": 1
   },
   "21": {
     "machine_id": 21,
@@ -1414,15 +1414,15 @@
     "product_name": "Spectro Polishing Machine (Disc Type)",
     "slug": "hsp-6-spectro-polishing-machine",
     "model": "HSP-6",
-    "category": "Spectro Polishing Machines",
+    "category": "Spectro Sample Polishing Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "hsp-6-spectro-polishing-machine-brochure.pdf",
-    "public_url": "/brochures/hsp-6-spectro-polishing-machine-brochure.pdf",
+    "canonical_filename": "HSP-6_Final.pdf",
+    "public_url": "/brochures/HSP-6_Final.pdf?v=2",
     "api_download_url": "/api/documents/brochure/hsp-6-spectro-polishing-machine?download=1",
     "api_view_url": "/api/documents/brochure/hsp-6-spectro-polishing-machine",
-    "filesize_bytes": 117421,
-    "pdf_pages": 2
+    "filesize_bytes": 1205079,
+    "pdf_pages": 1
   },
   "96": {
     "machine_id": 96,
@@ -2506,18 +2506,18 @@
   },
   "168": {
     "machine_id": 168,
-    "product_name": "Double Disc Spectro Polisher",
+    "product_name": "Metallurgical Spectro Polisher with Dust Collector",
     "slug": "double-disc-spectro-polisher-hsp-2",
-    "model": "HSP-2",
-    "category": "Spectro Polishing Machines",
+    "model": "HSP-6DC",
+    "category": "Spectro Sample Polishing Machines",
     "approval_status": "FINAL_APPROVED",
     "is_approved": true,
-    "canonical_filename": "double-disc-spectro-polisher-hsp-2-brochure.pdf",
-    "public_url": "/brochures/double-disc-spectro-polisher-hsp-2-brochure.pdf",
+    "canonical_filename": "HSP-6DC.pdf",
+    "public_url": "/brochures/HSP-6DC.pdf?v=2",
     "api_download_url": "/api/documents/brochure/double-disc-spectro-polisher-hsp-2?download=1",
     "api_view_url": "/api/documents/brochure/double-disc-spectro-polisher-hsp-2",
-    "filesize_bytes": 698769,
-    "pdf_pages": 2
+    "filesize_bytes": 2116732,
+    "pdf_pages": 1
   },
   "169": {
     "machine_id": 169,
@@ -3358,5 +3358,50 @@
     "api_view_url": "/api/documents/brochure/zoom-stereo-microscope-bs-3040b",
     "filesize_bytes": 141244,
     "pdf_pages": 2
+  },
+  "225": {
+    "machine_id": 225,
+    "product_name": "Abrasive Cutting Machine HCM-100 Automatic",
+    "slug": "abrasive-cutting-machine-hcm-100-automatic",
+    "model": "HCM-100(A)",
+    "category": "Abrasive Cutting / Cut-Off Machines",
+    "approval_status": "FINAL_APPROVED",
+    "is_approved": true,
+    "canonical_filename": "HCM-100A.pdf",
+    "public_url": "/brochures/HCM-100A.pdf?v=2",
+    "api_download_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-100-automatic?download=1",
+    "api_view_url": "/api/documents/brochure/abrasive-cutting-machine-hcm-100-automatic",
+    "filesize_bytes": 2867729,
+    "pdf_pages": 2
+  },
+  "226": {
+    "machine_id": 226,
+    "product_name": "Metallographic Spectro Polisher HSP-5T",
+    "slug": "metallographic-spectro-polisher-hsp-5t",
+    "model": "HSP-5T",
+    "category": "Spectro Sample Polishing Machines",
+    "approval_status": "FINAL_APPROVED",
+    "is_approved": true,
+    "canonical_filename": "HSP-5T.pdf",
+    "public_url": "/brochures/HSP-5T.pdf?v=2",
+    "api_download_url": "/api/documents/brochure/metallographic-spectro-polisher-hsp-5t?download=1",
+    "api_view_url": "/api/documents/brochure/metallographic-spectro-polisher-hsp-5t",
+    "filesize_bytes": 2753536,
+    "pdf_pages": 1
+  },
+  "227": {
+    "machine_id": 227,
+    "product_name": "Abrasive Cutting Machine HCM-200 Automatic",
+    "slug": "abrasive-cutting-machine-hcm-200-automatic",
+    "model": "HCM-200(A)",
+    "category": "Abrasive Cutting / Cut-Off Machines",
+    "approval_status": "MISSING_BROCHURE",
+    "is_approved": false,
+    "canonical_filename": null,
+    "public_url": null,
+    "api_download_url": null,
+    "api_view_url": null,
+    "filesize_bytes": null,
+    "pdf_pages": null
   }
 }

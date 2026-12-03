@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from backend.config import settings
 from backend.database import verify_database_ready
+from backend.seed import sync_catalogue_products
 from backend.routers import products, enquiries, admin, company, assistant, documents, webhooks
 
 # Configure application logging
@@ -21,6 +22,10 @@ logger = logging.getLogger("hsmle.main")
 async def lifespan(_app: FastAPI):
     try:
         db_status = verify_database_ready()
+        sync_info = sync_catalogue_products()
+        if sync_info.get("synced"):
+            logger.info("Catalogue sync completed: +%s added, %s updated.", sync_info["added"], sync_info["updated"])
+            db_status = verify_database_ready()
     except Exception as exc:
         logger.error(
             "Startup database verification failed for %s: %s",

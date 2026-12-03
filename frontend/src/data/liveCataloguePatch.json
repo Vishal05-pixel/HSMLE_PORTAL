@@ -1,0 +1,976 @@
+{
+  "products_by_slug": {
+    "abrasive-cutting-machine-hcm-100": {
+      "id": 3,
+      "slug": "abrasive-cutting-machine-hcm-100",
+      "name": "Abrasive Cutting Machine HCM-100",
+      "model_number": "HCM-100",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "HCM-100 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and laboratory colleges. Large…",
+      "description_html": "HCM-100 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and laboratory colleges. Large space in the cutting zone offers flexibility to use a wide variety of fixtures. Also in this model have a cooling system to reduce the heat produced during the cutting process to avoid burning the metallographic structure of the specimen because of heat. Suitable for a variety of applications including small gears, medium-sized auto components, and shafts.<br/> Key Features • Inside chamber is illuminated and seethrough hood is • provided for monitoring the cutting operation. • Recirculation coolant system. • Emergency Stop Switch with Door limit Switch • Door Safety Interlock • Two Side Opening for Longer Component. • Easy Operator Panel • corrosion resistant<br/><p><b>Additional Information:</b></p> <ul><li><strong>Item Code: </strong>HCM100</li><li><strong>Production Capacity: </strong>100mm</li><li><strong>Delivery Time: </strong>4 week</li><li><strong>Packaging Details: </strong>o Prices quoted are based on Ex Ghaziabad. o Packing &amp; forwarding Exclusive. o Freight charges extra. o Installation &amp; Commissioning Charges extra.</li></ul>",
+      "specs": [
+        {
+          "label": "Operation",
+          "value": "Lowering arm (Z movement) & longitudinal table movement (Y axis)"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 80mm"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "14\" (350mm) Standard"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "3 HP, 2800 rpm, 3 Phase 415 Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP 3 Phase"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Vice",
+          "value": "Self-Centering 360 Rotation Opening 4\" Jaw"
+        },
+        {
+          "label": "Safety Feature",
+          "value": "Emergency Stop Switch with Door Limit Switch"
+        },
+        {
+          "label": "Dimensions",
+          "value": "650mm x 800mm x 1450mm"
+        },
+        {
+          "label": "Weight",
+          "value": "300 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_100_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-100.pdf"
+      ],
+      "videos": [],
+      "price": 120000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1 Piece",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "hcm-200-abrasive-cutting-machine": {
+      "id": 9,
+      "slug": "hcm-200-abrasive-cutting-machine",
+      "name": "HCM 200 Abrasive Cutting Machine",
+      "model_number": "HCM 200",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "The HCM 200 Abrasive Cutting Machine is a high-performance precision cutting machine designed for industrial, metallurgical, and laboratory applications. It ensures efficient and accurate cutting of various hard…",
+      "description_html": "<p>The <b>HCM 200 Abrasive Cutting Machine</b> is a high-performance precision cutting machine designed for industrial, metallurgical, and laboratory applications. It ensures efficient and accurate cutting of various hard materials while minimizing deformation.</p> <b>Key Features:</b> <ul> <li> <p><b>High-Precision Cutting</b> – Provides clean, accurate cuts with minimal burrs and material distortion.</p> </li> <li> <p><b>Powerful Motor</b> – Capable of cutting tough materials like metals, alloys, ceramics, and composites with ease.</p> </li> <li> <p><b>Adjustable Cutting Speed</b> – Customizable speed settings to suit different material types and thicknesses.</p> </li> <li> <p><b>Robust &amp; Durable Build</b> – Constructed from high-quality, corrosion-resistant materials for long-term reliability.</p> </li> <li> <p><b>User-Friendly &amp; Safe Operation</b> – Features an enclosed cutting area, a coolant system for heat dissipation, and intuitive controls for ease of use.</p> </li> </ul>",
+      "specs": [
+        {
+          "label": "Cutting Capacity",
+          "value": "200mm"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "Up to 20\" (500mm)"
+        },
+        {
+          "label": "Vice",
+          "value": "8\" Vice with T slot bed for clamping of components"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "15 HP, 3 Phase 440Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP, 3 Phase"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Cooling",
+          "value": "By 3 high flow water jets"
+        },
+        {
+          "label": "T Slot Bed",
+          "value": "450x450 mm"
+        },
+        {
+          "label": "Travel (X Y)",
+          "value": "200x300mm"
+        },
+        {
+          "label": "Dimensions",
+          "value": "1100mm x 1650mm x 1970mm (approx.)"
+        },
+        {
+          "label": "Weight",
+          "value": "1200 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Hcm_200_Abrasive_Cutting_Machine_img.jpg",
+        "/images/products/hsmle-branded/HCM_200_Abrasive_Cutting_Machine_view2_img.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498359164/OR/EP/UJ/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498359176/RL/RW/IA/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498359186/UZ/HO/RE/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498359511/AU/UU/SJ/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498376305/DA/OS/EM/127076586/hcm-200-abrasive-cutting-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498376532/JD/YL/MK/127076586/hcm-200-abrasive-cutting-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498376719/RP/GQ/RD/127076586/hcm-200-abrasive-cutting-machine-500x500.jpeg"
+      ],
+      "brochures": [
+        "/brochures/HCM-200.pdf"
+      ],
+      "videos": [],
+      "price": 450000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-cutting-machine-hcm-200": {
+      "id": 5,
+      "slug": "abrasive-cutting-machine-hcm-200",
+      "name": "Abrasive Cutting Machine HCM-200",
+      "model_number": "HCM-200",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "HCM-200 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and college laboratories. Large…",
+      "description_html": "HCM-200 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and college laboratories. Large space in the cutting zone offers flexibility to use a wide variety of fixtures. Also in this model have a cooling system to reduce the heat produced during cutting process to avoid burning the metallographic structure of the specimen because of heat. Suitable for a variety of applications including small gears, medium-sized auto components, and shafts.<br/>Key Features • Heavy Duty Abrasive Cutting Machine • Simple construction FRP hood • Viewing window to monitor the cutting operation. • Illuminated Inside. • Recirculation coolant system. • Emergency Stop Switch with Door limit Switch • Door Safety Interlock • Side Opening for Longer Component. • Easy Operator Panel • corrosion resistant<br/><p><b>Additional Information:</b></p> <ul><li><strong>Item Code: </strong>HCM200</li><li><strong>Production Capacity: </strong>200mm</li><li><strong>Delivery Time: </strong>4WEEKS</li><li><strong>Packaging Details: </strong>o Prices quoted are based on Ex Ghaziabad. o Packing &amp; forwarding Exclusive. o Freight charges extra. o Installation &amp; Commissioning Charges extra.</li></ul>",
+      "specs": [
+        {
+          "label": "Cutting Capacity",
+          "value": "200mm"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "Up to 20\" (500mm)"
+        },
+        {
+          "label": "Vice",
+          "value": "8\" Vice with T slot bed for clamping of components"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "15 HP, 3 Phase 440Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP, 3 Phase"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Cooling",
+          "value": "By 3 high flow water jets"
+        },
+        {
+          "label": "T Slot Bed",
+          "value": "450x450 mm"
+        },
+        {
+          "label": "Travel (X Y)",
+          "value": "200x300mm"
+        },
+        {
+          "label": "Dimensions",
+          "value": "1100mm x 1650mm x 1970mm (approx.)"
+        },
+        {
+          "label": "Weight",
+          "value": "1200 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_img.jpg",
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_200_view2_img.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498376098/VF/UY/XP/127076586/hcm-200-abrasive-cutting-machine-500x500.png",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498375249/WC/UK/HD/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498359172/BY/OC/HV/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498356766/RS/JP/ML/127076586/hcm-200-abrasive-cutting-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498356737/SK/SJ/AL/127076586/hcm-200-abrasive-cutting-machine-500x500.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-200.pdf"
+      ],
+      "videos": [],
+      "price": 650000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1 Piece",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-cutting-machine-hcm-50": {
+      "id": 6,
+      "slug": "abrasive-cutting-machine-hcm-50",
+      "name": "Abrasive Cutting Machine HCM-50",
+      "model_number": "HCM-50",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "HCM-50 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, laboratories, and colleges. Large…",
+      "description_html": "HCM-50 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, laboratories, and colleges. Large space in the cutting zone offers flexibility to use a wide variety of fixtures. Also in this model has a cooling system to reduce the heat produced during the cutting process to avoid burning the metallographic structure of the specimen because of heat. Suitable for a variety of applications including small gears, medium-sized auto components and shafts. HCM-50 TECHNICAL SPECIFICATIONS HCM‐50 Cutting Action By manual Cut‐Off wheel Arcs down Cutting Capacity Upto 50mm Cutting Wheel Size 8” (200mm) ID: 31.5mm, Thickness: 1.5mm Cutting motor Power 2 HP, 3Phase 420 Volts, 50Hz Abrasive Wheel RPM 2800 RPM Coolant Motor Power 0.1 HP 3Phase 2800 RPM Coolant Tank 25 Ltr. Recirculating Coolant tank inbuilt Cooling By High flow water jets Table movements X-axis –100mm Y axis—120mm Vice Self-centering 360 rotation, Ja<br/><p><b>Additional Information:</b></p> <ul><li><strong>Item Code: </strong>HCM50</li><li><strong>Production Capacity: </strong>50MM</li><li><strong>Delivery Time: </strong>4WEEKS</li><li><strong>Packaging Details: </strong>o Prices quoted are based on Ex Ghaziabad. o Packing &amp; forwarding Exclusive. o Freight charges extra. o Installation &amp; Commissioning Charges extra.</li></ul>",
+      "specs": [
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 50mm"
+        },
+        {
+          "label": "Cutting Wheel Size",
+          "value": "8\" (200mm), ID: 31.5mm, Thickness: 1.5mm"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "2 HP, 3Phase 420 Volts, 50Hz"
+        },
+        {
+          "label": "Abrasive Wheel RPM",
+          "value": "2800 RPM"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.1 HP 3Phase, 2800 RPM"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "25 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Table Movements",
+          "value": "X-axis: 100mm, Y-axis: 120mm"
+        },
+        {
+          "label": "Vice",
+          "value": "Self-centering 360 rotation, Jaw Opening 2\""
+        },
+        {
+          "label": "Safety Feature",
+          "value": "Emergency Stop Switch with Door limit Switch"
+        },
+        {
+          "label": "Dimensions",
+          "value": "600mm x 1000mm x 950mm (approx.)"
+        },
+        {
+          "label": "Weight",
+          "value": "100 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_Hcm_50_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-50.pdf"
+      ],
+      "videos": [],
+      "price": 75000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1 Piece",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "hcm-50-abrasive-cutting-machine": {
+      "id": 10,
+      "slug": "hcm-50-abrasive-cutting-machine",
+      "name": "HCM 50 Abrasive Cutting Machine",
+      "model_number": "HCM 50",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "The HCM 50 Abrasive Cutting Machine is a compact and efficient cutting solution designed for metallurgical and industrial applications, ensuring precision cutting of various materials with minimal deformation. Key…",
+      "description_html": "<p>The <b>HCM 50 Abrasive Cutting Machine</b> is a compact and efficient cutting solution designed for metallurgical and industrial applications, ensuring precision cutting of various materials with minimal deformation.</p> <b>Key Features:</b>  <ul> <li> <p><b>High-Precision Cutting</b> – Provides clean and accurate cuts with minimal burr formation.</p> </li> <li> <p><b>Powerful Motor</b> – Efficiently cuts metals, alloys, ceramics, and composites.</p> </li> <li> <p><b>Adjustable Cutting Speed</b> – Customizable speed settings for different material types and thicknesses.</p> </li> <li> <p><b>Compact &amp; Durable Design</b> – Built with high-quality materials for stability and long-term use.</p> </li> <li> <p><b>User-Friendly &amp; Safe Operation</b> – Equipped with safety enclosures, a coolant system for heat reduction, and easy-to-use controls.</p> </li> </ul><br/><p><b>Additional Information:</b></p> <ul><li><strong>Production Capacity: </strong>10</li><li><strong>Delivery Time: </strong>WITHIN 2-3 DAYS</li><li><strong>Packaging Details: </strong>PACKED IN SECURE PACKAGE.</li></ul>",
+      "specs": [
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 50mm"
+        },
+        {
+          "label": "Cutting Wheel Size",
+          "value": "8\" (200mm), ID: 31.5mm, Thickness: 1.5mm"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "2 HP, 3Phase 420 Volts, 50Hz"
+        },
+        {
+          "label": "Abrasive Wheel RPM",
+          "value": "2800 RPM"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.1 HP 3Phase, 2800 RPM"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "25 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Table Movements",
+          "value": "X-axis: 100mm, Y-axis: 120mm"
+        },
+        {
+          "label": "Vice",
+          "value": "Self-centering 360 rotation, Jaw Opening 2\""
+        },
+        {
+          "label": "Safety Feature",
+          "value": "Emergency Stop Switch with Door limit Switch"
+        },
+        {
+          "label": "Dimensions",
+          "value": "600mm x 1000mm x 950mm (approx.)"
+        },
+        {
+          "label": "Weight",
+          "value": "100 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Hcm_50_Abrasive_Cutting_Machine_img.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/497370290/TT/UX/FI/127076586/hcm-50-abrasive-cutting-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/495095582/VE/YB/WT/127076586/abrasive-cut-off-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/495095299/JM/TL/EL/127076586/abrasive-cut-off-machine-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498465684/NI/WU/ZO/127076586/hcm-50-abrasive-cutting-machine-500x500.png"
+      ],
+      "brochures": [
+        "/brochures/HCM-50.pdf"
+      ],
+      "videos": [],
+      "price": 75000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-cutting-machine-hcm-150": {
+      "id": 4,
+      "slug": "abrasive-cutting-machine-hcm-150",
+      "name": "Abrasive Cutting Machine HCM-150",
+      "model_number": "HCM-150",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "HCM-150 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and laboratory colleges. Large…",
+      "description_html": "HCM-150 Abrasive cutting machine designed to cut various metal and non-metal samples to optimum quality. It is helpful to prepare specimens in factories, scientific research institutes, and laboratory colleges. Large space in the cutting zone offers flexibility to use a wide variety of fixtures. Also, this model has a cooling system to reduce the heat produced during the cutting process to avoid burning the metallographic structure of the specimen because of heat. Suitable for a variety of applications including small gears, medium-sized auto components, and shafts<br/>Key Features • Large viewing window to monitor the cutting operation. • illumination in cutting chamber. • Recirculation coolant system. • Emergency Stop Switch • Door limit Switch for Door Safety Interlock • Two Side Opening for LongerComponents. • Easy Operator Panel • corrosion resistant<br/><p><b>Additional Information:</b></p> <ul><li><strong>Item Code: </strong>HCM150</li><li><strong>Production Capacity: </strong>200MM</li><li><strong>Delivery Time: </strong>4 weeks</li><li><strong>Packaging Details: </strong>o Prices quoted are based on Ex Ghaziabad. o Packing &amp; forwarding Exclusive. o Freight charges extra. o Installation &amp; Commissioning Charges extra.</li></ul>",
+      "specs": [
+        {
+          "label": "Operation",
+          "value": "Lowering arm (Z movement) & longitudinal table movement (Y axis)"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 150mm"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "16\" (400mm)"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "3 HP, 2800 rpm, 3 Phase 415 Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP 3 Phase"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Vice",
+          "value": "Self-Centering 360 Rotation Opening 6\" Jaw"
+        },
+        {
+          "label": "Safety Feature",
+          "value": "Emergency Stop Switch with Door Limit Switch"
+        },
+        {
+          "label": "Dimensions",
+          "value": "650mm x 800mm x 1450mm"
+        },
+        {
+          "label": "Weight",
+          "value": "300 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/enhanced/Abrasive_Cutting_Machine_HCM-150.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-150_Final.pdf"
+      ],
+      "videos": [],
+      "price": 200000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1 Piece",
+      "verification_status": "needs_review",
+      "is_featured": false,
+      "is_active": true
+    },
+    "hcm-150-abrasive-cutting-machine": {
+      "id": 8,
+      "slug": "hcm-150-abrasive-cutting-machine",
+      "name": "HCM 150 Abrasive Cutting Machine",
+      "model_number": "HCM-150",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "The HCM 150 Abrasive Cutting Machine is a powerful and precise cutting solution designed for metallurgical, industrial, and laboratory applications. It ensures efficient cutting of various hard materials with minimal…",
+      "description_html": "<p>The <b>HCM 150 Abrasive Cutting Machine</b> is a powerful and precise cutting solution designed for metallurgical, industrial, and laboratory applications. It ensures efficient cutting of various hard materials with minimal deformation.</p> <b>Key Features:</b> <ul> <li> <p><b>High-Precision Cutting</b> – Delivers clean and accurate cuts with minimal burrs or material distortion.</p> </li> <li> <p><b>Powerful Motor</b> – Capable of cutting metals, alloys, ceramics, and composite materials efficiently.</p> </li> <li> <p><b>Adjustable Cutting Speed</b> – Allows customization based on material hardness and thickness for optimal performance.</p> </li> <li> <p><b>Robust &amp; Durable Construction</b> – Made from high-quality materials for stability, vibration resistance, and long-term durability.</p> </li> <li> <p><b>User-Friendly &amp; Safe Operation</b> – Features an enclosed cutting area, coolant system for heat reduction, and easy-to-use controls.</p> </li> </ul>",
+      "specs": [
+        {
+          "label": "Operation",
+          "value": "Lowering arm (Z movement) & longitudinal table movement (Y axis)"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "By manual Cut-Off wheel Arcs down"
+        },
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 150mm"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "16\" (400mm)"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "3 HP, 2800 rpm, 3 Phase 415 Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP 3 Phase"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Vice",
+          "value": "Self-Centering 360 Rotation Opening 6\" Jaw"
+        },
+        {
+          "label": "Safety Feature",
+          "value": "Emergency Stop Switch with Door Limit Switch"
+        },
+        {
+          "label": "Dimensions",
+          "value": "650mm x 800mm x 1450mm"
+        },
+        {
+          "label": "Weight",
+          "value": "300 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Hcm_150_Abrasive_Cutting_Machine_img.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498070150/UK/OV/PQ/127076586/hcm-150-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498070156/WL/RF/XU/127076586/hcm-150-abrasive-cutting-machine-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2025/3/498070163/HJ/OH/WK/127076586/hcm-150-abrasive-cutting-machine-500x500.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-150_Final.pdf"
+      ],
+      "videos": [],
+      "price": 135000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "needs_review",
+      "is_featured": false,
+      "is_active": true
+    },
+    "double-disc-spectro-polisher-hsp-2": {
+      "id": 168,
+      "slug": "double-disc-spectro-polisher-hsp-2",
+      "name": "Metallurgical Spectro Polisher with Dust Collector",
+      "model_number": "HSP-6DC",
+      "category_slug": "spectro-polishing-machines",
+      "category_name": "Spectro Polishing Machines",
+      "short_description": "HSP-6DC Metallurgical Spectro Polisher with integrated 1 HP dust collector suction system and 350x40 mm aluminum disc for fast, clean spectro sample preparation.",
+      "description_html": "<p>Our HSP-6DC Spectro Polisher is designed for fast, clean preparation of spectro samples with a powerful inbuilt dust collector system to extract particles generated during grinding. Constructed from thick powder-coated rust-proof Mild Steel with a 270-degree safety disc housing cover.</p>",
+      "specs": [
+        {
+          "label": "Disc Motor",
+          "value": "2 HP, 2800 RPM, 3 Phase"
+        },
+        {
+          "label": "Suction Motor",
+          "value": "1 HP, 420V, 3 Phase"
+        },
+        {
+          "label": "Disc Plate",
+          "value": "Aluminum Disc, 350x40 mm"
+        },
+        {
+          "label": "Disc Cover",
+          "value": "270 Degree safety disc housing cover"
+        },
+        {
+          "label": "Power Supply",
+          "value": "440/460 volts, 3 phases, AC supply"
+        },
+        {
+          "label": "Weight",
+          "value": "150 kg Approx."
+        },
+        {
+          "label": "Dimensions",
+          "value": "1000mm x 600mm x 500mm (Approx.)"
+        },
+        {
+          "label": "Body",
+          "value": "M.S. with powder coated rust proof paint"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Double_Disc_Spectro_Polisher_HSP-2_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HSP-6DC.pdf"
+      ],
+      "videos": [
+        "https://www.youtube.com/results?search_query=HSMLE+India+Corporation+HSP-2+Double+Disc+Spectro+Polisher"
+      ],
+      "price": null,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1 Unit",
+      "verification_status": "hsmle_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-belt-grinder": {
+      "id": 16,
+      "slug": "abrasive-belt-grinder",
+      "name": "Single Belt Grinder HBG-1B",
+      "model_number": "HBG-1B",
+      "category_slug": "belt-grinders",
+      "category_name": "Abrasive Belt Grinders",
+      "short_description": "HBG-1B Table Top Single Belt Metallography Grinder for flat coarse grinding in 60, 80, or 120-grit endless belts (100 x 915 mm) prior to fine polishing.",
+      "description_html": "<p>Our HBG-1B is a Single Belt Metallography Belt Grinder designed for flat coarse grinding prior to fine grinding. Specimens can be ground using 60, 80, or 120-grit endless grinding belts (100mm x 915mm) after cutting or moulding to remove surface imperfections and light metallurgical damage.</p>",
+      "specs": [
+        {
+          "label": "Model Type",
+          "value": "Table Top Model"
+        },
+        {
+          "label": "Motor",
+          "value": "0.5 HP, Single Phase, 1440 RPM"
+        },
+        {
+          "label": "Grinding Belt",
+          "value": "Endless Belt, Size 100mm x 915 mm"
+        },
+        {
+          "label": "Belt Release Mechanism",
+          "value": "Constant Release"
+        },
+        {
+          "label": "Power Source",
+          "value": "220V 50Hz Single Phase"
+        },
+        {
+          "label": "Weight",
+          "value": "45 KG (Approx.)"
+        },
+        {
+          "label": "Dimensions",
+          "value": "500mm x 360mm x 300mm (Approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Metallographic_Spectrum_Specimen_Grinding_Machine_BG-30_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HBG-1B.pdf"
+      ],
+      "videos": [],
+      "price": 32000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "hsp-6-spectro-polishing-machine": {
+      "id": 95,
+      "slug": "hsp-6-spectro-polishing-machine",
+      "name": "Spectro Polishing Machine (Disc Type)",
+      "model_number": "HSP-6",
+      "category_slug": "spectro-polishing-machines",
+      "category_name": "Spectro Polishing Machines",
+      "short_description": "The HSP-6 is a heavy-duty disc-type spectro polishing machine specifically designed for preparing flat, burn-free, contamination-free metallic specimen surfaces required for Optical Emission Spectrometry (OES) and X-ray Fluorescence (XRF) chemical analysis. Engineered with a dynamically balanced 350 mm grinding disc and a high-torque 2.0 HP motor operating at 2800 rpm, it rapidly delivers clean surface finishes on steel, cast iron, and non-ferrous foundry samples.",
+      "description_html": "<p class=\"overview\"><strong>Overview:</strong> The HSP-6 is a heavy-duty disc-type spectro polishing machine specifically designed for preparing flat, burn-free, contamination-free metallic specimen surfaces required for Optical Emission Spectrometry (OES) and X-ray Fluorescence (XRF) chemical analysis. Engineered with a dynamically balanced 350 mm grinding disc and a high-torque 2.0 HP motor operating at 2800 rpm, it rapidly delivers clean surface finishes on steel, cast iron, and non-ferrous foundry samples.</p>\n<p class=\"description\">Featuring a heavy-gauge fabricated steel body finished with corrosion-resistant powder coating, the HSP-6 features an aluminum/cast-iron platen designed for self-adhesive abrasive paper discs (350 mm diameter). Its high-speed 2800 rpm spindle motor provides fast stock removal, eliminating surface oxidation, chill layers, and casting slag within seconds. The machine features an adjustable sample rest bar, transparent spark shield, and an integrated vacuum suction port for external dust collection.</p>\n<h4>Key Features</h4><ul>\n<li>Heavy-duty floor/bench-mounted fabricated steel chassis engineered for zero vibration</li>\n<li>Large 350 mm diameter dynamically balanced aluminum/cast-iron grinding disc</li>\n<li>High-power 2.0 HP (1.5 kW) high-torque induction motor operating at 2800 rpm</li>\n<li>Rapid, burn-free planar material removal required for accurate OES spark excitation</li>\n<li>Designed for rapid changeover of 350 mm self-adhesive or clamping ring abrasive paper</li>\n<li>Adjustable specimen holding rest bracket enabling stable, perpendicular sample guidance</li>\n<li>Protective spark deflector cowl and transparent acrylic eye shield for operator safety</li>\n<li>Emergency stop push button with thermal overload motor starter</li>\n</ul>\n<h4>Industrial Applications</h4><p>- Rapid flat surface grinding of ferrous and non-ferrous spectro samples for Optical Emission Spectrometry (OES)\n- Slag removal and skin grinding of foundry chill-cast test coins, lollipops, and pin samples\n- Surface preparation for X-ray fluorescence (XRF) spark spectrometry in steel manufacturing\n- Quality inspection in induction furnace plants, automotive foundries, and raw material testing labs</p>\n<h4>Working Principle</h4><p>A 350 mm abrasive paper disc (typically 40, 60, or 80 grit) is adhered to the balanced platen. Powered by the 2.0 HP 2800 rpm motor, the disc achieves high peripheral cutting speed. The operator rests the sample on the support bar and advances it against the abrasive disc. High surface velocity shears away oxidation and decarburized layers rapidly without overheating the metal, ensuring the alloy composition remains uncompromised for spectroscopic spark discharge.</p>\n<h4>Standard Accessories</h4><p>- HSP-6 Spectro Polishing Machine: 1 Unit\n- 350 mm Balanced grinding disc (installed): 1 No.\n- Abrasive paper discs (assorted 60 and 80 grit): 5 Nos.\n- Transparent spark eye protection shield: 1 No.\n- Adjustable sample rest fixture: 1 No.\n- User operational and maintenance manual: 1 No.</p>",
+      "specs": [
+        {
+          "label": "Disc Motor",
+          "value": "2 HP, 2800 RPM, 3 Phase"
+        },
+        {
+          "label": "Maximum Rotating Speed",
+          "value": "2800 RPM"
+        },
+        {
+          "label": "Disc Plate",
+          "value": "Aluminium Disc, 350mm"
+        },
+        {
+          "label": "Disc Cover",
+          "value": "270 Degrees safety disc housing cover"
+        },
+        {
+          "label": "Power Supply",
+          "value": "440/460 volts, 3 phases, AC supply"
+        },
+        {
+          "label": "Weight",
+          "value": "80 kg Approx."
+        },
+        {
+          "label": "Dimensions",
+          "value": "1000mm x 400mm x 450mm (Approx.)"
+        },
+        {
+          "label": "Body",
+          "value": "Thick Mild Steel with powder coated finish"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Spectro_Polishing_Machine_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HSP-6_Final.pdf"
+      ],
+      "videos": [],
+      "price": 55000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "needs_review",
+      "is_featured": true,
+      "is_active": true
+    },
+    "grinder-machine-single-side-belt": {
+      "id": 20,
+      "slug": "grinder-machine-single-side-belt",
+      "name": "Double Belt Grinder HBG-220",
+      "model_number": "HBG-220",
+      "category_slug": "belt-grinders",
+      "category_name": "Abrasive Belt Grinders",
+      "short_description": "HBG-220 Table Top Double Belt Grinder with dual 100 x 915 mm endless belts and 1 HP three-phase double-end pulley motor for scratch-free metallographic coarse grinding.",
+      "description_html": "<p>Our HBG-220 Double Belt Grinder is designed for flat coarse grinding prior to fine polishing using dual 60, 80, or 120-grit endless belts (100mm x 915mm) to achieve a flat, scratch-free specimen surface and remove light metallurgical cut-off damage.</p>",
+      "specs": [
+        {
+          "label": "Model Type",
+          "value": "Table Top Model"
+        },
+        {
+          "label": "Main Motor",
+          "value": "1 HP, 1440 RPM, Three Phase, Double End Pulley"
+        },
+        {
+          "label": "Grinding Belt",
+          "value": "2- Endless Belt, Size 100mm x 915 mm"
+        },
+        {
+          "label": "Belt Release Mechanism",
+          "value": "Constant Release Mechanism"
+        },
+        {
+          "label": "Power Source",
+          "value": "440V with Neutral, Three Phase"
+        },
+        {
+          "label": "Dimensions",
+          "value": "650 x 590 x 370mm"
+        },
+        {
+          "label": "Weight",
+          "value": "85 KG (Approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Grinder_Machine_Single_Side_Belt_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HBG-220.pdf"
+      ],
+      "videos": [],
+      "price": 35000.0,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": null,
+      "verification_status": "needs_review",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-cutting-machine-hcm-100-automatic": {
+      "id": 225,
+      "slug": "abrasive-cutting-machine-hcm-100-automatic",
+      "name": "Abrasive Cutting Machine HCM-100 Automatic",
+      "model_number": "HCM-100(A)",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "HCM-100(A) PLC-controlled servo-driven automatic abrasive cut-off machine with 7\" touchscreen (up to 25 programs), 80 mm capacity (up to 65 HRC), X-Y-Z movement, and inbuilt 100 Ltr coolant system.",
+      "description_html": "<p>HCM-100(A) Automatic Abrasive Cut-Off Machine is designed to section metal and non-metal specimens up to 80 mm diameter (including hardened steel up to 65 HRC) without thermal burn. Equipped with a PLC-based 7\" touchscreen storing up to 25 programs, servo-driven cutting and X-Y table movement, 260x260 mm T-slot bed, auto-wash facility, waterproof LED illumination, and a 100 Ltr recirculating dual-jet coolant tank.</p>",
+      "specs": [
+        {
+          "label": "Cutting Capacity",
+          "value": "Up to 80 mm (hardened steel up to 65HRC)"
+        },
+        {
+          "label": "Control Panel",
+          "value": "PLC based 7\" Touch Screen with Data Storage up to 25 Programs"
+        },
+        {
+          "label": "Cutting Action",
+          "value": "Automatic (Servo System)"
+        },
+        {
+          "label": "(X,Y) Movement",
+          "value": "Automatic with Servo Motor"
+        },
+        {
+          "label": "Cut-Off Wheel Size",
+          "value": "Up to 14\" (350mm)"
+        },
+        {
+          "label": "Vice",
+          "value": "4\" Vice with T slot bed"
+        },
+        {
+          "label": "Cutting Motor Power",
+          "value": "5 HP, 3 Phase 440Volts, 50Hz"
+        },
+        {
+          "label": "Coolant Motor Power",
+          "value": "0.25 HP, 3 Phase"
+        },
+        {
+          "label": "Cutting Speed",
+          "value": "Variable (100-2800 RPM)"
+        },
+        {
+          "label": "Coolant Tank",
+          "value": "100 Ltr. Recirculating Coolant tank inbuilt"
+        },
+        {
+          "label": "Cooling",
+          "value": "By 2 high flow water jets"
+        },
+        {
+          "label": "T Slot Bed",
+          "value": "260x260x10 mm"
+        },
+        {
+          "label": "Travel (X Y)",
+          "value": "100x120mm"
+        },
+        {
+          "label": "Power Supply",
+          "value": "3 Phase, 415 ± 5% V, 50 ± 3% Hz"
+        },
+        {
+          "label": "Weight",
+          "value": "450 Kg. (approx.)"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_100_Automatic_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HCM-100A.pdf"
+      ],
+      "videos": [],
+      "price": null,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "metallographic-spectro-polisher-hsp-5t": {
+      "id": 226,
+      "slug": "metallographic-spectro-polisher-hsp-5t",
+      "name": "Metallographic Spectro Polisher HSP-5T",
+      "model_number": "HSP-5T",
+      "category_slug": "spectro-polishing-machines",
+      "category_name": "Spectro Polishing Machines",
+      "short_description": "HSP-5T compact table-top Metallographic Spectro Polisher with 1 HP 2800 RPM 3-phase motor, 350 mm metal disc, and 270-degree safety disc cover for rapid spectro sample preparation.",
+      "description_html": "<p>Our HSP-5T Metallographic Spectro Polisher is engineered for fast, clean preparation of spectro samples. Built with a powder-coated thick Mild Steel body, 1 HP 2800 RPM three-phase motor, 350 mm metal disc plate, and a 270-degree safety disc housing cover.</p>",
+      "specs": [
+        {
+          "label": "Disc Motor",
+          "value": "1 HP, 2800 RPM, 3 Phase"
+        },
+        {
+          "label": "Maximum Rotating Speed",
+          "value": "2800 RPM"
+        },
+        {
+          "label": "Disc Plate",
+          "value": "Metal Disc, 350mm"
+        },
+        {
+          "label": "Disc Cover",
+          "value": "270 Degrees safety disc housing cover"
+        },
+        {
+          "label": "Power Supply",
+          "value": "440/460 volts, 3 phases, AC supply"
+        },
+        {
+          "label": "Weight",
+          "value": "50 kg Approx."
+        },
+        {
+          "label": "Dimensions",
+          "value": "700mm x 400mm x 400mm (Approx.)"
+        },
+        {
+          "label": "Body",
+          "value": "M S With Powder Coated"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Metallographic_Spectro_Polisher_HSP-5T_img.jpg"
+      ],
+      "brochures": [
+        "/brochures/HSP-5T.pdf"
+      ],
+      "videos": [],
+      "price": null,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    },
+    "abrasive-cutting-machine-hcm-200-automatic": {
+      "id": 227,
+      "slug": "abrasive-cutting-machine-hcm-200-automatic",
+      "name": "Abrasive Cutting Machine HCM-200 Automatic",
+      "model_number": "HCM-200(A)",
+      "category_slug": "abrasive-cutting-machines",
+      "category_name": "Abrasive Cutting / Cut-Off Machines",
+      "short_description": "Heavy-duty automatic floor-standing abrasive cutting machine HCM-200(A) for industrial and metallurgical laboratory specimen sectioning.",
+      "description_html": "<p>Abrasive Cutting Machine HCM-200 Automatic is a heavy-duty automatic floor-standing metallographic sectioning system manufactured by HSMLE INDIA Corporation. Contact our engineering sales desk for detailed technical datasheet and quotation.</p>",
+      "specs": [
+        {
+          "label": "Model",
+          "value": "HCM-200(A)"
+        },
+        {
+          "label": "Operation",
+          "value": "Automatic"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Heavy Duty Automatic Abrasive Cutting Machine"
+        }
+      ],
+      "images": [
+        "/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM_200_Automatic_img.jpg"
+      ],
+      "brochures": [],
+      "videos": [],
+      "price": null,
+      "price_unit": "Piece",
+      "price_approved": false,
+      "moq": "1",
+      "verification_status": "source_verified",
+      "is_featured": false,
+      "is_active": true
+    }
+  },
+  "new_slugs": [
+    "abrasive-cutting-machine-hcm-100-automatic",
+    "metallographic-spectro-polisher-hsp-5t",
+    "abrasive-cutting-machine-hcm-200-automatic"
+  ],
+  "deactivated_slugs": [
+    "hsp-6dc-spectro-polishing-machine",
+    "metallographics-spectro-with-dust-collector",
+    "spectro-polisher-machine",
+    "spectro-polishing-machine",
+    "spectro-polishing-machine-in-delhi",
+    "spectro-metal-disc-polishing-machine",
+    "spectro-polishing-machine-with-dust-collector",
+    "spectro-polishing-machine-with-suction",
+    "metallographics-spectro-polishing-machine"
+  ],
+  "category_counts": {
+    "abrasive-cutting-machines": 19,
+    "belt-grinders": 8,
+    "brinell-hardness-testers": 9,
+    "environmental-test-chambers": 0,
+    "hardness-tester-accessories": 6,
+    "hot-mounting-press-machines": 3,
+    "metallurgical-microscopes": 34,
+    "micro-vickers-hardness-testers": 14,
+    "non-destructive-testing": 18,
+    "notch-cutting-machines": 3,
+    "polishing-machines": 11,
+    "profile-projectors": 8,
+    "rockwell-hardness-testers": 9,
+    "salt-spray-chambers": 28,
+    "spectro-polishing-machines": 4,
+    "stereo-microscopes": 4,
+    "surface-finish-testers": 4,
+    "universal-testing-machines": 14,
+    "vickers-hardness-testers": 12,
+    "vision-measuring-machines": 10,
+    "weighing-scales": 0
+  }
+}

@@ -147,17 +147,21 @@ export const ProductDetailPage: React.FC = () => {
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const brochureInfo = getBrochureInfo(product.id);
+  const brochureInfo = getBrochureInfo(product.slug) || getBrochureInfo(product.id);
   const hasBrochure = Boolean(
     (brochureInfo && brochureInfo.is_approved) ||
     (product.brochures && product.brochures.length > 0)
   );
-  const brochureViewUrl = brochureInfo?.api_view_url
-    ? buildApiUrl(brochureInfo.api_view_url)
-    : getBrochureViewUrl(product.id) || buildApiUrl(`/documents/brochure/${product.id}`);
-  const brochureDownloadUrl = brochureInfo?.api_download_url
-    ? buildApiUrl(brochureInfo.api_download_url)
-    : getBrochureDownloadUrl(product.id) || `${brochureViewUrl}?download=1`;
+  const brochureViewUrl =
+    brochureInfo?.public_url ||
+    (brochureInfo?.api_view_url ? buildApiUrl(brochureInfo.api_view_url) : '') ||
+    getBrochureViewUrl(product.slug || product.id) ||
+    buildApiUrl(`/documents/brochure/${product.slug || product.id}`);
+  const brochureDownloadUrl =
+    brochureInfo?.public_url ||
+    (brochureInfo?.api_download_url ? buildApiUrl(brochureInfo.api_download_url) : '') ||
+    getBrochureDownloadUrl(product.slug || product.id) ||
+    `${brochureViewUrl}?download=1`;
   const brochureFilename = brochureInfo?.canonical_filename || (() => {
     const rawName = product.model_number && !product.name.toLowerCase().includes(product.model_number.toLowerCase())
       ? `${product.name}-${product.model_number}`
