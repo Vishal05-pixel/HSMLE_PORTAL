@@ -8,12 +8,106 @@ import { useAuth } from '../context/AuthContext';
 import { api, buildApiUrl } from '../services/api';
 import { Enquiry, Product } from '../types';
 
+const formatNotificationChannel = (channel: string) => {
+  if (channel === 'whatsapp') return 'WhatsApp';
+  if (channel === 'sms') return 'SMS';
+  if (channel === 'email') return 'Email';
+  return channel;
+};
+
+const formatNotificationStatus = (notif: any) => {
+  if (notif.status === 'mocked') return 'Mocked (Simulated)';
+  if (notif.status === 'accepted') return 'Accepted by Meta';
+  if (notif.status === 'read') return 'Read';
+  if (notif.status === 'not_opted_in') return 'Not Opted In';
+  if (notif.status === 'awaiting_credentials') {
+    return notif.channel === 'whatsapp'
+      ? 'Auto API Off · Click-to-Chat Available'
+      : 'Awaiting Credentials';
+  }
+
+  return (notif.status || 'unknown')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (letter: string) => letter.toUpperCase());
+};
+
+const getNotificationStatusClasses = (notif: any) => {
+  switch (notif.status) {
+    case 'delivered':
+    case 'sent':
+      return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+    case 'read':
+      return 'bg-teal-100 text-teal-800 border border-teal-300';
+    case 'accepted':
+      return 'bg-blue-100 text-blue-800 border border-blue-300';
+    case 'mocked':
+      return 'bg-purple-100 text-purple-800 border border-purple-300';
+    case 'failed':
+      return 'bg-red-100 text-red-800 border border-red-300';
+    case 'awaiting_credentials':
+      return notif.channel === 'sms'
+        ? 'bg-amber-100 text-amber-800 border border-amber-200'
+        : 'bg-slate-100 text-slate-700 border border-slate-300';
+    case 'not_opted_in':
+      return 'bg-slate-100 text-slate-600 border border-slate-300';
+    default:
+      return 'bg-slate-100 text-slate-700 border border-slate-200';
+  }
+};
+
+const getNotificationConfigurationMessage = (notif: any) => {
+  if (notif.status !== 'awaiting_credentials') return null;
+  if (notif.error) return notif.error;
+  if (notif.channel === 'whatsapp') {
+    return 'Automatic WhatsApp API notifications are not configured. Manual Click-to-Chat (wa.me) remains available in the portal.';
+  }
+  if (notif.channel === 'sms') {
+    return 'SMS automation requires provider credentials before it can send messages.';
+  }
+  return `${formatNotificationChannel(notif.channel)} automation requires configuration before it can send notifications.`;
+};
+
+const getNotificationConfigurationWarnings = (notifications: any[]) => {
+  return notifications.reduce<{ channel: string; message: string }[]>((warnings, notif) => {
+    // Keep WhatsApp's longer Click-to-Chat explanation with its row; the header stays compact.
+    if (notif.channel === 'whatsapp') return warnings;
+    const message = getNotificationConfigurationMessage(notif);
+    if (message && !warnings.some((warning) => warning.channel === notif.channel)) {
+      warnings.push({ channel: notif.channel, message });
+    }
+    return warnings;
+  }, []);
+};
+
+const buildProposalEmailDraft = (enquiry: any) => {
+  const requestedItems = (enquiry.items || [])
+    .map((item: any) => `• ${item.product_name}${item.quantity > 1 ? ` (Qty: ${item.quantity})` : ''}`)
+    .join('\n');
+
+  return {
+    to: String(enquiry.email || '').trim(),
+    subject: `HSMLE INDIA Quotation Proposal - Ref: ${enquiry.rfq_number}`,
+    body: [
+      `Hello ${enquiry.customer_name || 'Customer'},`,
+      '',
+      'Thank you for your quotation enquiry with HSMLE INDIA Corporation.',
+      `Enquiry Reference: ${enquiry.rfq_number}`,
+      requestedItems ? `Requested equipment:\n${requestedItems}` : '',
+      '',
+      'Our sales team will share the formal technical and commercial proposal shortly.',
+      '',
+      'Regards,',
+      'HSMLE INDIA Corporation',
+    ].filter(Boolean).join('\n'),
+  };
+};
+
 export const AdminPage: React.FC = () => {
   const { user, token, login, logout, isAuthenticated } = useAuth();
 
   // Login Form State
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('HSMLEadmin2026!');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -301,6 +395,36 @@ export const AdminPage: React.FC = () => {
     }
   };
 
+  // Open a usable web compose flow, with a native mail fallback for devices without Gmail.
+  const handleComposeProposalEmail = () => {
+    if (!selectedEnquiry) return;
+
+    const draft = buildProposalEmailDraft(selectedEnquiry);
+    if (!draft.to) {
+      setRetryStatusMessage({
+        text: 'This enquiry does not contain a valid customer email address.',
+        isError: true,
+      });
+      return;
+    }
+
+    const query = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      tf: '1',
+      to: draft.to,
+      su: draft.subject,
+      body: draft.body,
+    });
+    const gmailComposeUrl = `https://mail.google.com/mail/?${query.toString()}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(draft.to)}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+    const composeWindow = window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+
+    if (!composeWindow) {
+      window.location.href = mailtoUrl;
+    }
+  };
+
   // Status Badge Helper
   const getStatusBadge = (st: string) => {
     switch (st) {
@@ -326,8 +450,8 @@ export const AdminPage: React.FC = () => {
   // 1. LOGIN SCREEN (If not authenticated)
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto px-4 py-20 animate-fadeIn">
-        <div className="bg-white border border-[#E5E5E5] rounded-2xl p-8 shadow-xl space-y-6">
+      <div className="min-h-screen bg-[#F5F4F0] px-4 py-20 animate-fadeIn">
+        <div className="max-w-md mx-auto bg-white border border-[#E5E5E5] rounded-2xl p-8 shadow-xl space-y-6">
           <div className="text-center space-y-2">
             <div className="w-12 h-12 bg-[#171717] text-white rounded-xl flex items-center justify-center mx-auto shadow-md">
               <Lock className="w-6 h-6" />
@@ -347,12 +471,13 @@ export const AdminPage: React.FC = () => {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-4" autoComplete="off">
             <div>
               <label className="block text-xs font-bold text-[#171717] mb-1">Username</label>
               <input
                 type="text"
                 required
+                autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full text-xs font-medium px-3.5 py-2.5 border border-[#E5E5E5] rounded-lg focus:outline-hidden focus:border-[#171717]"
@@ -364,6 +489,7 @@ export const AdminPage: React.FC = () => {
               <input
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full text-xs font-medium px-3.5 py-2.5 border border-[#E5E5E5] rounded-lg focus:outline-hidden focus:border-[#171717]"
@@ -379,9 +505,6 @@ export const AdminPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="pt-2 text-[11px] text-[#525252] text-center border-t border-[#E5E5E5]">
-            Default credentials: <code className="font-bold text-[#171717]">admin</code> / <code className="font-bold text-[#171717]">HSMLEadmin2026!</code>
-          </div>
         </div>
       </div>
     );
@@ -389,7 +512,7 @@ export const AdminPage: React.FC = () => {
 
   // 2. AUTHENTICATED ADMIN DASHBOARD
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-8 animate-fadeIn bg-white min-h-screen">
+    <div className="max-w-7xl mx-auto px-4 py-8 space-y-8 animate-fadeIn bg-[#F5F4F0] min-h-screen">
       {/* Top Admin Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E5E5E5] gap-4">
         <div>
@@ -745,6 +868,8 @@ export const AdminPage: React.FC = () => {
                           src={p.images[0]}
                           alt={p.name}
                           className="w-12 h-12 object-contain rounded-lg border border-[#E5E5E5] p-0.5 bg-white"
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="w-12 h-12 bg-[#F5F5F5] rounded-lg flex items-center justify-center text-[10px] text-[#525252]">
@@ -867,16 +992,15 @@ export const AdminPage: React.FC = () => {
                     <span>WhatsApp Customer</span>
                   </a>
 
-                  <a
-                    href={`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(
-                      `HSMLE INDIA Quotation Proposal - Ref: ${selectedEnquiry.rfq_number}`
-                    )}`}
+                  <button
+                    type="button"
+                    onClick={handleComposeProposalEmail}
                     className="px-3 py-1.5 bg-white hover:bg-[#F5F5F5] text-[#171717] border border-[#E5E5E5] font-bold rounded-md flex items-center space-x-1"
-                    title="Open mail client to send a manual formal quotation proposal"
+                    title="Open a pre-filled proposal draft in Gmail; falls back to the installed mail app"
                   >
                     <Mail className="w-3.5 h-3.5 text-[#525252]" />
                     <span>Compose Proposal Email</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -907,17 +1031,32 @@ export const AdminPage: React.FC = () => {
               {/* Notification Delivery Records */}
               {selectedEnquiry.notifications && selectedEnquiry.notifications.length > 0 && (
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
                     <span className="font-black text-[#171717] uppercase tracking-wider block">
                       Automated Notification Logs
                     </span>
-                    {retryStatusMessage && (
-                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                        retryStatusMessage.isError ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
-                      }`}>
-                        {retryStatusMessage.text}
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2">
+                      {getNotificationConfigurationWarnings(selectedEnquiry.notifications).map((warning) => (
+                        <span
+                          key={warning.channel}
+                          className={`max-w-full break-words text-[11px] font-bold px-2.5 py-1 rounded-md border ${
+                            warning.channel === 'sms'
+                              ? 'bg-red-100 text-red-800 border-red-200'
+                              : 'bg-slate-100 text-slate-700 border-slate-300'
+                          }`}
+                          title={warning.message}
+                        >
+                          {warning.message}
+                        </span>
+                      ))}
+                      {retryStatusMessage && (
+                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-md ${
+                          retryStatusMessage.isError ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
+                        }`}>
+                          {retryStatusMessage.text}
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <div className="border border-[#E5E5E5] rounded-xl divide-y divide-[#E5E5E5] bg-[#F5F5F5]">
                     {selectedEnquiry.notifications.map((notif: any, nIdx: number) => {
@@ -930,12 +1069,14 @@ export const AdminPage: React.FC = () => {
                       const waRetryKey = `${selectedEnquiry.id}-whatsapp-${nIdx}`;
                       const isWaRetrying = retryingWhatsAppKey === waRetryKey;
 
+                      const notificationMessage = notif.error || getNotificationConfigurationMessage(notif);
+
                       return (
-                        <div key={nIdx} className="p-3 space-y-1.5 text-[11px]">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-2">
-                              <span className="font-bold text-[#171717] capitalize">{notif.channel}:</span>
-                              <span className="text-[#525252] font-mono">{notif.recipient}</span>
+                        <div key={nIdx} className="p-3 md:p-4 space-y-3 text-[11px]">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                              <span className="font-bold text-[#171717]">{formatNotificationChannel(notif.channel)}:</span>
+                              <span className="text-[#525252] font-mono break-all">{notif.recipient}</span>
                               {notif.sent_at ? (
                                 <span className="text-[10px] text-slate-400">
                                   · Sent {new Date(notif.sent_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -947,39 +1088,9 @@ export const AdminPage: React.FC = () => {
                               ) : null}
                             </div>
                             
-                            <div className="flex items-center space-x-2">
-                              <span className={`px-2 py-0.5 rounded font-bold capitalize ${
-                                notif.status === 'delivered'
-                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                                  : notif.status === 'read'
-                                  ? 'bg-teal-100 text-teal-800 border border-teal-300'
-                                  : notif.status === 'accepted'
-                                  ? 'bg-blue-100 text-blue-800 border border-blue-300'
-                                  : notif.status === 'mocked'
-                                  ? 'bg-purple-100 text-purple-800 border border-purple-300'
-                                  : notif.status === 'sent'
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : notif.status === 'failed'
-                                  ? 'bg-red-100 text-red-800'
-                                  : notif.status === 'not_opted_in'
-                                  ? 'bg-slate-100 text-slate-600 border border-slate-300'
-                                  : notif.channel === 'whatsapp' && notif.status === 'awaiting_credentials'
-                                  ? 'bg-slate-100 text-slate-700 border border-slate-300'
-                                  : notif.status === 'awaiting_credentials'
-                                  ? 'bg-amber-100 text-amber-800'
-                                  : 'bg-slate-200 text-[#525252]'
-                              }`}>
-                                {notif.status === 'mocked'
-                                  ? 'Mocked (Simulated)'
-                                  : notif.status === 'accepted'
-                                  ? 'Accepted (In Meta Queue)'
-                                  : notif.status === 'read'
-                                  ? 'Read'
-                                  : notif.status === 'not_opted_in'
-                                  ? 'Not Opted In'
-                                  : notif.channel === 'whatsapp' && notif.status === 'awaiting_credentials'
-                                  ? 'Auto API Off · Click-to-Chat Available'
-                                  : notif.status.replace(/_/g, ' ')}
+                            <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2 shrink-0">
+                              <span className={`px-2.5 py-1 rounded-md font-bold ${getNotificationStatusClasses(notif)}`}>
+                                {formatNotificationStatus(notif)}
                               </span>
 
                               {notif.channel === 'email' && (
@@ -1080,14 +1191,14 @@ export const AdminPage: React.FC = () => {
                             </div>
                           )}
 
-                          {notif.error && (
+                          {notificationMessage && (
                             notif.channel === 'whatsapp' && notif.status === 'awaiting_credentials' ? (
                               <div className="text-[10px] text-slate-700 bg-slate-100 border border-slate-200 rounded p-1.5 leading-relaxed">
-                                {notif.error}
+                                {notificationMessage}
                               </div>
                             ) : (
                               <div className="text-[10px] text-red-700 bg-red-50 border border-red-200 rounded p-1.5 leading-relaxed font-mono">
-                                {notif.error}
+                                {notificationMessage}
                               </div>
                             )
                           )}

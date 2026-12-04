@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  ChevronLeft, ChevronRight, Pause, Play,
+  ChevronLeft, ChevronRight,
   ArrowRight, ShieldCheck, Mail
 } from 'lucide-react';
 import { useRfq } from '../../context/RfqContext';
@@ -27,7 +27,7 @@ export const HERO_SLIDES: HeroSlideData[] = [
   // SLIDE 1: image(20261125-084458).png — NEWLY SUPPLIED PRIMARY MACHINERY LINEUP
   {
     id: 1,
-    image: '/images/hero/hero-lineup-precision-2026.png',
+    image: '/images/hero/hero-lineup-precision-2026.webp',
     theme: 'Showroom Machinery Lineup',
     eyebrow: 'HSMLE INDIA | INDUSTRIAL ENGINEERING',
     headlineFirst: 'Engineering Precision. ',
@@ -38,13 +38,13 @@ export const HERO_SLIDES: HeroSlideData[] = [
     secondaryCtaText: 'Contact Our Team',
     secondaryCtaLink: '/contact',
     isSecondaryRfq: false,
-    imagePosition: 'object-contain object-center sm:object-right-bottom',
+    imagePosition: 'object-contain object-center lg:object-cover lg:object-center',
     specsBadge: 'Complete Showroom Range · ISO 9001:2015 Works',
   },
   // SLIDE 2: hsmle-hardness-testers-lineup.jpg — 5 HARDNESS TESTERS LINEUP
   {
     id: 2,
-    image: '/images/hero/hsmle-hardness-testers-lineup.jpg?v=2',
+    image: '/images/hero/hsmle-hardness-testers-lineup.webp',
     theme: 'Hardness Testing Systems',
     eyebrow: 'PRECISION HARDNESS METROLOGY',
     headlineFirst: 'Precision Testing. ',
@@ -60,7 +60,7 @@ export const HERO_SLIDES: HeroSlideData[] = [
   // SLIDE 3: hsmle-abrasive-cutting-machine.jpg — HEAVY DUTY CUTTING MACHINE HCM-150
   {
     id: 3,
-    image: '/images/hero/hsmle-abrasive-cutting-machine.jpg',
+    image: '/images/hero/hsmle-abrasive-cutting-machine.webp',
     theme: 'Abrasive Cutting Machines',
     eyebrow: 'SPECIMEN SECTIONING & METALLOGRAPHY',
     headlineFirst: 'Burr-Free Sectioning. ',
@@ -76,7 +76,7 @@ export const HERO_SLIDES: HeroSlideData[] = [
   // SLIDE 4: hsmle-profile-projector-optical.jpg — VERTICAL PROFILE PROJECTOR
   {
     id: 4,
-    image: '/images/hero/hsmle-profile-projector-optical.jpg',
+    image: '/images/hero/hsmle-profile-projector-optical.webp',
     theme: 'Optical Metrology & Profile Projectors',
     eyebrow: 'NON-CONTACT OPTICAL METROLOGY',
     headlineFirst: 'Sub-Micron Accuracy. ',
@@ -92,7 +92,7 @@ export const HERO_SLIDES: HeroSlideData[] = [
   // SLIDE 5: hero-showroom-lineup-2.jpg — SHOWROOM PRODUCTION FACILITY
   {
     id: 5,
-    image: '/images/hero/hero-showroom-lineup-2.jpg?v=3',
+    image: '/images/hero/hero-showroom-lineup-2.webp',
     theme: 'Complete Testing Portfolio',
     eyebrow: 'COMPLETE QUALITY CONTROL SOLUTIONS',
     headlineFirst: 'Advanced Equipment. ',
@@ -108,11 +108,17 @@ export const HERO_SLIDES: HeroSlideData[] = [
   },
 ];
 
+const normalizeSlideIndex = (value: string | null, totalSlides: number): number => {
+  const parsed = Number.parseInt(value || '', 10);
+  if (!Number.isFinite(parsed)) return 0;
+  return ((parsed % totalSlides) + totalSlides) % totalSlides;
+};
+
 export const HeroCarousel: React.FC = () => {
   const { openRfqModal } = useRfq();
   const [searchParams] = useSearchParams();
   const urlSlide = searchParams.get('slide');
-  const initialSlideIndex = urlSlide !== null ? Math.max(0, parseInt(urlSlide, 10) % HERO_SLIDES.length) : 0;
+  const initialSlideIndex = normalizeSlideIndex(urlSlide, HERO_SLIDES.length);
 
   const [currentSlide, setCurrentSlide] = useState(initialSlideIndex);
   const [isPaused, setIsPaused] = useState(false);
@@ -126,18 +132,17 @@ export const HeroCarousel: React.FC = () => {
   const totalSlides = HERO_SLIDES.length;
   const slideDuration = 5500; // 5.5 seconds per slide
 
-  // 1. Preload all hero banner images on mount to eliminate blank frames or flickering
+  // Preload only the next slide so the first render does not fetch the entire carousel.
   useEffect(() => {
-    HERO_SLIDES.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
-    });
-  }, []);
+    const nextIndex = (currentSlide + 1) % totalSlides;
+    const img = new Image();
+    img.src = HERO_SLIDES[nextIndex].image;
+  }, [currentSlide, totalSlides]);
 
   // 2. URL parameter override support for direct testing (?slide=0..4)
   useEffect(() => {
     if (urlSlide !== null) {
-      const idx = Math.max(0, parseInt(urlSlide, 10) % totalSlides);
+      const idx = normalizeSlideIndex(urlSlide, totalSlides);
       setCurrentSlide(idx);
       setIsPaused(true);
     }
@@ -270,7 +275,7 @@ export const HeroCarousel: React.FC = () => {
     <section
       id="hero-carousel-section"
       aria-label="HSMLE Industrial Machinery Full-Screen Showcase"
-      className="relative w-full h-[100svh] min-h-[600px] overflow-hidden bg-[#121316] select-none"
+      className="relative w-full h-[100svh] min-h-[560px] max-h-[860px] overflow-hidden bg-[#121316] select-none"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -291,7 +296,7 @@ export const HeroCarousel: React.FC = () => {
             {/* Background Image Container */}
             <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#121316]">
               {/* Subtle background industrial grid pattern */}
-              <div className="absolute inset-0 industrial-grid opacity-10 pointer-events-none z-0" />
+              <div className="absolute inset-0 industrial-grid opacity-[0.04] pointer-events-none z-0" />
 
               {/* Responsive machine photograph — Full machinery visible without cropping */}
               <img
@@ -303,18 +308,19 @@ export const HeroCarousel: React.FC = () => {
                   }`}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
+                fetchPriority={index === 0 ? 'high' : 'auto'}
               />
 
               {/* Directional Negative Space Shadowing on Left (replaces opaque blurred panel) */}
               <div
-                className="absolute inset-0 pointer-events-none z-1 bg-gradient-to-r from-black/95 via-black/85 sm:via-black/55 md:w-[62%] lg:w-[56%] to-transparent"
+                className="absolute inset-0 pointer-events-none z-1 bg-gradient-to-r from-black/90 via-black/55 sm:via-black/35 md:w-[54%] lg:w-[48%] to-transparent"
               />
 
               {/* Mobile-only Top Header & Text Backdrop (ensures text readability above machine on small screens) */}
               <div className="sm:hidden absolute top-0 left-0 right-0 h-[62%] bg-gradient-to-b from-[#121316] via-[#121316]/90 to-transparent pointer-events-none z-1" />
 
               {/* Top Header Protection Gradient (transparent header nav is always crisp) */}
-              <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none z-1" />
+              <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none z-1" />
 
               {/* Bottom Controls Protection Gradient */}
               <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-1" />
@@ -324,37 +330,34 @@ export const HeroCarousel: React.FC = () => {
                 SLIDE TEXT & EDITORIAL OVERLAY — PREVIOUS APPROVED LEFT POSITION
                 (Oversized blurred card removed; text sits clean with directional shadow)
                 ========================================================================= */}
-            <div className="container-site relative z-10 h-full flex flex-col justify-center pt-24 sm:pt-28 md:pt-32 pb-24 sm:pb-28">
-              <div className="max-w-xl lg:max-w-2xl space-y-3.5 sm:space-y-4 text-white">
+            <div className="container-site relative z-10 h-full flex flex-col justify-end pt-28 sm:pt-32 md:pt-36 pb-28 sm:pb-32">
+              <div className="max-w-xl lg:max-w-2xl space-y-3 sm:space-y-4 text-white rounded-2xl border border-white/10 bg-black/30 p-5 sm:p-7 backdrop-blur-[2px]">
 
                 {/* Eyebrow & Category Tag */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717]/90 border border-[#E1C755]/50 shadow-sm text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#E1C755] uppercase">
+                <div className="flex items-center">
+                  <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono font-bold tracking-[0.14em] text-[#E1C755] uppercase">
                     <span className="w-2 h-2 rounded-full bg-[#E1C755] animate-pulse" />
                     <span>{slide.eyebrow}</span>
-                  </span>
-                  <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-300 bg-black/60 px-2.5 py-0.5 rounded border border-white/15">
-                    {slide.specsBadge}
                   </span>
                 </div>
 
                 {/* Main Headline with Signature Gold Accents */}
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.05] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                   <span>{slide.headlineFirst}</span>
                   <br className="hidden sm:inline" />
                   <span className="text-[#E1C755] inline-block">{slide.headlineGold}</span>
                 </h1>
 
                 {/* Readable Description */}
-                <p className="text-sm sm:text-base md:text-[17px] text-neutral-200 leading-relaxed font-normal max-w-xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                <p className="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal max-w-lg drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
                   {slide.description}
                 </p>
 
                 {/* Primary & Secondary Action CTAs */}
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <Link
                     to={slide.primaryCtaLink}
-                    className="btn btn-gold btn-md sm:btn-lg rounded-full px-6 sm:px-7 shadow-lg font-bold text-xs sm:text-sm tracking-wide hover:shadow-[0_0_25px_rgba(225,199,85,0.45)] transition-all flex items-center gap-2 group cursor-pointer"
+                    className="btn btn-gold btn-md rounded-full px-5 sm:px-6 shadow-lg font-bold text-xs sm:text-sm tracking-wide hover:shadow-[0_0_25px_rgba(225,199,85,0.45)] transition-all flex items-center gap-2 group cursor-pointer"
                   >
                     <span>{slide.primaryCtaText}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -364,38 +367,28 @@ export const HeroCarousel: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openRfqModal()}
-                      className="btn btn-outline btn-md sm:btn-lg rounded-full px-6 sm:px-7 font-bold text-xs sm:text-sm text-white bg-black/40 backdrop-blur-xs border-white/30 hover:bg-white hover:text-[#171717] hover:border-white transition-all cursor-pointer shadow-md"
+                      className="btn btn-outline btn-md rounded-full px-5 sm:px-6 font-bold text-xs sm:text-sm text-white bg-black/40 backdrop-blur-xs border-white/30 hover:bg-white hover:text-[#171717] hover:border-white transition-all cursor-pointer shadow-md"
                     >
                       {slide.secondaryCtaText}
                     </button>
                   ) : (
                     <Link
                       to={slide.secondaryCtaLink || '/contact'}
-                      className="btn btn-outline btn-md sm:btn-lg rounded-full px-6 sm:px-7 font-bold text-xs sm:text-sm text-white bg-black/40 backdrop-blur-xs border-white/30 hover:bg-white hover:text-[#171717] hover:border-white transition-all cursor-pointer shadow-md flex items-center gap-1.5"
+                      className="btn btn-outline btn-md rounded-full px-5 sm:px-6 font-bold text-xs sm:text-sm text-white bg-black/40 backdrop-blur-xs border-white/30 hover:bg-white hover:text-[#171717] hover:border-white transition-all cursor-pointer shadow-md flex items-center gap-1.5"
                     >
                       <Mail className="w-3.5 h-3.5 text-[#E1C755]" />
                       <span>{slide.secondaryCtaText}</span>
                     </Link>
                   )}
 
-                  <Link
-                    to="/contact"
-                    className="hidden md:inline-flex items-center text-xs font-semibold text-zinc-300 hover:text-[#E1C755] transition-colors ml-1"
-                  >
-                    Contact Sales Desk →
-                  </Link>
                 </div>
 
-                {/* Subtle Industrial Quality Tagline */}
-                <div className="pt-1.5 text-[10.5px] sm:text-[11px] font-mono text-zinc-400 flex items-center gap-2.5">
+                {/* Single trust signal keeps the hero informative without competing with the CTA. */}
+                <div className="pt-1 text-[10.5px] sm:text-[11px] font-mono text-zinc-300 flex items-center gap-1.5">
                   <span className="flex items-center gap-1 text-white">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#E1C755]" />
-                    <span>ISO 9001:2015</span>
+                    <span>ISO 9001:2015 Certified</span>
                   </span>
-                  <span className="text-zinc-600">·</span>
-                  <span>Meerut Road Works, Ghaziabad · Est. 2019</span>
-                  <span className="text-zinc-600">·</span>
-                  <span className="text-zinc-300">ASTM / ISO Standards</span>
                 </div>
 
               </div>
@@ -437,7 +430,7 @@ export const HeroCarousel: React.FC = () => {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="container-site flex flex-wrap items-center justify-between gap-4">
+        <div className="container-site flex items-center justify-between gap-3">
 
           {/* Slide Indicator Buttons / Dots */}
           <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
@@ -467,36 +460,6 @@ export const HeroCarousel: React.FC = () => {
                 </button>
               );
             })}
-          </div>
-
-          {/* Right Controls: Play/Pause Toggle & Progress Display */}
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline font-mono text-xs text-zinc-300 bg-black/60 px-3 py-1 rounded-full border border-white/15">
-              <span className="text-[#E1C755] font-bold">0{currentSlide + 1}</span> / 0{totalSlides}
-            </span>
-
-            <button
-              type="button"
-              onClick={handleTogglePause}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer backdrop-blur-xs ${isPaused
-                  ? 'bg-[#E1C755] text-[#171717] border-[#E1C755]'
-                  : 'bg-black/60 text-zinc-200 border-white/20 hover:text-white hover:border-white/40'
-                }`}
-              title={isPaused ? 'Resume auto-rotation' : 'Pause auto-rotation'}
-              aria-label={isPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span className="hidden xs:inline">Resume</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3.5 h-3.5 fill-current" />
-                  <span className="hidden xs:inline">Pause</span>
-                </>
-              )}
-            </button>
           </div>
 
         </div>

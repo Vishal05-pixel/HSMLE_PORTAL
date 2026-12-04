@@ -1,4 +1,5 @@
 import os
+import secrets
 from pathlib import Path
 
 # Prevent Windows Application Control policy blocking of SQLAlchemy C-extension DLLs
@@ -127,6 +128,8 @@ DEFAULT_CORS_ORIGINS = [
     "https://hsmle--india-website.firebaseapp.com",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
 ]
 
 
@@ -223,9 +226,12 @@ class Settings:
     # Comma-separated CORS allowed origins (never allows unrestricted wildcard '*' with credentials)
     CORS_ORIGINS_RAW: str = os.getenv("CORS_ORIGINS", ",".join(DEFAULT_CORS_ORIGINS))
 
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "hsmle-super-secret-key-2026-industrial-portal")
+    # Production must inject a stable secret. Local development gets an ephemeral
+    # secret later so a predictable fallback can never sign usable sessions.
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "").strip()
     ADMIN_DEFAULT_USER: str = os.getenv("ADMIN_DEFAULT_USER", "admin")
-    ADMIN_DEFAULT_PASS: str = os.getenv("ADMIN_DEFAULT_PASS", "HSMLEadmin2026!")
+    # The seed command refuses to create an administrator until this is configured.
+    ADMIN_DEFAULT_PASS: str = os.getenv("ADMIN_DEFAULT_PASS", "").strip()
 
     @property
     def cors_origins_list(self) -> list[str]:
@@ -234,7 +240,18 @@ class Settings:
             for o in (self.CORS_ORIGINS_RAW or "").split(",")
             if o.strip() and o.strip() != "*"
         ]
-        return origins if origins else list(DEFAULT_CORS_ORIGINS)
+        if self.ENVIRONMENT == "production":
+            origins = [
+                origin for origin in origins
+                if not origin.lower().startswith(("http://localhost", "http://127.0.0.1"))
+            ]
+        if origins:
+            return origins
+        return [
+            origin for origin in DEFAULT_CORS_ORIGINS
+            if self.ENVIRONMENT != "production"
+            or not origin.lower().startswith(("http://localhost", "http://127.0.0.1"))
+        ]
 
     @property
     def sqlite_db_path(self) -> Path | None:
@@ -393,7 +410,19 @@ class Settings:
             return False, f"GOOGLE_APPS_SCRIPT_SECRET has invalid length ({len(self.GOOGLE_APPS_SCRIPT_SECRET.strip())} chars; expected 64 hex characters)."
         return True, ""
 
-settings = Settings()
+def _finalize_settings(candidate: Settings) -> Settings:
+    """Reject unsafe production secrets and provide only an ephemeral local fallback."""
+    if candidate.ENVIRONMENT == "production" and not candidate.SECRET_KEY:
+        raise RuntimeError(
+            "FATAL: SECRET_KEY must be configured in production. "
+            "Refusing to start with an unsigned or predictable session secret."
+        )
+    if not candidate.SECRET_KEY:
+        candidate.SECRET_KEY = secrets.token_urlsafe(32)
+    return candidate
+
+
+settings = _finalize_settings(Settings())
 company_config = CompanyConfig()
 
 def reload_settings(override: bool = True) -> Settings:
@@ -404,7 +433,7 @@ def reload_settings(override: bool = True) -> Settings:
     global settings
     _load_env_file(BASE_DIR / ".env", override=override)
     _load_env_file(BASE_DIR / ".venv" / ".env", override=True)
-    settings = Settings()
+    settings = _finalize_settings(Settings())
     return settings
 
 def get_gas_diagnostic() -> dict:

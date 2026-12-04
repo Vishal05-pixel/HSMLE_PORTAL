@@ -1,7 +1,10 @@
 import csv
 import io
+import time
+from collections import deque
+from threading import Lock
 from typing import Optional, List
-from fastapi import APIRouter, Depends, HTTPException, Header, Response, Query
+from fastapi import APIRouter, Depends, HTTPException, Header, Request, Response, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc, or_
 
@@ -17,10 +20,51 @@ from backend.services.notification_service import retry_notification, retry_sms_
 
 router = APIRouter(prefix="/api/admin", tags=["Admin Operations"])
 
+_LOGIN_WINDOW_SECONDS = 300
+_LOGIN_MAX_ATTEMPTS = 8
+_LOGIN_ATTEMPTS: dict[str, deque[float]] = {}
+_LOGIN_ATTEMPTS_LOCK = Lock()
+
+
+def _login_key(request: Request, username: str) -> str:
+    client_host = request.client.host if request.client else "unknown"
+    return f"{client_host}:{username.strip().lower()}"
+
+
+def _login_retry_after(key: str) -> int | None:
+    now = time.monotonic()
+    with _LOGIN_ATTEMPTS_LOCK:
+        attempts = _LOGIN_ATTEMPTS.get(key)
+        if not attempts:
+            return None
+        while attempts and now - attempts[0] >= _LOGIN_WINDOW_SECONDS:
+            attempts.popleft()
+        if not attempts:
+            _LOGIN_ATTEMPTS.pop(key, None)
+            return None
+        if len(attempts) < _LOGIN_MAX_ATTEMPTS:
+            return None
+        return max(1, int(_LOGIN_WINDOW_SECONDS - (now - attempts[0])))
+
+
+def _record_failed_login(key: str) -> None:
+    now = time.monotonic()
+    with _LOGIN_ATTEMPTS_LOCK:
+        attempts = _LOGIN_ATTEMPTS.setdefault(key, deque())
+        while attempts and now - attempts[0] >= _LOGIN_WINDOW_SECONDS:
+            attempts.popleft()
+        attempts.append(now)
+
+
+def _clear_login_failures(key: str) -> None:
+    with _LOGIN_ATTEMPTS_LOCK:
+        _LOGIN_ATTEMPTS.pop(key, None)
+
 def get_current_admin(authorization: Optional[str] = Header(None), db: Session = Depends(get_db)) -> AdminUser:
-    if not authorization or not authorization.startswith("Bearer "):
+    parts = (authorization or "").split()
+    if len(parts) != 2 or parts[0].lower() != "bearer":
         raise HTTPException(status_code=401, detail="Missing or invalid authentication token")
-    token = authorization.split(" ")[1]
+    token = parts[1]
     payload = verify_access_token(token)
     if not payload:
         raise HTTPException(status_code=401, detail="Token expired or invalid signature")
@@ -31,11 +75,22 @@ def get_current_admin(authorization: Optional[str] = Header(None), db: Session =
     return user
 
 @router.post("/login", response_model=AdminLoginResponse)
-def admin_login(body: AdminLoginRequest, db: Session = Depends(get_db)):
+def admin_login(request: Request, body: AdminLoginRequest, db: Session = Depends(get_db)):
+    key = _login_key(request, body.username)
+    retry_after = _login_retry_after(key)
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many login attempts. Please try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
     user = db.query(AdminUser).filter(AdminUser.username == body.username.strip()).first()
     if not user or not verify_password(user.password_hash, body.password):
+        _record_failed_login(key)
         raise HTTPException(status_code=401, detail="Invalid username or password")
     
+    _clear_login_failures(key)
     token = create_access_token({"sub": user.username, "role": user.role})
     return {
         "token": token,

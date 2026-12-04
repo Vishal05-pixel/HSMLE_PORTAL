@@ -23,6 +23,10 @@ def seed_database():
         # 1. Admin user
         admin = db.query(AdminUser).filter(AdminUser.username == settings.ADMIN_DEFAULT_USER).first()
         if not admin:
+            if not settings.ADMIN_DEFAULT_PASS:
+                raise RuntimeError(
+                    "ADMIN_DEFAULT_PASS must be configured before creating the initial administrator."
+                )
             admin = AdminUser(
                 username=settings.ADMIN_DEFAULT_USER,
                 password_hash=hash_password(settings.ADMIN_DEFAULT_PASS),

@@ -40,13 +40,13 @@ def get_categories(db: Session = Depends(get_db)):
 
 @router.get("", response_model=dict)
 def get_products(
-    q: Optional[str] = None,
-    category: Optional[str] = None,
-    group: Optional[str] = None,
+    q: Optional[str] = Query(None, max_length=120),
+    category: Optional[str] = Query(None, max_length=120),
+    group: Optional[str] = Query(None, max_length=120),
     featured: Optional[bool] = None,
     page: int = Query(1, ge=1),
     limit: int = Query(12, ge=1, le=100),
-    sort: Optional[str] = "name_asc",
+    sort: Optional[str] = Query("name_asc", max_length=30),
     db: Session = Depends(get_db)
 ):
     query = db.query(Product).filter(Product.is_active == True)
@@ -112,7 +112,7 @@ def get_products(
     }
 
 @router.get("/featured", response_model=List[ProductCard])
-def get_featured_products(limit: int = 8, db: Session = Depends(get_db)):
+def get_featured_products(limit: int = Query(8, ge=1, le=24), db: Session = Depends(get_db)):
     products = db.query(Product).filter(Product.is_featured == True, Product.is_active == True).limit(limit).all()
     # If fewer than limit, backfill with top active products
     if len(products) < limit:

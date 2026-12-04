@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { RfqProvider } from './context/RfqContext';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { RfqModal } from './components/common/RfqModal';
@@ -41,6 +41,53 @@ const ScrollToTop = () => {
   return null;
 };
 
+interface AppRoutesProps {
+  isSearchOpen: boolean;
+  onOpenSearch: () => void;
+  onCloseSearch: () => void;
+}
+
+const AppRoutes: React.FC<AppRoutesProps> = ({ isSearchOpen, onOpenSearch, onCloseSearch }) => {
+  const { isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F5F4F0] flex items-center justify-center text-xs font-semibold text-[#525252]">
+        Loading HSMLE portal...
+      </div>
+    );
+  }
+
+  return (
+    <Router>
+      <ScrollToTop />
+      <div className="min-h-screen flex flex-col bg-white text-[#171717]">
+        <Header onOpenSearch={onOpenSearch} />
+
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/products" element={<CataloguePage />} />
+            <Route path="/products/:category" element={<CataloguePage />} />
+            <Route path="/products/:category/:slug" element={<ProductDetailPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+          </Routes>
+        </main>
+
+        <Footer />
+        <RfqModal />
+        <SearchModal isOpen={isSearchOpen} onClose={onCloseSearch} />
+        <AssistantWidget />
+        <CustomCursor />
+      </div>
+    </Router>
+  );
+};
+
 export const App: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -59,37 +106,11 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <RfqProvider>
-        <Router>
-          <ScrollToTop />
-          <div className="min-h-screen flex flex-col bg-white text-[#171717]">
-            {/* Global Navigation Header */}
-            <Header onOpenSearch={() => setIsSearchOpen(true)} />
-
-            {/* Main Page Routing */}
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/products" element={<CataloguePage />} />
-                <Route path="/products/:category" element={<CataloguePage />} />
-                <Route path="/products/:category/:slug" element={<ProductDetailPage />} />
-                <Route path="/compare" element={<ComparePage />} />
-                <Route path="/about-us" element={<AboutPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/admin" element={<AdminPage />} />
-              </Routes>
-            </main>
-
-            {/* Global Industrial Footer */}
-            <Footer />
-
-            {/* Interactive Global Modals & Widgets */}
-            <RfqModal />
-            <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-            <AssistantWidget />
-            <CustomCursor />
-          </div>
-        </Router>
+        <AppRoutes
+          isSearchOpen={isSearchOpen}
+          onOpenSearch={() => setIsSearchOpen(true)}
+          onCloseSearch={() => setIsSearchOpen(false)}
+        />
       </RfqProvider>
     </AuthProvider>
   );

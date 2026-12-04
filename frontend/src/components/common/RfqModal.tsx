@@ -380,6 +380,8 @@ export const RfqModal: React.FC = () => {
                                   src={item.image}
                                   alt={item.product_name}
                                   className="w-10 h-10 object-contain rounded-md bg-[#F5F4F0] border border-[#E5E5E5] p-0.5 shrink-0"
+                                  loading="lazy"
+                                  decoding="async"
                                 />
                               ) : (
                                 <div className="w-10 h-10 bg-[#F5F4F0] rounded-md flex items-center justify-center text-[9px] font-bold text-[#171717] shrink-0">

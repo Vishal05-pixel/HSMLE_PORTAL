@@ -40,6 +40,8 @@ dist/
 dist-ssr/
 *.local
 .firebase/
+.agents/
+.version_history/
 
 # ==============================================================================
 # Logs & Temporary Media / Archives

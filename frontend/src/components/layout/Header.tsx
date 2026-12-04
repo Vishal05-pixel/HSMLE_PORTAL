@@ -61,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   const isProductsActive = location.pathname.startsWith('/products');
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative px-3.5 py-2 text-[13px] font-semibold tracking-tight transition-all duration-150 ${
+    `relative whitespace-nowrap px-2 py-2 2xl:px-2.5 text-[13px] font-semibold tracking-tight transition-all duration-150 ${
       isActive
         ? `${isTransparent ? 'text-white' : 'text-[#171717]'} font-bold after:content-[""] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#E1C755]`
         : isTransparent
@@ -189,9 +189,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
       </div>
 
       {/* 2. Main Navigation Bar */}
-      <div className="container-site flex items-center justify-between gap-4 py-3">
+      <div className="container-site flex items-center justify-between gap-2 py-3">
         {/* Brand / Logo */}
-        <Link to="/" className="flex items-center gap-3 shrink-0 group" aria-label="HSMLE INDIA — Home">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="HSMLE INDIA — Home">
           <div
             className={`relative flex items-center justify-center p-1 rounded border transition-colors shadow-2xs ${
               isTransparent
@@ -200,11 +200,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             }`}
           >
             <img
-              src="/images/brand/hsmle-logo.png"
+              src="/images/brand/hsmle-logo.webp"
               alt="HSMLE INDIA logo"
               width={44}
               height={44}
               className="h-9 sm:h-10 w-auto object-contain"
+              loading="eager"
+              decoding="async"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
               }}
@@ -232,7 +234,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         </Link>
 
         {/* Desktop Primary Navigation */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-0.5 shrink-0" aria-label="Primary">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -245,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           >
             <Link
               to="/products"
-              className={`px-3.5 py-2 text-[13px] font-semibold tracking-tight rounded flex items-center transition-colors ${
+              className={`whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold tracking-tight rounded flex items-center transition-colors ${
                 isProductsActive
                   ? isTransparent
                     ? 'text-white font-bold bg-white/15'
@@ -338,12 +340,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         </nav>
 
         {/* Actions & Utilities */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Search Trigger */}
           <button
             type="button"
             onClick={onOpenSearch}
-            className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+            className={`flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs whitespace-nowrap transition-colors ${
               isTransparent
                 ? 'bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/40'
                 : 'border-[#E5E5E5] bg-[#F5F4F0] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
@@ -352,7 +354,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             aria-label="Search products"
           >
             <Search className={`w-3.5 h-3.5 ${isTransparent ? 'text-[#E1C755]' : 'text-[#171717]'}`} />
-            <span className={`hidden sm:inline ${isTransparent ? 'text-zinc-200' : 'text-[#777777]'}`}>Search</span>
+            <span className={`hidden 2xl:inline ${isTransparent ? 'text-zinc-200' : 'text-[#777777]'}`}>Search</span>
             <kbd
               className={`hidden md:inline text-[9px] font-mono border px-1 py-0.2 rounded ${
                 isTransparent
@@ -367,7 +369,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           {/* Compare Count */}
           <Link
             to="/compare"
-            className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
+            className={`hidden sm:flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold border whitespace-nowrap transition-colors ${
               isTransparent
                 ? 'bg-white/10 border-white/20 text-white hover:bg-white/20'
                 : 'border-[#E5E5E5] bg-white text-[#171717] hover:bg-[#F5F4F0]'
@@ -375,7 +377,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             title="Compare Selected Machines"
           >
             <Layers className={`w-3.5 h-3.5 ${isTransparent ? 'text-[#E1C755]' : 'text-[#171717]'}`} />
-            <span className="hidden md:inline">Compare</span>
+            <span className="hidden 2xl:inline">Compare</span>
             {compareList.length > 0 && (
               <span className="bg-[#171717] text-[#E1C755] border border-[#333333] text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                 {compareList.length}
@@ -387,7 +389,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <button
             type="button"
             onClick={() => openRfqModal()}
-            className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+            className={`relative flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
               isTransparent
                 ? 'bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/40'
                 : 'bg-white hover:bg-[#F5F4F0] text-[#171717] border-[#E5E5E5] hover:border-[#171717]'
@@ -395,7 +397,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             title="View Multi-Product Quotation Basket"
           >
             <ShoppingBag className={`w-3.5 h-3.5 ${isTransparent ? 'text-[#E1C755]' : 'text-[#171717]'}`} />
-            <span className="hidden md:inline">RFQ Basket</span>
+            <span className="hidden 2xl:inline">RFQ Basket</span>
             <span
               className={`text-[10px] font-bold px-1.5 rounded-full min-w-[18px] leading-[18px] text-center transition-colors ${
                 basketCount > 0
@@ -413,7 +415,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <button
             type="button"
             onClick={() => openRfqModal()}
-            className="btn btn-gold text-xs font-bold px-3.5 py-2 rounded-md shadow-xs flex items-center shrink-0"
+            className="btn btn-gold text-xs font-bold px-3 py-2 rounded-md shadow-xs hidden sm:flex items-center shrink-0 whitespace-nowrap"
           >
             Request a Quote
           </button>
@@ -422,7 +424,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-md transition-colors ${
+            className={`xl:hidden p-2 rounded-md transition-colors ${
               isTransparent
                 ? 'text-white hover:bg-white/10'
                 : 'text-[#525252] hover:text-[#171717] hover:bg-[#F5F4F0]'
@@ -437,7 +439,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
       {/* 3. Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E5E5] px-4 py-4 space-y-4 animate-fadeIn shadow-lg text-[#171717]">
+        <div className="xl:hidden bg-white border-b border-[#E5E5E5] px-4 py-4 space-y-4 animate-fadeIn shadow-lg text-[#171717]">
           <nav className="flex flex-col space-y-1">
             <NavLink
               to="/"

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   ShieldCheck, ArrowRight, ChevronRight, Phone, MapPin, 
   CheckCircle2, Factory, Cog, Award,
-  Target, Layers
+  Target, Layers, AlertCircle, RotateCcw
 } from 'lucide-react';
 import { api } from '../services/api';
 import { Product, CategoryGroup } from '../types';
@@ -24,17 +24,33 @@ export const HomePage: React.FC = () => {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [groups, setGroups] = useState<CategoryGroup[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retryAttempt, setRetryAttempt] = useState(0);
 
   useEffect(() => {
     // Fetch featured equipment and categorized groups
+    let active = true;
+    setLoading(true);
+    setError(null);
     Promise.all([api.getProducts({ page: 1, limit: 8 }), api.getCategoryGroups()])
       .then(([productsRes, groupsRes]) => {
+        if (!active) return;
         setFeaturedProducts(productsRes.items || []);
         setGroups(groupsRes || []);
       })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch((err) => {
+        if (!active) return;
+        console.error(err);
+        setError(err instanceof Error ? err.message : 'Verified machinery could not be loaded.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [retryAttempt]);
 
   // Standardized 6 Equipment Categories with Prominent Local Imagery
   const equipmentCategories = [
@@ -42,7 +58,7 @@ export const HomePage: React.FC = () => {
       title: "Hardness Testers",
       slug: "hardness-testers",
       route: "/products?category=hardness-testers",
-      image: "/images/products/hsmle-branded/Touch_Screen_Micro_Vickers_MVH-1000MT_AT_img.jpg",
+      image: "/images/products/hsmle-branded/Touch_Screen_Micro_Vickers_MVH-1000MT_AT_img.webp",
       tag: "Vickers, Rockwell & Brinell",
       specs: "ASTM E384 · ASTM E18 · ISO 6507",
       desc: "Micro Vickers with CCD indentation optics, touchscreen digital Rockwell, and high-capacity Brinell hardness testing systems."
@@ -51,7 +67,7 @@ export const HomePage: React.FC = () => {
       title: "Abrasive Cutting Machines",
       slug: "cutting-machines",
       route: "/products?category=cutting-machines",
-      image: "/images/hero/hsmle-abrasive-cutting-machine.jpg",
+      image: "/images/hero/hsmle-abrasive-cutting-machine.webp",
       tag: "Heavy-Duty Specimen Sectioners",
       specs: "High-Torque Burr-Free Cut",
       desc: "Industrial metallurgical cut-off machines with dual clamping vises, heavy cast frames, and recirculating cooling systems."
@@ -60,7 +76,7 @@ export const HomePage: React.FC = () => {
       title: "Polishing & Grinding Machines",
       slug: "polishing-machines",
       route: "/products?category=polishing-machines",
-      image: "/images/products/hsmle-branded/Double_Disc_Variable_Speed_Grinding_MP-2B_img.jpg",
+      image: "/images/products/hsmle-branded/Double_Disc_Variable_Speed_Grinding_MP-2B_img.webp",
       tag: "Single & Double Disc Polishers",
       specs: "50–1000 RPM Stepless Inverter",
       desc: "Variable-speed grinding and polishing stations with water flushing for scratch-free metallurgical specimen preparation."
@@ -69,7 +85,7 @@ export const HomePage: React.FC = () => {
       title: "Salt Spray Corrosion Chambers",
       slug: "salt-spray-chambers",
       route: "/products?category=salt-spray-chambers",
-      image: "/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.jpg",
+      image: "/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.webp",
       tag: "Accelerated Corrosion Testing",
       specs: "ASTM B117 · ISO 9227 · 108L–800L",
       desc: "Fiberglass reinforced corrosion test chambers with precision PID saturation and pneumatic atomization nozzles."
@@ -78,7 +94,7 @@ export const HomePage: React.FC = () => {
       title: "Universal Testing Machines (UTM)",
       slug: "universal-testing-machines",
       route: "/products?category=universal-testing-machines",
-      image: "/images/products/hsmle-branded/Universal_Hardness_Tester_HBRV-250T_img.jpg",
+      image: "/images/products/hsmle-branded/Universal_Hardness_Tester_HBRV-250T_img.webp",
       tag: "Tensile, Compression & Flexure",
       specs: "Closed-Loop Force Control",
       desc: "High-tonnage universal tensile and compression systems with closed-loop digital load cell measurement."
@@ -87,7 +103,7 @@ export const HomePage: React.FC = () => {
       title: "Optical Metrology & Projectors",
       slug: "profile-projectors",
       route: "/products?category=profile-projectors",
-      image: "/images/hero/hsmle-profile-projector-optical.jpg",
+      image: "/images/hero/hsmle-profile-projector-optical.webp",
       tag: "Sub-Micron Non-Contact Metrology",
       specs: "Digital Readout · Telecentric Optics",
       desc: "Vertical optical profile projectors with high-resolution geometric data processors and multi-lens magnification."
@@ -101,7 +117,7 @@ export const HomePage: React.FC = () => {
       year: "2019",
       title: "Formation of Engineering Foundation",
       desc: "HSMLE INDIA Corporation established in Ghaziabad, UP. Developed core precision lines for metallographic specimen preparation and Rockwell/Vickers hardness testers.",
-      image: "/images/facility/machine-shop.jpg",
+      image: "/images/facility/machine-shop.webp",
       points: ["Foundry & metallurgy testing setups", "Manual & digital specimen cutting lines", "In-house machining of spindle assemblies"]
     },
     {
@@ -109,7 +125,7 @@ export const HomePage: React.FC = () => {
       year: "2021",
       title: "Environmental Simulation Expansion",
       desc: "Commissioned dedicated manufacturing for ASTM B117 & ISO 9227 compliant Salt Spray Corrosion Chambers, scaling from 108L benchtop to 800L industrial floor models.",
-      image: "/images/facility/fabrication-bay.jpg",
+      image: "/images/facility/fabrication-bay.webp",
       points: ["Pneumatic atomization & PID saturation", "Rigid fiberglass-reinforced polymer chassis", "Accelerated corrosion testing for automotive Tier-1"]
     },
     {
@@ -117,7 +133,7 @@ export const HomePage: React.FC = () => {
       year: "2023",
       title: "ISO 9001 & Ghaziabad Works Infrastructure",
       desc: "Attained ISO 9001:2015 Quality Management certification. Operationalized heavy fabrication and CNC turning facilities at Meerut Road, Ghaziabad.",
-      image: "/images/facility/factory-exterior.jpg",
+      image: "/images/facility/factory-exterior.webp",
       points: ["ISO 9001:2015 certified processes", "Meerut Road Works demonstration & QA lab", "NABL traceable calibration readiness"]
     },
     {
@@ -125,7 +141,7 @@ export const HomePage: React.FC = () => {
       year: "Present",
       title: "Comprehensive Pan-India Catalogue",
       desc: "Over 125 active machinery models supplied across India's premier engineering institutions, defense research laboratories, and automotive manufacturing clusters.",
-      image: "/images/hero/hero-showroom-dark.jpg?v=3",
+      image: "/images/hero/hero-showroom-dark.webp",
       points: ["Touch-screen microhardness systems", "Non-contact video measuring machines", "Integrated customer quotation & support desk"]
     }
   ];
@@ -272,7 +288,7 @@ export const HomePage: React.FC = () => {
               <div className="bg-[#171717] p-2 sm:p-2.5 rounded-2xl shadow-xl border border-[#262626] group overflow-hidden">
                 <div className="relative overflow-hidden rounded-xl h-64 sm:h-72 w-full image-zoom-stage">
                   <img
-                    src="/images/facility/factory-exterior.jpg"
+                    src="/images/facility/factory-exterior.webp"
                     alt="HSMLE Manufacturing Works Facility at Meerut Road, Ghaziabad"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
@@ -299,7 +315,7 @@ export const HomePage: React.FC = () => {
                 <div className="bg-[#171717] p-2 rounded-xl shadow-lg border border-[#262626] group overflow-hidden">
                   <div className="relative overflow-hidden rounded-lg h-44 w-full image-zoom-stage">
                     <img
-                      src="/images/facility/fabrication-bay.jpg"
+                      src="/images/facility/fabrication-bay.webp"
                       alt="Structural Welding & Fabrication Bay at HSMLE Works"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       loading="lazy"
@@ -315,7 +331,7 @@ export const HomePage: React.FC = () => {
                 <div className="bg-[#171717] p-2 rounded-xl shadow-lg border border-[#262626] group overflow-hidden">
                   <div className="relative overflow-hidden rounded-lg h-44 w-full image-zoom-stage">
                     <img
-                      src="/images/facility/machine-shop.jpg"
+                      src="/images/facility/machine-shop.webp"
                       alt="CNC Lathe Turning and Spindle Machining Center"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       loading="lazy"
@@ -531,6 +547,23 @@ export const HomePage: React.FC = () => {
             <div className="py-20 text-center text-[#525252] text-sm card p-8 bg-white">
               Loading verified machines from HSMLE database...
             </div>
+          ) : error ? (
+            <div className="py-12 px-6 text-center space-y-4 bg-white card border border-red-200">
+              <div className="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto border border-red-200">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-[#171717]">Featured machinery is temporarily unavailable</h3>
+                <p className="text-xs sm:text-sm text-[#525252] max-w-md mx-auto leading-relaxed">{error}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRetryAttempt((attempt) => attempt + 1)}
+                className="btn btn-outline btn-sm inline-flex items-center cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Try Again
+              </button>
+            </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {featuredProducts.map((p) => (
@@ -573,7 +606,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] hover:border-[#E1C755] rounded-xl overflow-hidden shadow-2xs card-interactive-elevate group flex flex-col">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
-                src="/images/facility/machine-shop.jpg"
+                src="/images/facility/machine-shop.webp"
                 alt="CNC Lathe Turning and Spindle Machining Center at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -612,7 +645,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] hover:border-[#E1C755] rounded-xl overflow-hidden shadow-2xs card-interactive-elevate group flex flex-col">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
-                src="/images/facility/fabrication-bay.jpg"
+                src="/images/facility/fabrication-bay.webp"
                 alt="Heavy Structural Fabrication and MIG Welding Bay at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -651,7 +684,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] hover:border-[#E1C755] rounded-xl overflow-hidden shadow-2xs card-interactive-elevate group flex flex-col">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative image-zoom-stage">
               <img
-                src="/images/hero/hero-showroom-dark.jpg?v=3"
+                src="/images/hero/hero-showroom-dark.webp"
                 alt="Quality Assurance Metrology & Calibration Bay at HSMLE INDIA"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -872,7 +905,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="h-64 w-full flex items-center justify-center rounded-xl bg-white p-3 overflow-hidden">
                   <img
-                    src="/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM-150_img.jpg?v=2"
+                    src="/images/products/hsmle-branded/Abrasive_Cutting_Machine_HCM-150_img.webp"
                     alt="HSMLE Abrasive Cutting Machine HCM-150"
                     className="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
@@ -890,7 +923,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="h-64 w-full flex items-center justify-center rounded-xl bg-white p-3 overflow-hidden">
                   <img
-                    src="/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.jpg"
+                    src="/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.webp"
                     alt="HSMLE Salt Spray Chamber High-Performance Testing Machine"
                     className="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"

@@ -10,6 +10,7 @@ import { Product } from '../types';
 import { useRfq } from '../context/RfqContext';
 import { ProductCard } from '../components/common/ProductCard';
 import { hiResImage, stdImage, productSrcSet, fallbackToOriginal, isApprovedEnhancedImage, GALLERY_OVERRIDE_BY_SLUG } from '../utils/images';
+import { sanitizeProductHtml } from '../utils/sanitizeHtml';
 import { 
   DemonstrationVideoPlayer, 
   extractYoutubeId, 
@@ -31,7 +32,13 @@ export const ProductDetailPage: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [activeTab, setActiveTab] = useState<'specs' | 'description' | 'applications'>('specs');
+
+  const safeDescriptionHtml = useMemo(
+    () => sanitizeProductHtml(product?.description_html || ''),
+    [product?.description_html]
+  );
   const [copiedLink, setCopiedLink] = useState(false);
   const [whatsappNumber, setWhatsappNumber] = useState<string>('');
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -98,42 +105,72 @@ export const ProductDetailPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!slug) return;
+    let active = true;
     setLoading(true);
     setError(null);
     setSelectedIndex(0);
+
+    if (!slug) {
+      setProduct(null);
+      setError('This product link is missing a product identifier. Please return to the equipment catalogue.');
+      setLoading(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    setProduct(null);
     api.getProductDetail(slug)
       .then((data) => {
+        if (!active) return;
         setProduct(data);
         setSelectedIndex(0);
       })
       .catch((err) => {
+        if (!active) return;
         console.error(err);
-        setError(`Product could not be loaded: ${err.message}`);
+        setError(err instanceof Error ? err.message : 'Product could not be loaded. Please try again.');
       })
-      .finally(() => setLoading(false));
-  }, [slug]);
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug, loadAttempt]);
 
   if (loading) {
     return (
-      <div className="container-site py-20 text-center text-[#525252] text-sm card p-10 my-8">
-        Loading product specifications from HSMLE database...
+      <div className="bg-[#F5F4F0] min-h-screen">
+        <div className="container-site py-20 text-center text-[#525252] text-sm card p-10 my-8">
+          Loading product specifications from HSMLE database...
+        </div>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="container-site py-16 text-center space-y-4">
-        <div className="p-4 bg-red-50 text-red-700 max-w-md mx-auto rounded text-sm border border-red-200">
-          {error || 'Product not found'}
+      <div className="bg-[#F5F4F0] min-h-screen">
+        <div className="container-site py-16 text-center space-y-4">
+          <div className="p-4 bg-red-50 text-red-700 max-w-md mx-auto rounded text-sm border border-red-200">
+            {error || 'Product not found'}
+          </div>
+          <button
+            type="button"
+            onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+            className="inline-flex items-center px-3 py-2 text-xs font-bold text-[#171717] border border-[#E5E5E5] rounded-lg hover:border-[#171717] hover:bg-[#F5F4F0] transition-colors"
+          >
+            Try Again
+          </button>
+          <Link
+            to="/products"
+            className="inline-flex items-center text-xs font-bold text-[#171717] hover:underline"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 mr-1 text-[#E1C755]" /> Return to Equipment Catalogue
+          </Link>
         </div>
-        <Link
-          to="/products"
-          className="inline-flex items-center text-xs font-bold text-[#171717] hover:underline"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 mr-1 text-[#E1C755]" /> Return to Equipment Catalogue
-        </Link>
       </div>
     );
   }
@@ -191,7 +228,7 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       <div className="container-site py-6 sm:py-8 space-y-8 sm:space-y-12">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 text-xs text-[#525252] uppercase tracking-wider">
@@ -235,7 +272,9 @@ export const ProductDetailPage: React.FC = () => {
                     sizes="(min-width: 1024px) 520px, 90vw"
                     alt={product.name}
                     className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                     onError={(e) => {
                       const img = e.currentTarget;
                       if (img.dataset.fallback !== '1') {
@@ -607,10 +646,10 @@ export const ProductDetailPage: React.FC = () => {
 
             {activeTab === 'description' && (
               <div className="space-y-3.5 text-xs sm:text-sm text-[#525252] leading-relaxed max-w-4xl">
-                {product.description_html ? (
+                {safeDescriptionHtml ? (
                   <div
                     className="max-w-none space-y-2.5 [&_p]:mb-3 [&_h4]:font-bold [&_h4]:text-[#171717] [&_h4]:text-sm [&_h4]:mt-5 [&_h4]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_strong]:text-[#171717]"
-                    dangerouslySetInnerHTML={{ __html: product.description_html }}
+                    dangerouslySetInnerHTML={{ __html: safeDescriptionHtml }}
                   />
                 ) : (
                   <p>{product.short_description || 'High performance precision testing instrument engineered for industrial durability.'}</p>
@@ -888,7 +927,9 @@ export const ProductDetailPage: React.FC = () => {
                 src={hiResImage(selectedImage, selectedPrimaryKey)}
                 alt={`${product.name} High Resolution View`}
                 className="max-h-[75vh] max-w-[90vw] object-contain rounded-lg shadow-2xl bg-white p-4 cursor-zoom-in"
+                loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (img.dataset.fallback !== '1') {

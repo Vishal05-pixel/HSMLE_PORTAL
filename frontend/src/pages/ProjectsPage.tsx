@@ -41,7 +41,7 @@ export const ProjectsPage: React.FC = () => {
   const { openRfqModal } = useRfq();
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       {/* 1. Dedicated Standalone Header Banner (matches AboutPage aesthetic) */}
       <div className="container-site py-10 sm:py-14 space-y-8">
         <div className="border-b border-[#E5E5E5] pb-8 space-y-4">

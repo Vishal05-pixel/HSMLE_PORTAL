@@ -82,7 +82,7 @@ Copy-Item .env.example .env
 | `SECRET_KEY` | HMAC signing secret key for session tokens | *Secure random string* |
 | `DATABASE_URL` | SQLAlchemy connection string | `"sqlite:///./backend_portal.db"` |
 | `ADMIN_DEFAULT_USER` | Initial administrative username | `"admin"` |
-| `ADMIN_DEFAULT_PASS` | Default initial admin password | `"HSMLEadmin2026!"` *(Change in production)* |
+| `ADMIN_DEFAULT_PASS` | Initial admin password used only when creating a missing local admin | *Set privately in `.env`; never commit a real value* |
 | `EMAIL_PROVIDER` | Active email provider (`sendgrid` or `smtp`) | `"sendgrid"` |
 | `SENDGRID_API_KEY` | Twilio SendGrid API key | `"SG.your_actual_key_here"` |
 | `EMAIL_FROM` | Verified sender email address | `"info@hsmleindia.com"` |
@@ -105,6 +105,13 @@ Copy-Item .env.example .env
 
 > [!CAUTION]
 > Never commit `.env` or production secrets to source control. The `.gitignore` file is configured to exclude all `.env` files.
+
+### Security and performance safeguards
+- Production startup refuses to run without an injected `SECRET_KEY`; local development uses an ephemeral signing key instead of a predictable fallback.
+- The initial staff administrator is created only when `ADMIN_DEFAULT_PASS` is configured privately. Staff bearer sessions are tab-scoped in the browser and the admin login has a bounded failed-attempt window.
+- API responses include browser security headers, admin responses are marked `no-store`, and text responses are gzip-compressed.
+- Product HTML is sanitized before insertion into the frontend. Product, RFQ, comparison, assistant, and admin update inputs have explicit size limits.
+- Firebase hosting applies no-cache delivery to `index.html`, immutable caching to Vite assets, and time-limited caching to public images.
 
 ---
 
@@ -168,6 +175,9 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173
 
 *(All requests to `/api/*` are automatically proxied by Vite to the backend on port 8000.)*
 
+> [!IMPORTANT]
+> Do not open `frontend/index.html` through Live Server at `http://localhost:5500/frontend/`. This project uses TypeScript, JSX, Tailwind, and Vite transforms; Live Server serves the source file without compiling it, so React never mounts and the page appears blank. Use the Vite URL above, or run Vite on another available port (for example `npm.cmd run dev -- --host 127.0.0.1 --port 5500`) and open that server's root URL.
+
 ---
 
 ## 7. Running Tests, Linters, & Production Builds
@@ -210,7 +220,7 @@ npm.cmd run preview
 The Staff Admin Portal provides authorized sales and engineering personnel with real-time operations management:
 - **Default URL**: `http://127.0.0.1:5173/admin`
 - **Initial Username**: `admin`
-- **Initial Password**: `HSMLEadmin2026!` *(Configured via `ADMIN_DEFAULT_PASS` in `.env`)*
+- **Initial Password**: Configure a private value through `ADMIN_DEFAULT_PASS` in `.env`; no default password is shipped.
 - **Capabilities**:
   - Live KPI metrics (Total leads, active pipeline, conversion count).
   - Lead progression pipeline (`New` -> `Under Review` -> `Contacted` -> `Quotation Sent` -> `Negotiation` -> `Converted` -> `Closed`).

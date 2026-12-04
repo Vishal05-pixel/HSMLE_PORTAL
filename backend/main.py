@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.middleware.gzip import GZipMiddleware
 from backend.config import settings
 from backend.database import verify_database_ready
 from backend.seed import sync_catalogue_products
@@ -51,13 +52,34 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    """Apply browser-facing security headers and prevent sensitive API caching."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
+    if request.url.path.startswith("/api/admin"):
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Pragma"] = "no-cache"
+    if settings.ENVIRONMENT == "production" and request.url.scheme == "https":
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    return response
+
+
+# Compress JSON and other text responses without changing API payloads.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
+
 # Explicit CORS policy configured via CORS_ORIGINS (never unrestricted wildcard with credentials)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Accept", "Authorization", "Content-Type"],
 )
 
 # Register routers
@@ -79,9 +101,6 @@ def health_check():
             "company": "HSMLE INDIA Corporation",
             "version": settings.VERSION,
             "database": db_status["database"],
-            "dialect": db_status["dialect"],
-            "products_count": db_status["products_count"],
-            "categories_count": db_status["categories_count"],
         }
     except Exception as exc:
         logger.error("Health check failed: %s", exc)
@@ -92,7 +111,7 @@ def health_check():
                 "company": "HSMLE INDIA Corporation",
                 "version": settings.VERSION,
                 "database": "error",
-                "detail": str(exc),
+                "detail": "Database health check failed.",
             },
         )
 

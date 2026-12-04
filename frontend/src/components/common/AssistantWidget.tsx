@@ -3,6 +3,19 @@ import { X, Send, Bot, User, Sparkles, Loader2 } from 'lucide-react';
 import { api } from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 
+const renderAssistantContent = (content: string): React.ReactNode =>
+  content.split(/(\*\*[\s\S]+?\*\*)/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={`${part}-${index}`} className="font-bold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+
+    return <React.Fragment key={`${part}-${index}`}>{part}</React.Fragment>;
+  });
+
 export const AssistantWidget: React.FC = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
@@ -123,7 +136,7 @@ export const AssistantWidget: React.FC = () => {
                       : 'bg-white text-[#171717] border border-[#E5E5E5] shadow-2xs rounded-bl-none'
                   }`}
                 >
-                  {m.content}
+                  {m.role === 'assistant' ? renderAssistantContent(m.content) : m.content}
                 </div>
                 {m.role === 'user' && (
                   <div className="w-6 h-6 rounded-full bg-[#525252] text-white flex items-center justify-center shrink-0 mt-0.5">

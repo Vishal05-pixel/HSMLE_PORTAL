@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
       year: "2019",
       title: "Formation of Engineering Foundation",
       desc: "HSMLE India Corporation established in Ghaziabad, UP. Developed core precision lines for metallographic specimen preparation and Rockwell/Vickers hardness testers.",
-      image: "/images/facility/machine-shop.jpg",
+      image: "/images/facility/machine-shop.webp",
       points: ["Foundry & metallurgy testing setups", "Manual & digital specimen cutting lines", "In-house machining of spindle assemblies"]
     },
     {
@@ -99,7 +99,7 @@ export const HomePage: React.FC = () => {
       year: "2021",
       title: "Environmental Simulation Expansion",
       desc: "Commissioned dedicated manufacturing for ASTM B117 & ISO 9227 compliant Salt Spray Corrosion Chambers, scaling from 108L benchtop to 800L industrial floor models.",
-      image: "/images/facility/fabrication-bay.jpg",
+      image: "/images/facility/fabrication-bay.webp",
       points: ["Pneumatic atomization & PID saturation", "Rigid fiberglass-reinforced polymer chassis", "Accelerated corrosion testing for automotive Tier-1"]
     },
     {
@@ -107,7 +107,7 @@ export const HomePage: React.FC = () => {
       year: "2023",
       title: "ISO 9001 & Bayana Works Infrastructure",
       desc: "Attained ISO 9001:2015 Quality Management certification. Operationalized heavy fabrication and CNC turning facilities at Plot-63 Bayana, Ghaziabad.",
-      image: "/images/facility/factory-exterior.jpg",
+      image: "/images/facility/factory-exterior.webp",
       points: ["ISO 9001:2015 certified processes", "Plot-63 Bayana demonstration & QA lab", "NABL traceable calibration readiness"]
     },
     {
@@ -115,7 +115,7 @@ export const HomePage: React.FC = () => {
       year: "Present",
       title: "Comprehensive Pan-India Catalogue",
       desc: "Over 125 active machinery models supplied across India's premier engineering institutions, defense research laboratories, and automotive manufacturing clusters.",
-      image: "/images/hero/hero-showroom-dark.jpg",
+      image: "/images/hero/hero-showroom-dark.webp",
       points: ["Touch-screen microhardness systems", "Non-contact video measuring machines", "Integrated customer quotation & support desk"]
     }
   ];
@@ -355,7 +355,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
               <div className="sm:col-span-7 bg-[#171717] p-2 rounded-xl shadow-lg border border-[#262626]">
                 <img
-                  src="/images/facility/factory-exterior.jpg"
+                  src="/images/facility/factory-exterior.webp"
                   alt="HSMLE Manufacturing Works Facility at Plot-63 Bayana, Ghaziabad"
                   className="w-full h-64 sm:h-72 object-cover rounded-lg"
                   loading="lazy"
@@ -371,7 +371,7 @@ export const HomePage: React.FC = () => {
 
               <div className="sm:col-span-5 bg-[#171717] p-2 rounded-xl shadow-lg border border-[#262626] flex flex-col justify-between">
                 <img
-                  src="/images/facility/fabrication-bay.jpg"
+                  src="/images/facility/fabrication-bay.webp"
                   alt="Structural Welding & Fabrication Bay"
                   className="w-full h-44 sm:h-52 object-cover rounded-lg"
                   loading="lazy"
@@ -411,7 +411,7 @@ export const HomePage: React.FC = () => {
           {/* Formexa Top Panoramic Photo Banner */}
           <div className="relative rounded-xl overflow-hidden border border-[#333333] h-60 sm:h-72">
             <img
-              src="/images/facility/machine-shop.jpg"
+              src="/images/facility/machine-shop.webp"
               alt="HSMLE CNC Machining Centre"
               className="w-full h-full object-cover filter brightness-[0.75]"
             />
@@ -631,7 +631,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all group flex flex-col card-gold-hover">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative">
               <img
-                src="/images/facility/machine-shop.jpg"
+                src="/images/facility/machine-shop.webp"
                 alt="CNC Lathe Turning and Spindle Machining Center at HSMLE India"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -670,7 +670,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all group flex flex-col card-gold-hover">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative">
               <img
-                src="/images/facility/fabrication-bay.jpg"
+                src="/images/facility/fabrication-bay.webp"
                 alt="Heavy Structural Fabrication and MIG Welding Bay at HSMLE India"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -709,7 +709,7 @@ export const HomePage: React.FC = () => {
           <div className="bg-white border border-[#E5E5E5] rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all group flex flex-col card-gold-hover">
             <div className="aspect-[16/10] overflow-hidden bg-[#171717] relative">
               <img
-                src="/images/hero/hero-showroom-dark.jpg"
+                src="/images/hero/hero-showroom-dark.webp"
                 alt="Quality Assurance Metrology & Calibration Bay at HSMLE India"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
                 loading="lazy"
@@ -915,7 +915,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-4 flex items-center justify-center">
               <div className="relative p-6 bg-gradient-to-b from-[#262626] to-[#171717] rounded-2xl border border-[#383838] shadow-2xl">
                 <img
-                  src="/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.jpg"
+                  src="/images/products/hsmle-branded/Salt_Spray_Chamber_270_Litres_HSC-270L_img.webp"
                   alt="HSMLE Salt Spray Chamber High-Performance Testing Machine"
                   className="max-h-72 w-auto object-contain filter drop-shadow-2xl"
                   loading="lazy"

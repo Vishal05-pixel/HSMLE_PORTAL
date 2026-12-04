@@ -17,6 +17,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   const [loading, setLoading] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const searchRequestRef = useRef(0);
 
   useEffect(() => {
     if (isOpen) {
@@ -30,9 +31,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   }, [isOpen]);
 
   useEffect(() => {
+    const requestId = ++searchRequestRef.current;
+
     if (!query.trim()) {
       setResults([]);
       setSelectedIndex(-1);
+      setLoading(false);
       return;
     }
 
@@ -40,12 +44,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
       setLoading(true);
       try {
         const res = await api.getProducts({ q: query, limit: 6 });
+        if (requestId !== searchRequestRef.current) return;
         setResults(res.items);
         setSelectedIndex(-1);
       } catch (err) {
+        if (requestId !== searchRequestRef.current) return;
         console.error(err);
       } finally {
-        setLoading(false);
+        if (requestId === searchRequestRef.current) setLoading(false);
       }
     }, 220);
 
@@ -154,6 +160,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                           src={stdImage(product.images[0])}
                           alt={product.name}
                           className="w-12 h-12 object-contain rounded-md bg-white border border-[#E5E5E5] p-0.5 shrink-0"
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="w-12 h-12 bg-[#F5F5F5] rounded-md flex items-center justify-center text-[#171717] shrink-0 font-bold text-[10px]">

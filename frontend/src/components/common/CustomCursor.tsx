@@ -26,6 +26,7 @@ export const CustomCursor: React.FC = () => {
   const mousePos = useRef({ x: -100, y: -100 });
   const followerPos = useRef({ x: -100, y: -100 });
   const animFrameId = useRef<number | null>(null);
+  const isVisibleRef = useRef(false);
 
   useEffect(() => {
     // 1. Accessibility & Device Detection
@@ -43,7 +44,10 @@ export const CustomCursor: React.FC = () => {
     // 2. Mouse Movement Tracking
     const handleMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
 
       // Instantly position the center dot
       if (dotRef.current) {
@@ -51,8 +55,14 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
-    const handleMouseEnter = () => setIsVisible(true);
-    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
+    const handleMouseLeave = () => {
+      isVisibleRef.current = false;
+      setIsVisible(false);
+    };
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
 
@@ -103,7 +113,7 @@ export const CustomCursor: React.FC = () => {
       document.removeEventListener('mouseover', handleMouseOver);
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
-  }, [isVisible]);
+  }, []);
 
   if (!enabled) return null;
 

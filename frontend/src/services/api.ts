@@ -34,7 +34,39 @@ function resolveApiBase(raw?: string): string {
   return `${cleaned}/api`;
 }
 
-export const API_BASE = resolveApiBase(import.meta.env.VITE_API_BASE_URL);
+const isStaticLocalServer =
+  typeof window !== 'undefined'
+  && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  && window.location.port === '5500';
+const defaultApiBase = isStaticLocalServer ? 'http://127.0.0.1:8000/api' : '/api';
+
+export const API_BASE = resolveApiBase(import.meta.env.VITE_API_BASE_URL || defaultApiBase);
+
+const API_REQUEST_TIMEOUT_MS = 12000;
+
+async function request(
+  input: RequestInfo | URL,
+  init: RequestInit = {},
+  timeoutMs = API_REQUEST_TIMEOUT_MS,
+): Promise<Response> {
+  const controller = new AbortController();
+  let didTimeout = false;
+  const timeoutId = setTimeout(() => {
+    didTimeout = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    return await fetch(input, { ...init, signal: init.signal || controller.signal });
+  } catch (error) {
+    if (didTimeout) {
+      throw new Error('The HSMLE service took too long to respond. Please try again.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 
 /**
  * Builds a backend API URL using the configured API_BASE.
@@ -80,20 +112,20 @@ export function buildWhatsAppClickToChatUrl(
 export const api = {
   // Company Info
   async getCompanyInfo(): Promise<CompanyInfo> {
-    const res = await fetch(`${API_BASE}/company/info`);
+    const res = await request(`${API_BASE}/company/info`);
     if (!res.ok) throw new Error('Failed to fetch company info');
     return parseJsonResponse<CompanyInfo>(res, 'Failed to fetch company info');
   },
 
   // Groups and Categories
   async getCategoryGroups(): Promise<CategoryGroup[]> {
-    const res = await fetch(`${API_BASE}/products/groups`);
+    const res = await request(`${API_BASE}/products/groups`);
     if (!res.ok) throw new Error('Failed to fetch category groups');
     return parseJsonResponse<CategoryGroup[]>(res, 'Failed to fetch category groups');
   },
 
   async getCategories(): Promise<Category[]> {
-    const res = await fetch(`${API_BASE}/products/categories`);
+    const res = await request(`${API_BASE}/products/categories`);
     if (!res.ok) throw new Error('Failed to fetch categories');
     const cats = await parseJsonResponse<Category[]>(res, 'Failed to fetch categories');
     return cats.map((c) =>
@@ -128,8 +160,8 @@ export const api = {
     if (params.limit) searchParams.set('limit', String(params.limit));
     if (params.sort) searchParams.set('sort', params.sort);
 
-    const res = await fetch(`${API_BASE}/products?${searchParams.toString()}`);
-    if (!res.ok) throw new Error('Failed to fetch products');
+    const res = await request(`${API_BASE}/products?${searchParams.toString()}`);
+    if (!res.ok) throw new Error(`Failed to fetch products (HTTP ${res.status})`);
     const raw = await parseJsonResponse<{
       total: number;
       page: number;
@@ -174,7 +206,7 @@ export const api = {
   },
 
   async getFeaturedProducts(limit = 8): Promise<Product[]> {
-    const res = await fetch(`${API_BASE}/products/featured?limit=${limit}`);
+    const res = await request(`${API_BASE}/products/featured?limit=${limit}`);
     if (!res.ok) throw new Error('Failed to fetch featured products');
     const items = await parseJsonResponse<Product[]>(res, 'Failed to fetch featured products');
     const filtered = items
@@ -191,22 +223,29 @@ export const api = {
     if (DEACTIVATED_SLUGS.has(slug)) {
       throw new Error(`Product '${slug}' not found`);
     }
-    const res = await fetch(`${API_BASE}/products/${slug}`);
-    if (!res.ok) {
+    try {
+      const res = await request(`${API_BASE}/products/${slug}`);
+      if (!res.ok) {
+        if (PATCH_BY_SLUG[slug]) {
+          return PATCH_BY_SLUG[slug];
+        }
+        throw new Error(`Product '${slug}' not found`);
+      }
+      const data = await parseJsonResponse<Product>(res, `Failed to load product '${slug}'`);
+      return PATCH_BY_SLUG[slug] ? { ...data, ...PATCH_BY_SLUG[slug] } : data;
+    } catch (error) {
       if (PATCH_BY_SLUG[slug]) {
         return PATCH_BY_SLUG[slug];
       }
-      throw new Error(`Product '${slug}' not found`);
+      throw error;
     }
-    const data = await parseJsonResponse<Product>(res, `Failed to load product '${slug}'`);
-    return PATCH_BY_SLUG[slug] ? { ...data, ...PATCH_BY_SLUG[slug] } : data;
   },
 
   async compareProducts(slugs: string[]): Promise<{
     products: (Product & { specs_map: Record<string, string> })[];
     spec_labels: string[];
   }> {
-    const res = await fetch(`${API_BASE}/products/compare`, {
+    const res = await request(`${API_BASE}/products/compare`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ slugs }),
@@ -252,11 +291,11 @@ export const api = {
     notifications?: { channel: string; status: string; recipient: string }[];
     created_at: string;
   }> {
-    const res = await fetch(`${API_BASE}/enquiries`, {
+    const res = await request(`${API_BASE}/enquiries`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-    });
+    }, 30000);
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.detail || 'Failed to submit quotation request');
@@ -265,7 +304,7 @@ export const api = {
   },
 
   async getEnquiryByRfq(rfqNumber: string) {
-    const res = await fetch(`${API_BASE}/enquiries/${rfqNumber}`);
+    const res = await request(`${API_BASE}/enquiries/${rfqNumber}`);
     if (!res.ok) throw new Error('Enquiry not found');
     return res.json();
   },
@@ -275,7 +314,7 @@ export const api = {
     reply: string;
     suggested_products?: { slug: string; name: string }[];
   }> {
-    const res = await fetch(`${API_BASE}/assistant/chat`, {
+    const res = await request(`${API_BASE}/assistant/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages }),
@@ -291,7 +330,7 @@ export const api = {
     full_name: string;
     role: string;
   }> {
-    const res = await fetch(`${API_BASE}/admin/login`, {
+    const res = await request(`${API_BASE}/admin/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
@@ -304,7 +343,7 @@ export const api = {
   },
 
   async getAdminMe(token: string): Promise<AdminUser> {
-    const res = await fetch(`${API_BASE}/admin/me`, {
+    const res = await request(`${API_BASE}/admin/me`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) throw new Error('Unauthorized');
@@ -312,7 +351,7 @@ export const api = {
   },
 
   async getAdminStats(token: string) {
-    const res = await fetch(`${API_BASE}/admin/stats`, {
+    const res = await request(`${API_BASE}/admin/stats`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) throw new Error('Failed to fetch admin stats');
@@ -333,7 +372,7 @@ export const api = {
     if (params.page) searchParams.set('page', String(params.page));
     if (params.limit) searchParams.set('limit', String(params.limit));
 
-    const res = await fetch(`${API_BASE}/admin/enquiries?${searchParams.toString()}`, {
+    const res = await request(`${API_BASE}/admin/enquiries?${searchParams.toString()}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) throw new Error('Failed to fetch enquiries');
@@ -346,7 +385,7 @@ export const api = {
     assigned_to?: string;
     internal_notes?: string;
   }) {
-    const res = await fetch(`${API_BASE}/admin/enquiries/${id}`, {
+    const res = await request(`${API_BASE}/admin/enquiries/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -366,7 +405,7 @@ export const api = {
     provider_message_id?: string;
     error_summary?: string;
   }> {
-    const res = await fetch(`${API_BASE}/admin/enquiries/${enquiryId}/retry-email`, {
+    const res = await request(`${API_BASE}/admin/enquiries/${enquiryId}/retry-email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -389,7 +428,7 @@ export const api = {
     provider_message_id?: string;
     error_summary?: string;
   }> {
-    const res = await fetch(`${API_BASE}/admin/enquiries/${enquiryId}/retry-sms`, {
+    const res = await request(`${API_BASE}/admin/enquiries/${enquiryId}/retry-sms`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -411,7 +450,7 @@ export const api = {
     provider_message_id?: string;
     error_summary?: string;
   }> {
-    const res = await fetch(`${API_BASE}/admin/enquiries/${enquiryId}/retry-whatsapp`, {
+    const res = await request(`${API_BASE}/admin/enquiries/${enquiryId}/retry-whatsapp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -426,7 +465,7 @@ export const api = {
   },
 
   async updateProduct(token: string, id: number, updates: Partial<Product>) {
-    const res = await fetch(`${API_BASE}/admin/products/${id}`, {
+    const res = await request(`${API_BASE}/admin/products/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -440,7 +479,7 @@ export const api = {
 
   // Authenticated CSV Export (Blob stream)
   async exportAdminEnquiriesCsv(token: string, mode: 'itemized' | 'summary' = 'itemized'): Promise<Blob> {
-    const res = await fetch(`${API_BASE}/admin/export-enquiries?mode=${encodeURIComponent(mode)}`, {
+    const res = await request(`${API_BASE}/admin/export-enquiries?mode=${encodeURIComponent(mode)}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) {
@@ -459,7 +498,7 @@ export const api = {
     timestamp: string;
     integrity: string;
   }> {
-    const res = await fetch(`${API_BASE}/admin/backup-db`, {
+    const res = await request(`${API_BASE}/admin/backup-db`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

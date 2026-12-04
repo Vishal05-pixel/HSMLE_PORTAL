@@ -44,6 +44,7 @@
 
   html {
     scroll-behavior: smooth;
+    min-width: 320px;
   }
 
   body {
@@ -55,6 +56,14 @@
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
   }
 
   button,

@@ -18,10 +18,11 @@ router = APIRouter(prefix="/api/webhooks", tags=["Webhooks"])
 def verify_meta_signature(raw_body: bytes, signature_header: Optional[str]) -> bool:
     """
     Verifies the X-Hub-Signature-256 header using META_WHATSAPP_APP_SECRET.
-    If META_WHATSAPP_APP_SECRET is not configured, allows requests through.
+    Local development may omit the secret for fixture testing, but production must
+    reject unsigned webhook traffic instead of accepting unauthenticated updates.
     """
     if not settings.META_WHATSAPP_APP_SECRET:
-        return True
+        return settings.ENVIRONMENT != "production"
     if not signature_header or not signature_header.startswith("sha256="):
         return False
 

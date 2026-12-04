@@ -1,6 +1,7 @@
 import random
 import string
 import datetime
+import logging
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -10,6 +11,7 @@ from backend.schemas import RFQCreate, RFQResponse
 from backend.services.notification_service import send_rfq_notifications
 
 router = APIRouter(prefix="/api/enquiries", tags=["Enquiries & RFQs"])
+logger = logging.getLogger("hsmle.enquiries")
 
 def generate_enquiry_reference() -> str:
     year = datetime.datetime.utcnow().year
@@ -116,9 +118,10 @@ def submit_rfq(payload: RFQCreate, db: Session = Depends(get_db)):
         db.commit()
         db.refresh(rfq)
 
-    except Exception as e:
+    except Exception:
         db.rollback()
-        raise HTTPException(status_code=500, detail=f"Failed to persist quotation request: {str(e)}")
+        logger.exception("Failed to persist quotation request")
+        raise HTTPException(status_code=500, detail="Failed to persist quotation request. Please try again.")
 
     # Step E: Trigger Multi-Channel Notifications (safe, will not rollback RFQ if external notification fails)
     notification_records = send_rfq_notifications(rfq=rfq, db=db)

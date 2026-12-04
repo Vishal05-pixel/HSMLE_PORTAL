@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Layers, Trash2, ArrowLeft, Loader2 } from 'lucide-react';
 import { useRfq } from '../context/RfqContext';
@@ -12,14 +12,50 @@ export const ComparePage: React.FC = () => {
     spec_labels: string[];
   } | null>(null);
   const [loading, setLoading] = useState(false);
+  const previousCompareSlugsRef = useRef<string[]>([]);
+  const currentCompareSlugsRef = useRef<string[]>([]);
 
   useEffect(() => {
-    if (compareList.length >= 2) {
+    const currentSlugs = compareList.map((product) => product.slug);
+    const previousSlugs = previousCompareSlugsRef.current;
+    const isRemovalOnly =
+      previousSlugs.length > currentSlugs.length &&
+      currentSlugs.every((slug) => previousSlugs.includes(slug));
+
+    previousCompareSlugsRef.current = currentSlugs;
+    currentCompareSlugsRef.current = currentSlugs;
+
+    if (currentSlugs.length >= 2 && !isRemovalOnly) {
       setLoading(true);
-      api.compareProducts(compareList.map((p) => p.slug))
-        .then(setComparisonData)
+      const requestedSlugs = currentSlugs;
+      api.compareProducts(requestedSlugs)
+        .then((data) => {
+          const latestSlugs = currentCompareSlugsRef.current;
+          const latestListIsRemovalOnly = latestSlugs.every((slug) => requestedSlugs.includes(slug));
+
+          if (!latestListIsRemovalOnly) return;
+
+          setComparisonData({
+            ...data,
+            products: data.products.filter((product) => latestSlugs.includes(product.slug)),
+          });
+        })
         .catch((err) => console.error(err))
-        .finally(() => setLoading(false));
+        .finally(() => {
+          const latestSlugs = currentCompareSlugsRef.current;
+          if (latestSlugs.every((slug) => requestedSlugs.includes(slug))) {
+            setLoading(false);
+          }
+        });
+    } else if (isRemovalOnly) {
+      setComparisonData((previousData) => {
+        if (!previousData) return previousData;
+
+        return {
+          ...previousData,
+          products: previousData.products.filter((product) => currentSlugs.includes(product.slug)),
+        };
+      });
     } else {
       setComparisonData(null);
     }
@@ -28,7 +64,7 @@ export const ComparePage: React.FC = () => {
   if (compareList.length < 2) {
     const singleMachine = compareList[0];
     return (
-      <div className="bg-[#FFFFFF] min-h-screen">
+      <div className="bg-[#F5F4F0] min-h-screen">
         <div className="container-site py-16 text-center space-y-6 max-w-xl mx-auto">
           <div className="w-16 h-16 bg-[#F5F4F0] text-[#171717] rounded-full flex items-center justify-center mx-auto border border-[#E5E5E5]">
             <Layers className="w-8 h-8" />
@@ -51,6 +87,8 @@ export const ComparePage: React.FC = () => {
                     src={stdImage(singleMachine.images[0])}
                     alt={singleMachine.name}
                     className="w-12 h-12 object-contain bg-white rounded border border-[#E5E5E5] p-1 shrink-0"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="w-12 h-12 bg-white rounded border border-[#E5E5E5] flex items-center justify-center text-[10px] font-bold text-[#171717] shrink-0">
@@ -92,7 +130,7 @@ export const ComparePage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       <div className="container-site py-8 sm:py-10 space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E5E5E5] gap-3">
@@ -149,6 +187,8 @@ export const ComparePage: React.FC = () => {
                               src={stdImage(prod.images[0])}
                               alt={prod.name}
                               className="max-h-full max-w-full object-contain"
+                              loading="lazy"
+                              decoding="async"
                             />
                           ) : (
                             <span className="text-[#525252] text-xs">No image preview</span>

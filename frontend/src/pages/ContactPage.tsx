@@ -72,7 +72,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       <div className="container-site py-10 sm:py-14 space-y-12 sm:space-y-16">
         {/* Header Section */}
         <div className="border-b border-[#E5E5E5] pb-8 space-y-3">

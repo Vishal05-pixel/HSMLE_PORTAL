@@ -21,7 +21,7 @@ const MANUFACTURING_VALUES: ValuePillar[] = [
     number: '01',
     title: 'Manufacturing Excellence',
     tagline: 'Heavy-Duty Mechanical Rigidity & Precision Cutting',
-    image: '/images/hero/hsmle-values-precision-lineup.png',
+    image: '/images/hero/hsmle-values-precision-lineup.webp',
     imageAlt: 'HSMLE Manufacturing Excellence — Precision hardness tester, metallurgical microscopes, and notch broaching machine lineup',
     description: 'Every cutting, polishing, and examination system is engineered with cast-iron stability, precision optics, and sealed electrical compartments to withstand demanding metallurgical shop-floor workloads with sub-micron repeatability.',
     keyPoints: [
@@ -37,7 +37,7 @@ const MANUFACTURING_VALUES: ValuePillar[] = [
     number: '02',
     title: 'Engineering Precision',
     tagline: 'Sub-Micron Calibration & Closed-Loop Load Application',
-    image: '/images/hero/hsmle-hardness-testers-lineup.jpg?v=2',
+    image: '/images/hero/hsmle-hardness-testers-lineup.webp',
     imageAlt: 'HSMLE Engineering Precision — Rockwell, Brinell and Vickers hardness testing systems lineup',
     description: 'Accurate mechanical force application and precision optics across our complete hardness testing and metallurgical inspection systems. Designed for repeatable, traceable material characterization across metals and alloys.',
     keyPoints: [
@@ -53,7 +53,7 @@ const MANUFACTURING_VALUES: ValuePillar[] = [
     number: '03',
     title: 'Quality Commitment',
     tagline: 'ISO 9001:2015 Certified Manufacturing & Pre-Dispatch QC',
-    image: '/images/facility/machine-shop.jpg',
+    image: '/images/facility/machine-shop.webp',
     imageAlt: 'HSMLE INDIA Corporation manufacturing works on Meerut Road, Ghaziabad',
     description: 'Operating from Khasra No. 1250, Near Morta Bijli Ghar, Pillar No. 663, Meerut Road, Ghaziabad-201003 and our registered facilities in Ghaziabad, UP, all machinery is subjected to comprehensive multi-stage electrical testing, mechanical alignment, and documented pre-dispatch inspection.',
     keyPoints: [
@@ -69,7 +69,7 @@ const MANUFACTURING_VALUES: ValuePillar[] = [
     number: '04',
     title: 'Industrial Capability',
     tagline: '125+ Equipment Models for Indian Infrastructure',
-    image: '/images/hero/hero-showroom-lineup-2.jpg?v=3',
+    image: '/images/hero/hero-showroom-lineup-2.webp',
     imageAlt: 'HSMLE Industrial Capability — Plant floor lineup of precision testing machinery',
     description: 'A comprehensive catalogue of over 125 active machinery models serving automotive Tier-1 suppliers, defense laboratories, aerospace contractors, and metallurgy foundries across India.',
     keyPoints: [

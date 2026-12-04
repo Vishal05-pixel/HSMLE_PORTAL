@@ -12,7 +12,7 @@ interface FacilitySlide {
 
 const FACILITY_SLIDES: FacilitySlide[] = [
   {
-    image: '/images/facility/values-machining-bay.jpg',
+    image: '/images/facility/values-machining-bay.webp',
     alt: 'HSMLE Precision Tooling, Lathe Machining & Welding Works at Ghaziabad',
     eyebrow: 'PRECISION TOOLING & MACHINING WORKS',
     title: 'In-House Lathe Turning, Grinding & Assembly Floor',
@@ -20,7 +20,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     objectPosition: 'object-center',
   },
   {
-    image: '/images/facility/values-fabrication-bay.jpg',
+    image: '/images/facility/values-fabrication-bay.webp',
     alt: 'HSMLE Heavy Structural Frame Fabrication & MIG/TIG Welding Bay',
     eyebrow: 'HEAVY STRUCTURAL FABRICATION BAY',
     title: 'Rigid Steel Chassis Engineering & Precision Frame Welding',
@@ -28,7 +28,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     objectPosition: 'object-center',
   },
   {
-    image: '/images/hero/hero-showroom-dark.jpg?v=3',
+    image: '/images/hero/hero-showroom-dark.webp',
     alt: 'HSMLE Metrology Calibration & Pre-Dispatch Machinery Lineup',
     eyebrow: 'METROLOGY CALIBRATION & QA FLOOR',
     title: 'Pre-Dispatch Load Cell Verification & Optical Calibration',
@@ -36,7 +36,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
     objectPosition: 'object-center',
   },
   {
-    image: '/images/hero/hero-showroom-lineup.jpg',
+    image: '/images/hero/hero-showroom-lineup.webp',
     alt: 'HSMLE Final Assembly & Equipment Dispatch Floor',
     eyebrow: 'FINAL ASSEMBLY & DISPATCH BAY',
     title: 'Factory-Tested Equipment Ready for Pan-India Commissioning',

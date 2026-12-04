@@ -16,7 +16,7 @@ export const AboutPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       <div className="container-site py-10 sm:py-14 space-y-12 sm:space-y-16">
         {/* 1. Header Banner */}
         <div className="border-b border-[#E5E5E5] pb-8 space-y-3">
@@ -57,9 +57,11 @@ export const AboutPage: React.FC = () => {
               <div className="rounded-lg overflow-hidden border border-[#E5E5E5] group bg-[#F5F4F0]">
                 <div className="h-44 overflow-hidden">
                   <img
-                    src="/images/facility/factory-exterior.jpg"
+                    src="/images/facility/factory-exterior.webp"
                     alt="HSMLE Manufacturing Works — Meerut Road, Ghaziabad"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="p-3 text-[11px] font-semibold text-[#171717] bg-white border-t border-[#E5E5E5] flex items-center justify-between">
@@ -71,9 +73,11 @@ export const AboutPage: React.FC = () => {
               <div className="rounded-lg overflow-hidden border border-[#E5E5E5] group bg-[#F5F4F0]">
                 <div className="h-44 overflow-hidden">
                   <img
-                    src="/images/facility/fabrication-bay.jpg"
+                    src="/images/facility/fabrication-bay.webp"
                     alt="Structural Fabrication Bay & Metrology Assembly"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="p-3 text-[11px] font-semibold text-[#171717] bg-white border-t border-[#E5E5E5] flex items-center justify-between">

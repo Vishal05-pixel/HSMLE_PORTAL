@@ -21,7 +21,7 @@ export const industrialProjects: ProjectItem[] = [
     subtitle: "Heavy Material Handling & Maintenance Facility",
     category: "Material Handling & Heavy Machinery",
     scope: "Completed industrial maintenance depot equipped with dual high-capacity yellow EOT overhead travelling cranes, maintenance pit inspection tracks, aerial boom lift access, and operational staging.",
-    image: "/images/projects/eot-crane-maintenance-bay.jpg",
+    image: "/images/projects/eot-crane-maintenance-bay.webp",
     tags: ["Dual EOT Cranes", "Overhead Travelling", "Maintenance Pit Track", "Commissioned"],
     specs: "Twin Overhead EOT Girders · Integrated Inspection Pit Track",
     badge: "Material Handling"
@@ -32,7 +32,7 @@ export const industrialProjects: ProjectItem[] = [
     subtitle: "Open-Span Structural Fabrication & Infrastructure Erection",
     category: "Heavy Structural Engineering",
     scope: "High-bay structural steel truss erection, heavy column foundations, mobile crane heavy lifting, and dual railway siding track integration.",
-    image: "/images/projects/railway-workshop-shed-construction.jpg",
+    image: "/images/projects/railway-workshop-shed-construction.webp",
     tags: ["Structural Steel", "Open-Span Bay", "Mobile Crane Erection", "Railway Siding"],
     specs: "High-Tensile Fabricated Steelwork · Ballast Track Siding",
     badge: "Heavy Infrastructure"
@@ -43,7 +43,7 @@ export const industrialProjects: ProjectItem[] = [
     subtitle: "Permanent Way & Industrial Transport Alignment",
     category: "Railway & Infrastructure Works",
     scope: "Pre-stressed concrete sleeper alignment, ballast bed consolidation, twin industrial utility pipeline installation, and permanent way siding infrastructure.",
-    image: "/images/projects/rail-track-infrastructure-siding.jpg",
+    image: "/images/projects/rail-track-infrastructure-siding.webp",
     tags: ["Track-Laying", "Concrete Sleepers", "Utility Pipelines", "Permanent Way"],
     specs: "Heavy Ballast Trackway · Industrial Utility Pipeline Corridor",
     badge: "Track Infrastructure"

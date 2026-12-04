@@ -5,8 +5,8 @@ from pydantic import BaseModel, Field, field_validator
 
 # Specs
 class SpecItem(BaseModel):
-    label: str
-    value: str
+    label: str = Field(..., min_length=1, max_length=200)
+    value: str = Field(..., min_length=1, max_length=2000)
 
 # Product Schemas
 class ProductBase(BaseModel):
@@ -102,12 +102,12 @@ class NotificationRecordOut(BaseModel):
 
 # RFQ Items
 class RFQItemCreate(BaseModel):
-    product_slug: Optional[str] = None
+    product_slug: Optional[str] = Field(None, max_length=200)
     product_id: Optional[int] = None
-    product_name: Optional[str] = None
-    model_number: Optional[str] = None
+    product_name: Optional[str] = Field(None, max_length=200)
+    model_number: Optional[str] = Field(None, max_length=200)
     quantity: int = Field(1, ge=1, le=1000)
-    target_specs: Optional[str] = None
+    target_specs: Optional[str] = Field(None, max_length=2000)
 
 class RFQItemOut(BaseModel):
     id: int
@@ -129,10 +129,10 @@ class RFQCreate(BaseModel):
     phone: str = Field(..., min_length=7, max_length=30)
     city: Optional[str] = Field(None, max_length=100)
     state: Optional[str] = Field(None, max_length=100)
-    application_notes: Optional[str] = None
+    application_notes: Optional[str] = Field(None, max_length=5000)
     consent: bool = True
     whatsapp_consent: Optional[bool] = False
-    items: List[RFQItemCreate] = Field(..., min_length=1)
+    items: List[RFQItemCreate] = Field(..., min_length=1, max_length=20)
 
     @field_validator("email")
     def validate_email_format(cls, v: str):
@@ -174,15 +174,15 @@ class RFQResponse(BaseModel):
         from_attributes = True
 
 class RFQStatusUpdate(BaseModel):
-    status: Optional[str] = None
-    priority: Optional[str] = None
-    assigned_to: Optional[str] = None
-    internal_notes: Optional[str] = None
+    status: Optional[str] = Field(None, max_length=40)
+    priority: Optional[str] = Field(None, max_length=20)
+    assigned_to: Optional[str] = Field(None, max_length=120)
+    internal_notes: Optional[str] = Field(None, max_length=5000)
 
 # Admin Schemas
 class AdminLoginRequest(BaseModel):
-    username: str
-    password: str
+    username: str = Field(..., min_length=1, max_length=80)
+    password: str = Field(..., min_length=1, max_length=256)
 
 class AdminLoginResponse(BaseModel):
     token: str
@@ -191,24 +191,33 @@ class AdminLoginResponse(BaseModel):
     role: str
 
 class ProductUpdate(BaseModel):
-    name: Optional[str] = None
-    model_number: Optional[str] = None
-    category_slug: Optional[str] = None
-    short_description: Optional[str] = None
+    name: Optional[str] = Field(None, max_length=200)
+    model_number: Optional[str] = Field(None, max_length=200)
+    category_slug: Optional[str] = Field(None, max_length=120)
+    short_description: Optional[str] = Field(None, max_length=1000)
     price: Optional[float] = None
     price_approved: Optional[bool] = None
     is_featured: Optional[bool] = None
     is_active: Optional[bool] = None
-    specs: Optional[List[SpecItem]] = None
+    specs: Optional[List[SpecItem]] = Field(None, max_length=100)
 
 # Comparison Schema
 class CompareRequest(BaseModel):
-    slugs: List[str]
+    slugs: List[str] = Field(..., min_length=2, max_length=4)
+
+    @field_validator("slugs")
+    def validate_slugs(cls, values: List[str]):
+        cleaned = [value.strip() for value in values]
+        if any(not value or len(value) > 200 for value in cleaned):
+            raise ValueError("Each comparison product slug must be between 1 and 200 characters.")
+        if len(set(cleaned)) != len(cleaned):
+            raise ValueError("Comparison products must be unique.")
+        return cleaned
 
 # AI Assistant Schema
 class AssistantMessage(BaseModel):
-    role: str
-    content: str
+    role: str = Field(..., min_length=1, max_length=20)
+    content: str = Field(..., min_length=1, max_length=4000)
 
 class AssistantRequest(BaseModel):
-    messages: List[AssistantMessage]
+    messages: List[AssistantMessage] = Field(..., max_length=20)

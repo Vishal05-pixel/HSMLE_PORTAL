@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Search, Filter, X, ChevronRight, SlidersHorizontal, Phone, Check, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Search, Filter, X, ChevronRight, SlidersHorizontal, Phone, Check, ShieldCheck, ArrowRight, AlertCircle, RotateCcw } from 'lucide-react';
 import { api } from '../services/api';
 import { Product, Category, CategoryGroup } from '../types';
 import { ProductCard } from '../components/common/ProductCard';
@@ -25,6 +25,8 @@ export const CataloguePage: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [groups, setGroups] = useState<CategoryGroup[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retryAttempt, setRetryAttempt] = useState(0);
   const [searchInput, setSearchInput] = useState(currentSearch);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
@@ -45,7 +47,9 @@ export const CataloguePage: React.FC = () => {
 
   // Fetch products on filter change
   useEffect(() => {
+    let active = true;
     setLoading(true);
+    setError(null);
     api.getProducts({
       q: currentSearch,
       category: currentCategory,
@@ -55,13 +59,24 @@ export const CataloguePage: React.FC = () => {
       sort: currentSort,
     })
       .then((res) => {
+        if (!active) return;
         setProducts(res.items);
         setTotal(res.total);
         setTotalPages(res.total_pages);
       })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  }, [currentCategory, currentGroup, currentSearch, currentPage, currentSort]);
+      .catch((err) => {
+        if (!active) return;
+        console.error(err);
+        setError(err instanceof Error ? err.message : 'The equipment catalogue could not be loaded.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [currentCategory, currentGroup, currentSearch, currentPage, currentSort, retryAttempt]);
 
   // Atomic update query params helper
   const updateParams = (updates: Record<string, string | null>) => {
@@ -99,7 +114,7 @@ export const CataloguePage: React.FC = () => {
   const totalCatalogueCount = categories.reduce((acc, c) => acc + c.product_count, 0) || total || 224;
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
+    <div className="bg-[#F5F4F0] min-h-screen">
       {/* 1. Category Quick Selector Banner */}
       <div className="border-b border-[#E5E5E5] bg-[#F5F4F0] py-3">
         <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -610,6 +625,23 @@ export const CataloguePage: React.FC = () => {
             {loading ? (
               <div className="py-24 text-center text-[#525252] text-sm bg-white border border-[#E5E5E5] rounded-xl p-8 shadow-xs">
                 Loading equipment catalogue...
+              </div>
+            ) : error ? (
+              <div className="p-10 text-center space-y-4 bg-white border border-red-200 rounded-xl shadow-xs">
+                <div className="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto border border-red-200">
+                  <AlertCircle className="w-6 h-6" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-[#171717]">Catalogue temporarily unavailable</h3>
+                  <p className="text-xs sm:text-sm text-[#525252] max-w-md mx-auto leading-relaxed">{error}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRetryAttempt((attempt) => attempt + 1)}
+                  className="btn btn-outline btn-sm inline-flex items-center cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Try Again
+                </button>
               </div>
             ) : products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
